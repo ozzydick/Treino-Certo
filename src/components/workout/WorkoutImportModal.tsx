@@ -35,7 +35,9 @@ import type { ExerciseItem, WorkoutPlanItem } from '../../types';
 import { ExerciseSelectorModal } from './ExerciseSelectorModal';
 import {
   buildWorkoutPlanItem,
-  importWorkoutFile,
+  humanizeImportError,
+  importWorkoutFileFromBytes,
+  readFileBytes,
 } from '../../services/workoutImport';
 import type {
   ParsedDivision,
@@ -110,10 +112,16 @@ export function WorkoutImportModal({ isOpen, onClose, onImported }: WorkoutImpor
     if (!file) return;
     setError(null);
     setStep('processing');
-    setProgress({ stage: 'Preparando…', percent: 5 });
+    setProgress({ stage: 'Lendo arquivo…', percent: 5 });
     try {
+      // Lê o arquivo UMA ÚNICA VEZ, imediatamente ao selecionar, antes de
+      // qualquer outro await (catálogo, pdfjs, OCR). No Android a referência
+      // ao arquivo — principalmente vindo de Drive/nuvem/WhatsApp — pode
+      // expirar enquanto se espera, e o navegador lança NotReadableError.
+      // Todo o resto do fluxo trabalha só com esses bytes em memória.
+      const bytes = await readFileBytes(file);
       const catalog = await ensureCatalogLoaded();
-      const result = await importWorkoutFile(file, catalog, setProgress);
+      const result = await importWorkoutFileFromBytes(bytes, file, catalog, setProgress);
       if (result.divisions.every((d) => d.exercises.length === 0)) {
         throw new Error(
           'Não foi possível identificar nenhum exercício neste arquivo. Confira se o arquivo é a ficha (PDF, imagem, CSV, TXT ou JSON) e tente novamente.'
@@ -126,7 +134,9 @@ export function WorkoutImportModal({ isOpen, onClose, onImported }: WorkoutImpor
       setStep('preview');
     } catch (e) {
       console.error('Falha ao importar ficha:', e);
-      setError(e instanceof Error ? e.message : 'Falha ao ler o arquivo.');
+      // Erro de leitura vira mensagem em português, com o que fazer; o
+      // modal volta para a escolha de arquivo para tentar de novo.
+      setError(humanizeImportError(e));
       setStep('pick');
     }
   };
@@ -335,7 +345,9 @@ export function WorkoutImportModal({ isOpen, onClose, onImported }: WorkoutImpor
                 <p className="text-[11px] text-slate-500 leading-relaxed">
                   Primeira importação por OCR precisa de internet para baixar o modelo de
                   português (~12 MB); depois fica em cache no aparelho. O arquivo nunca sai do
-                  seu celular.
+                  seu celular. Dica: se o arquivo estiver no Drive, na nuvem ou no WhatsApp,
+                  salve-o primeiro na pasta Downloads do aparelho — arquivos da nuvem podem
+                  expirar durante a leitura.
                 </p>
               </div>
             )}

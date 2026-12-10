@@ -18,6 +18,8 @@ import { NavigationTab } from '../../types';
 import { GoalProgressCard } from '../goals/GoalProgressCard';
 import { GoalSettingsModal } from '../goals/GoalSettingsModal';
 import { WeeklySummaryCard } from '../summary/WeeklySummaryCard';
+import { TodayWorkoutCard } from './TodayWorkoutCard';
+import { MuscleRecoveryPanel } from './MuscleRecoveryPanel';
 
 interface Props {
   onNavigate: (tab: NavigationTab) => void;
@@ -196,6 +198,10 @@ export const DashboardPreview: React.FC<Props> = ({ onNavigate, onOpenThemeModal
           </p>
         )}
       </section>
+
+      {/* CP14 — Treino do dia e recuperação muscular */}
+      <TodayWorkoutCard onNavigate={onNavigate} />
+      <MuscleRecoveryPanel />
 
       {/* Banner de perfil incompleto (ação essencial) */}
       {!isProfileConfigured && (

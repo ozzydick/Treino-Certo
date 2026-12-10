@@ -13,9 +13,18 @@
  * funcionam offline. O restante do app (PDF com texto, CSV, TXT, JSON e
  * toda a navegação) continua 100% offline. O OCR nunca é carregado se o
  * arquivo não precisar dele, e nunca é carregado no boot do app.
+ *
+ * Correção (10/12/2026): o OCR trabalha só com bytes/imagens já em memória
+ * — nunca relê o File. O worker do tesseract é criado UMA vez por importação
+ * e reutilizado em todas as páginas do PDF (antes era um worker novo por
+ * página, com download de modelo a cada vez). O PDF é renderizado a partir
+ * do documento já aberto (ver pdfText.ts).
  */
 
+import type { PDFDocumentProxy } from 'pdfjs-dist';
+import type { Worker } from 'tesseract.js';
 import type { ImportProgressCallback } from './types';
+import { bytesToBlob } from './fileReading';
 import { countPdfPages, renderPdfPageToDataUrl } from './pdfText';
 
 export interface OcrResult {
@@ -23,14 +32,13 @@ export interface OcrResult {
   pageCount: number;
 }
 
-async function recognizeImage(
-  image: string | File | Blob,
+async function createOcrWorker(
   onProgress?: ImportProgressCallback,
   basePercent = 0,
   percentSpan = 100
-): Promise<string> {
+): Promise<Worker> {
   const tesseract = await import('tesseract.js');
-  const worker = await tesseract.createWorker('por', 1, {
+  return tesseract.createWorker('por', 1, {
     logger: (message) => {
       if (message.status === 'recognizing text' && typeof message.progress === 'number') {
         onProgress?.({
@@ -43,44 +51,57 @@ async function recognizeImage(
       }
     },
   });
+}
+
+async function recognizeWithWorker(
+  worker: Worker,
+  image: string | Blob
+): Promise<string> {
+  const { data } = await worker.recognize(image);
+  return data.text || '';
+}
+
+/** OCR de uma imagem (JPG/PNG/WEBP) a partir dos bytes já lidos em memória. */
+export async function ocrImageFile(
+  data: ArrayBuffer,
+  mimeType?: string,
+  onProgress?: ImportProgressCallback
+): Promise<OcrResult> {
+  onProgress?.({ stage: 'Preparando OCR (primeira vez baixa o modelo de português)…', percent: 5 });
+  const worker = await createOcrWorker(onProgress, 5, 90);
   try {
-    const { data } = await worker.recognize(image);
-    return data.text || '';
+    const text = await recognizeWithWorker(worker, bytesToBlob(data, mimeType));
+    return { text, pageCount: 1 };
   } finally {
     await worker.terminate();
   }
 }
 
-/** OCR de uma imagem (JPG/PNG/WEBP). */
-export async function ocrImageFile(
-  file: File | Blob,
-  onProgress?: ImportProgressCallback
-): Promise<OcrResult> {
-  onProgress?.({ stage: 'Preparando OCR (primeira vez baixa o modelo de português)…', percent: 5 });
-  const text = await recognizeImage(file, onProgress, 5, 90);
-  return { text, pageCount: 1 };
-}
-
-/** OCR de um PDF escaneado: renderiza cada página e reconhece o texto. */
+/**
+ * OCR de um PDF escaneado a partir do documento já aberto: renderiza cada
+ * página do mesmo documento e reconhece o texto, com um único worker.
+ */
 export async function ocrPdfFile(
-  file: File | Blob,
+  pdf: PDFDocumentProxy,
   onProgress?: ImportProgressCallback
 ): Promise<OcrResult> {
-  const pageCount = await countPdfPages(file);
-  const pages: string[] = [];
-  for (let pageNumber = 1; pageNumber <= pageCount; pageNumber++) {
-    onProgress?.({
-      stage: `OCR — página ${pageNumber} de ${pageCount} (primeira vez baixa o modelo de português)…`,
-      percent: Math.round(((pageNumber - 1) / pageCount) * 90),
-    });
-    const imageDataUrl = await renderPdfPageToDataUrl(file, pageNumber);
-    const pageText = await recognizeImage(
-      imageDataUrl,
-      onProgress,
-      ((pageNumber - 1) / pageCount) * 90,
-      90 / pageCount
-    );
-    pages.push(pageText);
+  const pageCount = countPdfPages(pdf);
+  // Sem callback de progresso fino aqui: o estágio por página já é informado
+  // abaixo; o logger do worker reiniciaria o percentual a cada página.
+  const worker = await createOcrWorker();
+  try {
+    const pages: string[] = [];
+    for (let pageNumber = 1; pageNumber <= pageCount; pageNumber++) {
+      onProgress?.({
+        stage: `OCR — página ${pageNumber} de ${pageCount} (primeira vez baixa o modelo de português)…`,
+        percent: Math.round(((pageNumber - 1) / pageCount) * 90),
+      });
+      const imageDataUrl = await renderPdfPageToDataUrl(pdf, pageNumber);
+      const pageText = await recognizeWithWorker(worker, imageDataUrl);
+      pages.push(pageText);
+    }
+    return { text: pages.join('\n'), pageCount };
+  } finally {
+    await worker.terminate();
   }
-  return { text: pages.join('\n'), pageCount };
 }

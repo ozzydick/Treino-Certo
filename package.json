@@ -36,7 +36,8 @@
     "test:cp9.2.3": "node scripts/test-checkpoint09-2-3.mjs",
     "test:cp9.3-muscle-trend": "node scripts/test-checkpoint09-3-muscle-trend.mjs",
     "test:cp9.5-theme-pwa": "node scripts/test-checkpoint09-5-theme-pwa.mjs",
-    "test:cp12": "tsx scripts/test-checkpoint12.mjs"
+    "test:cp12": "tsx scripts/test-checkpoint12.mjs",
+    "test:cp14": "tsx scripts/test-checkpoint14.mjs"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

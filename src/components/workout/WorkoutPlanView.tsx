@@ -42,7 +42,14 @@ import { WorkoutExecutionView } from './WorkoutExecutionView';
 import { WorkoutHistoryView } from './WorkoutHistoryView';
 import { WorkoutPlanEditorModal } from './WorkoutPlanEditorModal';
 import { WorkoutImportModal } from './WorkoutImportModal';
+import { RecoveryConfirmModal } from './RecoveryConfirmModal';
 import { exportWorkoutPlanJson } from '../../services/workoutImport';
+import {
+  AUTO_EXECUTING_KEY,
+  calculateMuscleRecovery,
+  formatLastTrainedAt,
+  getRecoveringMusclesForDivision,
+} from '../../utils/todayWorkout';
 
 interface WorkoutPlanViewProps {
   onOpenEquipments?: () => void;
@@ -54,6 +61,8 @@ export function WorkoutPlanView({ onOpenEquipments }: WorkoutPlanViewProps) {
     workoutPlans,
     activePlan,
     activeSession,
+    sessionsHistory,
+    isLoading: isWorkoutLoading,
     savePlan,
     deletePlan,
     setActivePlanId,
@@ -72,12 +81,37 @@ export function WorkoutPlanView({ onOpenEquipments }: WorkoutPlanViewProps) {
   const [planToEdit, setPlanToEdit] = useState<WorkoutPlanItem | null>(null);
   const [detailModalExercise, setDetailModalExercise] = useState<ExerciseItem | null>(null);
   const [planToDelete, setPlanToDelete] = useState<string | null>(null);
+  // CP14 — confirmação de treino com músculo em recuperação
+  const [pendingDivision, setPendingDivision] = useState<WorkoutDivision | null>(null);
+  const [isRecoveryModalOpen, setIsRecoveryModalOpen] = useState(false);
+  const [isStartingWorkout, setIsStartingWorkout] = useState(false);
 
   useEffect(() => {
     void ensureCatalogLoaded().catch((error) => {
       console.error('Falha ao carregar catálogo de exercícios para as fichas:', error);
     });
   }, [ensureCatalogLoaded]);
+
+  // CP14 — treino do dia iniciado na tela inicial: abrir direto na execução.
+  useEffect(() => {
+    if (isWorkoutLoading) return;
+    try {
+      if (window.sessionStorage.getItem(AUTO_EXECUTING_KEY) === '1') {
+        window.sessionStorage.removeItem(AUTO_EXECUTING_KEY);
+        if (activeSession && !activeSession.isCompleted) {
+          setCurrentView('executing');
+        }
+      }
+    } catch {
+      // Sem sessionStorage, a Ficha abre na lista e o banner permite retomar.
+    }
+  }, [isWorkoutLoading, activeSession]);
+
+  // CP14 — recuperação muscular das sessões concluídas.
+  const muscleRecovery = useMemo(
+    () => calculateMuscleRecovery(sessionsHistory, getExerciseById),
+    [sessionsHistory, getExerciseById]
+  );
 
   // Ficha atualmente em visualização
   const displayedPlan = useMemo(() => {
@@ -110,14 +144,38 @@ export function WorkoutPlanView({ onOpenEquipments }: WorkoutPlanViewProps) {
     return <WorkoutHistoryView onBack={() => setCurrentView('main')} />;
   }
 
-  const handleStartWorkout = async (division: WorkoutDivision) => {
-    if (!displayedPlan) return;
+  // CP14 — músculos principais da divisão atual que ainda estão em recuperação.
+  const recoveringCurrentDivision = useMemo(
+    () =>
+      currentDivision
+        ? getRecoveringMusclesForDivision(currentDivision, muscleRecovery, getExerciseById)
+        : [],
+    [currentDivision, muscleRecovery, getExerciseById]
+  );
+
+  const confirmStartWorkout = async (division: WorkoutDivision) => {
+    if (!displayedPlan || isStartingWorkout) return;
+    setIsStartingWorkout(true);
     try {
       await startSession(displayedPlan.id, division.id);
       setCurrentView('executing');
     } catch (e) {
       console.error('Falha ao iniciar treino:', e);
+    } finally {
+      setIsStartingWorkout(false);
     }
+  };
+
+  const handleStartWorkout = async (division: WorkoutDivision) => {
+    if (!displayedPlan) return;
+    // CP14 — avisa antes de treinar um grupo ainda em recuperação.
+    const recovering = getRecoveringMusclesForDivision(division, muscleRecovery, getExerciseById);
+    if (recovering.length > 0) {
+      setPendingDivision(division);
+      setIsRecoveryModalOpen(true);
+      return;
+    }
+    await confirmStartWorkout(division);
   };
 
   const handleCreateNewPlan = () => {
@@ -603,6 +661,18 @@ export function WorkoutPlanView({ onOpenEquipments }: WorkoutPlanViewProps) {
                   <p className="text-xs text-slate-400 mt-1">
                     {currentDivision.exercises.length} exercícios prescritos pelo instrutor
                   </p>
+                  {/* CP14 — aviso compacto de recuperação desta divisão */}
+                  {recoveringCurrentDivision.length > 0 && (
+                    <p className="text-[11px] text-amber-300/90 mt-1.5 leading-relaxed">
+                      Em recuperação:{' '}
+                      {recoveringCurrentDivision
+                        .map(
+                          (r) =>
+                            `${r.label} (${r.status === 'today' ? 'treinado hoje' : `${formatLastTrainedAt(r.lastTrainedAtMs)} · recupera em ~${Math.ceil(r.hoursUntilRecovered)}h`})`
+                        )
+                        .join(', ')}
+                    </p>
+                  )}
                 </div>
 
                 {/* Botão de Destaque para Iniciar Treino */}
@@ -731,6 +801,27 @@ export function WorkoutPlanView({ onOpenEquipments }: WorkoutPlanViewProps) {
         isOpen={isEditorOpen}
         onClose={() => setIsEditorOpen(false)}
         planToEdit={planToEdit}
+      />
+
+      {/* CP14 — Confirmação de treino com músculo em recuperação */}
+      <RecoveryConfirmModal
+        isOpen={isRecoveryModalOpen}
+        divisionName={pendingDivision?.name ?? ''}
+        recovering={
+          pendingDivision
+            ? getRecoveringMusclesForDivision(pendingDivision, muscleRecovery, getExerciseById)
+            : []
+        }
+        isConfirming={isStartingWorkout}
+        onConfirm={() => {
+          setIsRecoveryModalOpen(false);
+          if (pendingDivision) void confirmStartWorkout(pendingDivision);
+          setPendingDivision(null);
+        }}
+        onCancel={() => {
+          setIsRecoveryModalOpen(false);
+          setPendingDivision(null);
+        }}
       />
 
       {/* CP12 — Modal de Importação de Ficha */}

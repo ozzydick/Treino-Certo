@@ -13,9 +13,16 @@
  *
  * Não testa OCR nem PDF aqui (dependem de binários/arquivos e de rede na
  * primeira vez); o OCR é validado em runtime pelo fluxo do modal.
+ * Correção 10/12/2026 (bug NotReadableError): testa a leitura única do
+ * arquivo em memória e a tradução do erro de leitura para português.
  */
 
 import { DEFAULT_EXERCISES_CATALOG } from '../src/constants/exercisesCatalog.ts';
+import {
+  humanizeImportError,
+  importWorkoutFile,
+  readFileBytes,
+} from '../src/services/workoutImport/index.ts';
 import {
   buildWorkoutPlanItem,
   exportWorkoutPlanJson,
@@ -293,6 +300,79 @@ async function runCheckpoint12TestSuite() {
     'CP12-13',
     'Linha sem séries/reps usa 3x10-12 e gera aviso para revisar na prévia',
     `Obtido: ${noRxRow?.prescribedSets}x${noRxRow?.prescribedReps} — avisos: ${noRx.warnings.length}`
+  );
+
+  // 11. Leitura única em memória + erro de leitura traduzido (bug 10/12/2026)
+  // 11a. importWorkoutFile a partir de um File real: lê os bytes uma vez e
+  // casa os 15/15 exercícios (mesmo caminho usado pelo modal).
+  let readCalls = 0;
+  const countingFile = new File([FICHA_TEXTO], 'ficha.txt', { type: 'text/plain' });
+  const originalArrayBuffer = countingFile.arrayBuffer.bind(countingFile);
+  countingFile.arrayBuffer = async () => {
+    readCalls++;
+    return originalArrayBuffer();
+  };
+  const fromFile = await importWorkoutFile(countingFile, CATALOG);
+  const fromFileRows = fromFile.divisions.flatMap((d) => d.exercises);
+  assert(
+    fromFileRows.length === 15 &&
+      fromFileRows.every((r) => r.status === 'matched') &&
+      readCalls === 1,
+    'CP12-14',
+    'importWorkoutFile (File): arquivo lido UMA única vez e 15/15 exercícios casados',
+    `Leituras do arquivo: ${readCalls} — casados: ${fromFileRows.filter((r) => r.status === 'matched').length}/15`
+  );
+
+  // 11b. Referência expirada (Android/Drive): arrayBuffer lança
+  // NotReadableError com a mensagem em inglês do navegador.
+  const expiredFile = new File(['x'], 'ficha.txt', { type: 'text/plain' });
+  expiredFile.arrayBuffer = async () => {
+    throw new DOMException(
+      'The requested file could not be read, typically due to permission problems that have occurred after a reference to a file was acquired.',
+      'NotReadableError'
+    );
+  };
+  let expiredError = '';
+  try {
+    await importWorkoutFile(expiredFile, CATALOG);
+  } catch (e) {
+    expiredError = e instanceof Error ? e.message : String(e);
+  }
+  assert(
+    expiredError.includes('Salve o arquivo') &&
+      expiredError.includes('Downloads') &&
+      !expiredError.includes('could not be read'),
+    'CP12-15',
+    'Referência expirada (NotReadableError): erro traduzido para português, com orientação',
+    expiredError
+  );
+
+  // 11c. humanizeImportError com a mensagem crua em inglês.
+  const humanized = humanizeImportError(
+    new Error('The requested file could not be read, typically due to permission problems.')
+  );
+  assert(
+    humanized.includes('Não consegui ler o arquivo') && !humanized.includes('could not be read'),
+    'CP12-16',
+    'humanizeImportError: mensagem em inglês do navegador vira português',
+    humanized
+  );
+
+  // 11d. readFileBytes lê uma única vez (sem reler em etapas posteriores).
+  const onceBlob = new Blob(['Treino A\nLeg Press 3x15 30kg\n']);
+  let onceCalls = 0;
+  const countedBlob = new Blob(['Treino A\nLeg Press 3x15 30kg\n']);
+  const blobArrayBuffer = countedBlob.arrayBuffer.bind(countedBlob);
+  countedBlob.arrayBuffer = async () => {
+    onceCalls++;
+    return blobArrayBuffer();
+  };
+  const onceBytes = await readFileBytes(countedBlob);
+  assert(
+    onceCalls === 1 && onceBytes.byteLength > 0 && onceBlob.size === onceBytes.byteLength,
+    'CP12-17',
+    'readFileBytes: uma única leitura do arquivo, bytes em memória',
+    `Leituras: ${onceCalls}, bytes: ${onceBytes.byteLength}`
   );
 
   console.log('\n================================================================================');
