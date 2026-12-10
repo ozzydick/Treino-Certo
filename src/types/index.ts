@@ -5,6 +5,9 @@
 
 export type ThemeId = 'orange' | 'green' | 'blue' | 'purple' | 'red' | 'gold' | 'ocean';
 
+// CP21 — modo claro/escuro da interface, ortogonal à cor do tema.
+export type ColorScheme = 'dark' | 'light';
+
 export interface ThemeConfig {
   id: ThemeId;
   name: string;
@@ -54,6 +57,9 @@ export interface LocalReminderConfig {
 export interface UserPreferences {
   id: string;
   theme: ThemeId;
+  // CP21 — modo claro/escuro, independente da cor do tema. 'dark' é o
+  // padrão histórico do app; sem valor salvo, usa a preferência do sistema.
+  colorScheme?: ColorScheme;
   soundAlerts: boolean;
   vibration: boolean;
   restTimerDefaultSeconds: number;

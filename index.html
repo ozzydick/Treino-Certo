@@ -20,6 +20,26 @@
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
     <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png" />
 
+    <!-- CP21 — modo claro/escuro antes do React montar: lê a escolha salva
+         no cache local (o IndexedDB só é lido depois) e aplica o atributo
+         que liga a camada clara do CSS, para a primeira pintura já vir no
+         modo certo. Sem escolha salva, segue a preferência do sistema. -->
+    <script>
+      try {
+        var cached = localStorage.getItem('treino_certo_preferences') || localStorage.getItem('fit_app_preferences');
+        var scheme = null;
+        if (cached) {
+          var parsed = JSON.parse(cached);
+          if (parsed.colorScheme === 'light' || parsed.colorScheme === 'dark') scheme = parsed.colorScheme;
+        }
+        if (!scheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) scheme = 'light';
+        if (scheme) {
+          document.documentElement.dataset.themeMode = scheme;
+          if (scheme === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#F1F5F5');
+        }
+      } catch (e) { /* mantém o padrão escuro */ }
+    </script>
+
     <!-- Google Fonts for High-End Athletic Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

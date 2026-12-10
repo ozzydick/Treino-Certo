@@ -30,18 +30,19 @@ export const Header: React.FC<HeaderProps> = ({ onNavigate, onOpenThemeSelector,
           aria-label="Ir para o início do TREINO CERTO"
           className="flex items-center gap-2.5 cursor-pointer select-none group text-left rounded-xl focus-visible:outline-offset-4"
         >
-          {/* Athletic Monogram badge */}
-          <div className="relative w-9 h-9 rounded-xl bg-surface-elevated border border-white/10 flex items-center justify-center overflow-hidden group-hover:border-primary-app transition shadow-sm">
-            <div
-              className="absolute inset-0 opacity-20"
-              style={{ backgroundColor: themeConfig.primaryHex }}
+          {/* CP21 — logotipo do app (braço com raio), no lugar do monograma
+              "TC" em texto. O ícone já tem fundo branco no próprio desenho,
+              então o tile usa fundo branco para ele não ficar estranho sobre
+              o fundo escuro do cabeçalho — igual ao ícone instalado no celular. */}
+          <div className="relative w-9 h-9 rounded-xl bg-white border border-white/10 flex items-center justify-center overflow-hidden group-hover:border-primary-app transition shadow-sm shrink-0">
+            <img
+              src="/pwa-192x192.png"
+              alt=""
+              aria-hidden="true"
+              className="w-full h-full object-cover"
+              loading="eager"
+              fetchPriority="high"
             />
-            <span
-              className="text-xs font-black tracking-tighter"
-              style={{ color: themeConfig.primaryHex }}
-            >
-              TC
-            </span>
           </div>
 
           <div>

@@ -4,7 +4,7 @@
  */
 
 import React, { useState } from 'react';
-import { Check, Sparkles, X, Shield, ArrowRight, Eye } from 'lucide-react';
+import { Check, Sparkles, X, Shield, ArrowRight, Eye, Sun, Moon } from 'lucide-react';
 import { THEMES } from '../../constants/themes';
 import { useTheme } from '../../context/ThemeContext';
 import { ThemeConfig, ThemeId } from '../../types';
@@ -16,7 +16,7 @@ interface Props {
 }
 
 export const ThemeLibraryModal: React.FC<Props> = ({ isOpen, onClose }) => {
-  const { currentThemeId, setTheme, availableThemes } = useTheme();
+  const { currentThemeId, setTheme, availableThemes, colorScheme, setColorScheme } = useTheme();
   const [selectedThemeId, setSelectedThemeId] = useState<ThemeId>(currentThemeId);
   const [justApplied, setJustApplied] = useState(false);
 
@@ -63,6 +63,55 @@ export const ThemeLibraryModal: React.FC<Props> = ({ isOpen, onClose }) => {
 
         {/* Scrollable Content */}
         <div className="flex-1 overflow-y-auto px-6 py-5 space-y-6">
+          {/* CP21 — Aparência (claro/escuro), independente da cor do tema.
+              A escolha é salva nos dados locais e vale para os 7 temas. */}
+          <div>
+            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">
+              Aparência
+            </h3>
+            <div
+              className="grid grid-cols-2 gap-1 p-1 rounded-2xl bg-surface-input border border-white/10"
+              role="group"
+              aria-label="Aparência: claro ou escuro"
+            >
+              {(
+                [
+                  { id: 'dark', label: 'Escuro', icon: Moon },
+                  { id: 'light', label: 'Claro', icon: Sun },
+                ] as const
+              ).map(({ id, label, icon: Icon }) => {
+                const active = colorScheme === id;
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => void setColorScheme(id)}
+                    aria-pressed={active}
+                    className={`py-2.5 px-3 rounded-xl text-xs font-bold uppercase tracking-wider transition flex items-center justify-center gap-1.5 ${
+                      active ? '' : 'text-slate-400 hover:text-white'
+                    }`}
+                    style={
+                      active
+                        ? {
+                            backgroundColor: previewTheme.primaryHex,
+                            color: getOnPrimaryTextColor(previewTheme.primaryHex),
+                            boxShadow: `0 2px 10px rgba(${previewTheme.rgb}, 0.35)`,
+                          }
+                        : undefined
+                    }
+                  >
+                    <Icon className="w-4 h-4" />
+                    {label}
+                  </button>
+                );
+              })}
+            </div>
+            <p className="text-[11px] text-slate-400 mt-2 leading-relaxed">
+              O modo claro funciona com qualquer um dos 7 temas abaixo. Sem escolha salva, o
+              app começa seguindo a preferência do sistema.
+            </p>
+          </div>
+
           {/* Live Preview Card */}
           <div className="p-4 rounded-2xl bg-surface-card border border-white/10 relative overflow-hidden">
             <div className="flex items-center justify-between mb-3">
@@ -83,18 +132,16 @@ export const ThemeLibraryModal: React.FC<Props> = ({ isOpen, onClose }) => {
 
             {/* Mini Simulated UI */}
             <div className="rounded-xl bg-surface-input border border-white/10 p-3.5 space-y-3">
-              {/* Header simulation */}
+              {/* Header simulation — CP21: o logotipo da prévia é o ícone
+                  do app, igual ao do cabeçalho (antes era um "F"). */}
               <div className="flex items-center justify-between border-b border-white/5 pb-2.5">
                 <div className="flex items-center gap-2">
-                  <div
-                    className="w-5 h-5 rounded-md flex items-center justify-center text-[10px] font-extrabold"
-                    style={{
-                      backgroundColor: previewTheme.primaryHex,
-                      color: getOnPrimaryTextColor(previewTheme.primaryHex),
-                    }}
-                  >
-                    F
-                  </div>
+                  <img
+                    src="/pwa-192x192.png"
+                    alt=""
+                    aria-hidden="true"
+                    className="w-5 h-5 rounded-md object-cover bg-white border border-white/10"
+                  />
                   <span className="text-xs font-bold text-white">Treino A • Peito & Tríceps</span>
                 </div>
                 <span

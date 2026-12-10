@@ -84,13 +84,14 @@ export const SvgLineChart: React.FC<SvgLineChartProps> = ({
           </linearGradient>
         </defs>
 
-        {/* Horizontal grid lines */}
+        {/* Horizontal grid lines — CP21: cores via variáveis, que trocam
+            com o modo claro/escuro (branco translúcido sumia no fundo claro). */}
         <line
           x1={padLeft}
           y1={padTop}
           x2={width - padRight}
           y2={padTop}
-          stroke="rgba(255,255,255,0.06)"
+          stroke="var(--chart-grid)"
           strokeDasharray="3 3"
         />
         <line
@@ -98,7 +99,7 @@ export const SvgLineChart: React.FC<SvgLineChartProps> = ({
           y1={padTop + innerHeight / 2}
           x2={width - padRight}
           y2={padTop + innerHeight / 2}
-          stroke="rgba(255,255,255,0.06)"
+          stroke="var(--chart-grid)"
           strokeDasharray="3 3"
         />
         <line
@@ -106,7 +107,7 @@ export const SvgLineChart: React.FC<SvgLineChartProps> = ({
           y1={padTop + innerHeight}
           x2={width - padRight}
           y2={padTop + innerHeight}
-          stroke="rgba(255,255,255,0.12)"
+          stroke="var(--chart-grid-strong)"
         />
 
         {/* Y Axis min/max labels */}
@@ -114,7 +115,7 @@ export const SvgLineChart: React.FC<SvgLineChartProps> = ({
           x={padLeft - 8}
           y={padTop + 4}
           textAnchor="end"
-          fill="#94A3B8"
+          fill="var(--chart-label)"
           fontSize="9"
           fontFamily="sans-serif"
         >
@@ -124,7 +125,7 @@ export const SvgLineChart: React.FC<SvgLineChartProps> = ({
           x={padLeft - 8}
           y={padTop + innerHeight}
           textAnchor="end"
-          fill="#94A3B8"
+          fill="var(--chart-label)"
           fontSize="9"
           fontFamily="sans-serif"
         >
@@ -153,13 +154,14 @@ export const SvgLineChart: React.FC<SvgLineChartProps> = ({
           const isHovered = hoveredIdx === idx;
           return (
             <g key={idx}>
-              {/* Highlight circle */}
+              {/* Highlight circle — CP21: contorno via --chart-label para
+                  o ponto branco continuar visível no modo claro. */}
               <circle
                 cx={p.x}
                 cy={p.y}
                 r={isHovered ? 5.5 : 3.5}
                 fill={isHovered ? '#FFFFFF' : themeConfig.primaryHex}
-                stroke="var(--app-bg)"
+                stroke="var(--chart-label)"
                 strokeWidth="1.5"
                 className="transition-all duration-150"
               />
@@ -173,7 +175,7 @@ export const SvgLineChart: React.FC<SvgLineChartProps> = ({
                   x={p.x}
                   y={height - 8}
                   textAnchor="middle"
-                  fill="#94A3B8"
+                  fill="var(--chart-label)"
                   fontSize="9"
                   fontFamily="sans-serif"
                 >
