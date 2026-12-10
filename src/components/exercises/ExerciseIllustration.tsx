@@ -34,6 +34,11 @@ const MUSCLE_GROUP_ACCENT: Record<
   panturrilhas: { stroke: '#22C55E', body: '#E2E8F0', equipment: '#64748B' },
   abdomen_core: { stroke: '#F59E0B', body: '#E2E8F0', equipment: '#64748B' },
   corpo_inteiro: { stroke: '#3B82F6', body: '#E2E8F0', equipment: '#64748B' },
+  antebracos: { stroke: '#FB923C', body: '#E2E8F0', equipment: '#64748B' },
+  trapezio: { stroke: '#0EA5E9', body: '#E2E8F0', equipment: '#64748B' },
+  lombar: { stroke: '#EAB308', body: '#E2E8F0', equipment: '#64748B' },
+  adutores_abdutores: { stroke: '#EC4899', body: '#E2E8F0', equipment: '#64748B' },
+  pescoco: { stroke: '#94A3B8', body: '#E2E8F0', equipment: '#64748B' },
 };
 
 /**

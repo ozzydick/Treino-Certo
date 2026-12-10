@@ -5,21 +5,14 @@
 
 import React, { useState } from 'react';
 import {
-  Flame,
   ClipboardList,
-  Sparkles,
   ArrowRight,
   UserCheck,
   Building2,
   CalendarDays,
-  Target,
-  Dumbbell,
-  CheckCircle2,
-  TrendingUp,
 } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
 import { useUser } from '../../context/UserContext';
-import { useEquipments } from '../../context/EquipmentsContext';
 import { useWorkout } from '../../context/WorkoutContext';
 import { NavigationTab } from '../../types';
 import { GoalProgressCard } from '../goals/GoalProgressCard';
@@ -29,13 +22,27 @@ import { WeeklySummaryCard } from '../summary/WeeklySummaryCard';
 interface Props {
   onNavigate: (tab: NavigationTab) => void;
   onOpenThemeModal: () => void;
-  onOpenEquipments?: () => void;
 }
 
-export const DashboardPreview: React.FC<Props> = ({ onNavigate, onOpenThemeModal, onOpenEquipments }) => {
+const GOAL_LABELS: Record<string, string> = {
+  hipertrofia: 'Hipertrofia',
+  emagrecimento: 'Emagrecimento',
+  condicionamento: 'Condicionamento',
+  forca: 'Força',
+  saude: 'Saúde',
+};
+
+/**
+ * Tela inicial simplificada (CP10 — Simplificação e Refinamento):
+ * - Prioridade ao resumo do atleta, à situação do treino e às ações essenciais.
+ * - Os atalhos de Equipamentos e de Biblioteca de Exercícios foram removidos daqui:
+ *   ambos seguem acessíveis no menu (aba Exercícios e item Academia da barra inferior).
+ * - Nenhuma funcionalidade foi removida: Ficha, Evolução, Perfil, temas e metas
+ *   continuam nas suas abas e no cabeçalho.
+ */
+export const DashboardPreview: React.FC<Props> = ({ onNavigate, onOpenThemeModal }) => {
   const { themeConfig } = useTheme();
   const { profile, isProfileConfigured } = useUser();
-  const { totalSelectedCount } = useEquipments();
   const { activePlan, activeSession, sessionsHistory } = useWorkout();
 
   const [isGoalModalOpen, setIsGoalModalOpen] = useState(false);
@@ -74,17 +81,20 @@ export const DashboardPreview: React.FC<Props> = ({ onNavigate, onOpenThemeModal
 
   const targetWorkouts = profile.weeklyFrequency && profile.weeklyFrequency > 0
     ? profile.weeklyFrequency
-    : null;
+    : 3;
+
+  const goalLabel = profile.goal ? GOAL_LABELS[profile.goal] : null;
+  const athleteInitial = (firstName ?? 'A').charAt(0).toUpperCase();
 
   return (
-    <div className="max-w-2xl mx-auto px-4 py-6 pb-28 space-y-6 animate-in fade-in duration-200">
-      {/* Top Greeting & Date Header */}
-      <div className="flex items-start justify-between">
-        <div>
+    <div className="max-w-2xl mx-auto px-4 py-5 sm:py-6 pb-28 space-y-5 sm:space-y-6 animate-in fade-in duration-200">
+      {/* Saudação e data */}
+      <div className="flex items-start justify-between gap-3 min-w-0">
+        <div className="min-w-0">
           <span className="text-xs font-semibold tracking-wider uppercase text-slate-400">
             {displayDate}
           </span>
-          <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight mt-0.5">
+          <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight mt-0.5 truncate">
             {firstName ? (
               <>
                 {greeting}, <span style={{ color: themeConfig.primaryHex }}>{firstName}</span>!
@@ -95,11 +105,11 @@ export const DashboardPreview: React.FC<Props> = ({ onNavigate, onOpenThemeModal
               </>
             )}
           </h1>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className="text-xs text-slate-400 mt-1 truncate">
             {profile.gymName ? (
               <span className="flex items-center gap-1">
-                <Building2 className="w-3.5 h-3.5" />
-                <span>Academia: {profile.gymName}</span>
+                <Building2 className="w-3.5 h-3.5 shrink-0" />
+                <span className="truncate">Academia: {profile.gymName}</span>
               </span>
             ) : (
               'Seu treino. Sua evolução.'
@@ -107,10 +117,10 @@ export const DashboardPreview: React.FC<Props> = ({ onNavigate, onOpenThemeModal
           </p>
         </div>
 
-        {/* Theme pill indicator */}
+        {/* Indicador do tema ativo */}
         <button
           onClick={onOpenThemeModal}
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-elevated border border-white/10 hover:border-primary-app transition text-xs font-medium text-slate-300"
+          className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-elevated border border-white/10 hover:border-primary-app transition text-xs font-medium text-slate-300 shrink-0"
           title="Clique para trocar o tema"
         >
           <div
@@ -121,14 +131,80 @@ export const DashboardPreview: React.FC<Props> = ({ onNavigate, onOpenThemeModal
         </button>
       </div>
 
-      {/* Profile Incomplete Welcome Banner (if profile not yet configured) */}
+      {/* Resumo do atleta — prioridade da tela inicial */}
+      <section
+        aria-label="Resumo do atleta"
+        className="p-4 sm:p-5 rounded-3xl bg-surface-card border border-white/10 space-y-3"
+      >
+        <div className="flex items-center gap-3 min-w-0">
+          <div
+            className="w-11 h-11 rounded-2xl bg-primary-surface border border-primary-app/30 flex items-center justify-center shrink-0"
+            aria-hidden="true"
+          >
+            <span className="text-lg font-black text-primary-app">{athleteInitial}</span>
+          </div>
+          <div className="min-w-0">
+            <h2 className="text-base font-black text-white tracking-tight truncate">
+              {profile.name && profile.name.trim() ? profile.name.trim() : 'Atleta'}
+            </h2>
+            <p className="text-xs text-slate-400 truncate">
+              {[profile.gymName, goalLabel].filter(Boolean).join(' • ') ||
+                'Complete seu perfil para personalizar o acompanhamento.'}
+            </p>
+          </div>
+          <button
+            onClick={() => onNavigate('profile')}
+            className="ml-auto px-3 py-2 rounded-xl bg-surface-elevated border border-white/10 hover:border-primary-app text-xs font-semibold text-white transition shrink-0"
+          >
+            Ver perfil
+          </button>
+        </div>
+
+        <div className="grid grid-cols-3 gap-2">
+          <div className="p-2.5 rounded-xl bg-surface-elevated border border-white/5 text-center min-w-0">
+            <span className="block text-sm font-black text-white truncate">
+              {completedWorkoutsThisWeek}/{targetWorkouts}
+            </span>
+            <span className="block text-[10px] text-slate-400 uppercase tracking-wide truncate">
+              Treinos na semana
+            </span>
+          </div>
+          <div className="p-2.5 rounded-xl bg-surface-elevated border border-white/5 text-center min-w-0">
+            <span className="block text-sm font-black text-white truncate">
+              {targetWorkouts}×/sem
+            </span>
+            <span className="block text-[10px] text-slate-400 uppercase tracking-wide truncate">
+              Meta semanal
+            </span>
+          </div>
+          <div className="p-2.5 rounded-xl bg-surface-elevated border border-white/5 text-center min-w-0">
+            <span className="block text-sm font-black text-white truncate">
+              {activePlan ? activePlan.name : 'Sem ficha'}
+            </span>
+            <span className="block text-[10px] text-slate-400 uppercase tracking-wide truncate">
+              Ficha ativa
+            </span>
+          </div>
+        </div>
+
+        {activeSession && !activeSession.isCompleted && (
+          <p className="flex items-center gap-2 text-xs text-slate-300">
+            <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+            <span className="truncate">
+              Treino em andamento: {activeSession.divisionName}
+            </span>
+          </p>
+        )}
+      </section>
+
+      {/* Banner de perfil incompleto (ação essencial) */}
       {!isProfileConfigured && (
         <div className="p-4 rounded-3xl bg-surface-card border border-primary-app/40 relative overflow-hidden flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="flex items-start gap-3">
+          <div className="flex items-start gap-3 min-w-0">
             <div className="w-10 h-10 rounded-2xl bg-primary-surface flex items-center justify-center shrink-0 border border-primary-app/30 mt-0.5">
               <UserCheck className="w-5 h-5 text-primary-app" />
             </div>
-            <div>
+            <div className="min-w-0">
               <h3 className="text-sm font-bold text-white">Configure seu perfil inicial</h3>
               <p className="text-xs text-slate-400 mt-0.5 leading-relaxed">
                 Cadastre seu nome, academia e meta semanal para personalizar suas métricas e o acompanhamento do treino.
@@ -149,23 +225,26 @@ export const DashboardPreview: React.FC<Props> = ({ onNavigate, onOpenThemeModal
         </div>
       )}
 
-      {/* Workout Plan Section: Dynamic according to active session / active plan */}
-      <div className="p-5 sm:p-6 rounded-3xl bg-surface-card border border-white/10 relative overflow-hidden">
+      {/* Situação do treino: ficha do instrutor e ação principal */}
+      <section
+        aria-label="Situação do treino"
+        className="p-5 sm:p-6 rounded-3xl bg-surface-card border border-white/10 relative overflow-hidden"
+      >
         <div
           className="absolute -right-16 -top-16 w-56 h-56 rounded-full blur-3xl opacity-20 pointer-events-none"
           style={{ backgroundColor: themeConfig.primaryHex }}
         />
 
         <div className="relative z-10 space-y-4">
-          <div className="flex items-center justify-between">
-            <span className="text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-full bg-surface-elevated border border-white/10 text-slate-300">
+          <div className="flex items-center justify-between gap-2 min-w-0">
+            <span className="text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-full bg-surface-elevated border border-white/10 text-slate-300 truncate">
               {activeSession && !activeSession.isCompleted
                 ? 'Treino em Andamento'
                 : activePlan
                 ? 'Ficha Ativa do Instrutor'
                 : 'Ficha do Instrutor'}
             </span>
-            <span className="text-xs text-slate-400 flex items-center gap-1">
+            <span className="text-xs text-slate-400 flex items-center gap-1 shrink-0">
               <CalendarDays className="w-3.5 h-3.5" />
               <span>
                 {activeSession && !activeSession.isCompleted
@@ -180,8 +259,8 @@ export const DashboardPreview: React.FC<Props> = ({ onNavigate, onOpenThemeModal
           {activeSession && !activeSession.isCompleted ? (
             <div>
               <h2 className="text-xl font-black text-white tracking-tight flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
-                <span>{activeSession.divisionName}</span>
+                <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+                <span className="truncate">{activeSession.divisionName}</span>
               </h2>
               <p className="text-xs text-slate-300 mt-1 leading-relaxed">
                 Você tem uma sessão em execução ({activeSession.exercisesCompleted} exercícios registrados). Continue de onde parou ou conclua suas séries.
@@ -212,9 +291,9 @@ export const DashboardPreview: React.FC<Props> = ({ onNavigate, onOpenThemeModal
               {activePlan.divisions.map((div) => (
                 <div
                   key={div.id}
-                  className="p-2.5 rounded-xl bg-surface-elevated border border-white/5 text-xs"
+                  className="p-2.5 rounded-xl bg-surface-elevated border border-white/5 text-xs min-w-0"
                 >
-                  <span className="font-bold text-white block">{div.name}</span>
+                  <span className="font-bold text-white block truncate">{div.name}</span>
                   <span className="text-[10px] text-slate-400 truncate block">{div.muscleFocus}</span>
                 </div>
               ))}
@@ -225,155 +304,26 @@ export const DashboardPreview: React.FC<Props> = ({ onNavigate, onOpenThemeModal
             onClick={() => onNavigate('plan')}
             className="w-full py-3 px-5 rounded-2xl bg-surface-elevated border border-white/10 hover:border-primary-app text-xs font-bold uppercase tracking-wider text-white transition flex items-center justify-center gap-2"
           >
-            <ClipboardList className="w-4 h-4 text-primary-app" />
-            <span>
+            <ClipboardList className="w-4 h-4 text-primary-app shrink-0" />
+            <span className="truncate">
               {activeSession && !activeSession.isCompleted
                 ? 'Retomar Treino em Andamento'
                 : activePlan
                 ? 'Acessar Ficha e Iniciar Treino'
                 : 'Cadastrar Minha Ficha de Treino'}
             </span>
-            <ArrowRight className="w-4 h-4 text-slate-400" />
+            <ArrowRight className="w-4 h-4 text-slate-400 shrink-0" />
           </button>
         </div>
-      </div>
+      </section>
 
-      {/* Minha Academia & Catálogo de Equipamentos (Checkpoint 02) */}
-      <div className="p-5 sm:p-6 rounded-3xl bg-surface-card border border-white/10 relative overflow-hidden">
-        <div className="flex items-center justify-between">
-          <span className="text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-full bg-surface-elevated border border-white/10 text-slate-300">
-            Minha Academia · Checkpoint 02
-          </span>
-          <span className="text-xs text-slate-400 flex items-center gap-1">
-            <Building2 className="w-3.5 h-3.5" />
-            <span>{profile.gymName && profile.gymName.trim() ? profile.gymName : 'Local de treino'}</span>
-          </span>
-        </div>
-
-        <div className="mt-3">
-          <h2 className="text-xl font-black text-white tracking-tight flex items-center gap-2">
-            <Dumbbell className="w-5 h-5" style={{ color: themeConfig.primaryHex }} />
-            <span>Equipamentos da Academia</span>
-          </h2>
-          <p className="text-xs text-slate-400 mt-1 leading-relaxed">
-            {totalSelectedCount > 0 ? (
-              <>
-                Você possui <strong className="text-white">{totalSelectedCount}</strong> equipamentos selecionados disponíveis para os seus treinos.
-              </>
-            ) : (
-              'Selecione os equipamentos existentes na sua academia para personalizar a execução dos seus exercícios.'
-            )}
-          </p>
-        </div>
-
-        <button
-          onClick={onOpenEquipments}
-          className="mt-4 w-full py-3 px-5 rounded-2xl bg-surface-elevated border border-white/10 hover:border-primary-app text-xs font-bold uppercase tracking-wider text-white transition flex items-center justify-center gap-2 active:scale-[0.99]"
-        >
-          <Dumbbell className="w-4 h-4 text-primary-app" />
-          <span>{totalSelectedCount > 0 ? 'Gerenciar Equipamentos' : 'Selecionar Equipamentos da Academia'}</span>
-          <ArrowRight className="w-4 h-4 text-slate-400" />
-        </button>
-      </div>
-
-      {/* Biblioteca de Exercícios (Checkpoint 03) */}
-      <div className="p-5 sm:p-6 rounded-3xl bg-surface-card border border-white/10 relative overflow-hidden">
-        <div className="flex items-center justify-between text-xs text-slate-400">
-          <span>Biblioteca · Checkpoint 03</span>
-          <span>Consulta offline</span>
-        </div>
-
-        <div className="mt-2.5">
-          <h2 className="text-xl font-black text-white tracking-tight flex items-center gap-2">
-            <Target className="w-5 h-5" style={{ color: themeConfig.primaryHex }} />
-            <span>Biblioteca de Exercícios</span>
-          </h2>
-          <p className="text-xs text-slate-400 mt-1 leading-relaxed">
-            Consulte instruções passo a passo de execução, grupos musculares, equipamentos compatíveis, ilustrações locais e vídeos demonstrativos.
-          </p>
-        </div>
-
-        <button
-          onClick={() => onNavigate('exercises')}
-          className="mt-4 w-full py-3 px-5 rounded-2xl bg-surface-elevated border border-white/10 hover:border-primary-app text-xs font-bold uppercase tracking-wider text-white transition flex items-center justify-center gap-2 active:scale-[0.99]"
-        >
-          <Target className="w-4 h-4 text-primary-app" />
-          <span>Abrir Biblioteca de Exercícios</span>
-          <ArrowRight className="w-4 h-4 text-slate-400" />
-        </button>
-      </div>
-
-      {/* Evolução & Resultados (Checkpoint 05) */}
-      <div className="p-5 sm:p-6 rounded-3xl bg-surface-card border border-white/10 relative overflow-hidden">
-        <div className="flex items-center justify-between text-xs text-slate-400">
-          <span>Evolução · Checkpoint 05</span>
-          <span>Offline & Histórico</span>
-        </div>
-
-        <div className="mt-2.5">
-          <h2 className="text-xl font-black text-white tracking-tight flex items-center gap-2">
-            <TrendingUp className="w-5 h-5" style={{ color: themeConfig.primaryHex }} />
-            <span>Evolução & Resultados</span>
-          </h2>
-          <p className="text-xs text-slate-400 mt-1 leading-relaxed">
-            Acompanhe o volume total movimentado, frequência semanal e mensal, evolução de cargas por exercício, medidas corporais e recordes pessoais.
-          </p>
-        </div>
-
-        <button
-          onClick={() => onNavigate('evolution')}
-          className="mt-4 w-full py-3 px-5 rounded-2xl bg-surface-elevated border border-white/10 hover:border-primary-app text-xs font-bold uppercase tracking-wider text-white transition flex items-center justify-center gap-2 active:scale-[0.99]"
-        >
-          <TrendingUp className="w-4 h-4 text-primary-app" />
-          <span>Abrir Painel de Evolução</span>
-          <ArrowRight className="w-4 h-4 text-slate-400" />
-        </button>
-      </div>
-
-      {/* Goal & Compliance Progress (Checkpoint 06 - BLOCO 1) */}
+      {/* Meta semanal e regularidade */}
       <GoalProgressCard onOpenSettings={() => setIsGoalModalOpen(true)} />
 
-      {/* Automatic Weekly Summary (Checkpoint 06 - BLOCO 4) */}
+      {/* Resumo semanal automático */}
       <WeeklySummaryCard />
 
-      {/* Checkpoint 01 Status Information Card */}
-      <div className="p-5 rounded-3xl bg-surface-card border border-white/10 space-y-3">
-        <div className="flex items-center gap-2 border-b border-white/5 pb-2.5">
-          <Sparkles className="w-4 h-4 text-primary-app" />
-          <h3 className="text-xs font-bold uppercase tracking-wider text-white">
-            TREINO CERTO — Status do Checkpoint 01
-          </h3>
-        </div>
-
-        <div className="p-3.5 rounded-2xl bg-surface-elevated border border-emerald-500/25 flex items-start gap-3">
-          <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
-          <div>
-            <h4 className="text-xs font-bold text-emerald-400">
-              CHECKPOINT 01 Auditado e Corrigido
-            </h4>
-            <p className="text-[11px] text-slate-300 mt-0.5 leading-relaxed">
-              Todos os dados fictícios foram eliminados. Identidade TREINO CERTO aplicada integralmente. Sistema de 7 temas funcionando offline com persistência IndexedDB validada e backup JSON atômico com suporte retroativo.
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-2 gap-2 pt-1">
-          <button
-            onClick={onOpenThemeModal}
-            className="py-2.5 px-3 rounded-xl bg-surface-elevated border border-white/10 hover:border-primary-app text-xs font-semibold text-white transition text-center"
-          >
-            Biblioteca de Temas
-          </button>
-          <button
-            onClick={() => onNavigate('profile')}
-            className="py-2.5 px-3 rounded-xl bg-surface-elevated border border-white/10 hover:border-primary-app text-xs font-semibold text-white transition text-center"
-          >
-            Editar Perfil
-          </button>
-        </div>
-      </div>
-
-      {/* Goal Settings Modal */}
+      {/* Modal de metas */}
       <GoalSettingsModal
         isOpen={isGoalModalOpen}
         onClose={() => setIsGoalModalOpen(false)}

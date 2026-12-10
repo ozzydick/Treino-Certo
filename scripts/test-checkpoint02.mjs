@@ -59,13 +59,15 @@ async function runCheckpoint02TestSuite() {
   // PARTE 1: REGRESSÃO DOS TESTES BÁSICOS DO CHECKPOINT 02
   // ===========================================================================
 
-  // 1. Leitura do catálogo padrão (54 equipamentos, 7 categorias)
+  // 1. Leitura do catálogo padrão (55 equipamentos, 7 categorias)
+  // CP10: a Máquina de Abdominal foi adicionada para o "Abdominal na Máquina"
+  // da ficha do instrutor (Treino A); o catálogo passou de 54 para 55.
   const totalCatalogItems = DEFAULT_EQUIPMENTS_CATALOG.length;
   const categoriesPresent = new Set(DEFAULT_EQUIPMENTS_CATALOG.map((i) => i.category));
   const allCategoriesCovered = ORDERED_CATEGORIES.every((c) => categoriesPresent.has(c));
 
   assert(
-    totalCatalogItems === 54 && allCategoriesCovered,
+    totalCatalogItems === 55 && allCategoriesCovered,
     'TESTE 01',
     'Leitura do Catálogo Padrão de Equipamentos',
     `Catálogo oficial carregado com ${totalCatalogItems} equipamentos distribuídos nas 7 categorias.`
@@ -454,15 +456,17 @@ async function runCheckpoint02TestSuite() {
   // ===========================================================================
   console.log('\n--- PARTE 3: COMPLEMENTO FINAL — IDENTIFICAÇÃO VISUAL E FOTOS REAIS ---');
 
-  // PONTO 1: Todos os 54 equipamentos padrão possuem imagem demonstrativa local
-  const all54HaveDescriptions = DEFAULT_EQUIPMENTS_CATALOG.every(
+  // PONTO 1: Todos os 55 equipamentos padrão possuem imagem demonstrativa local
+  // (CP10: + Máquina de Abdominal; ela usa o placeholder nominal, como os
+  // demais equipamentos sem SVG específico, e tem descrição local própria.)
+  const all55HaveDescriptions = DEFAULT_EQUIPMENTS_CATALOG.every(
     (item) => typeof EQUIPMENT_DESCRIPTIONS[item.id] === 'string' && EQUIPMENT_DESCRIPTIONS[item.id].length > 20
   );
   assert(
-    DEFAULT_EQUIPMENTS_CATALOG.length === 54 && all54HaveDescriptions,
+    DEFAULT_EQUIPMENTS_CATALOG.length === 55 && all55HaveDescriptions,
     'VISUAL 01',
-    'Todos os 54 Equipamentos Padrão Possuem Imagem Demonstrativa e Descrição Local',
-    `54 equipamentos mapeados individualmente com descrições biomecânicas locais e vetoriais correspondentes.`
+    'Todos os 55 Equipamentos Padrão Possuem Imagem Demonstrativa e Descrição Local',
+    `55 equipamentos mapeados individualmente com descrições biomecânicas locais e vetoriais correspondentes.`
   );
 
   // PONTO 2: Nenhuma imagem depende de rede externa para ser exibida
@@ -967,9 +971,9 @@ async function runCheckpoint02TestSuite() {
   );
 
   // ===========================================================================
-  // PARTE 5: AUDITORIA FIEL DA COBERTURA VISUAL DOS 54 EQUIPAMENTOS (SEÇÃO 4)
+  // PARTE 5: AUDITORIA FIEL DA COBERTURA VISUAL DOS 55 EQUIPAMENTOS (SEÇÃO 4)
   // ===========================================================================
-  console.log('\n--- PARTE 5: COBERTURA FIEL DAS ILUSTRAÇÕES E PLACEHOLDERS (54 EQUIPAMENTOS) ---');
+  console.log('\n--- PARTE 5: COBERTURA FIEL DAS ILUSTRAÇÕES E PLACEHOLDERS (55 EQUIPAMENTOS) ---');
 
   function extractReactText(node) {
     if (node === null || node === undefined || typeof node === 'boolean') return '';
@@ -1090,7 +1094,7 @@ async function runCheckpoint02TestSuite() {
   });
 
   const parityFailures = visualClassifications.filter((x) => !x.parity.ok);
-  const all54HaveStrictParity = parityFailures.length === 0;
+  const all55HaveStrictParity = parityFailures.length === 0;
 
   // Confirmar que o detector de divergência falha imediatamente caso haja discrepância entre classificador e renderizador
   const simulatedDivergenceCheck = checkVisualParity(
@@ -1129,9 +1133,9 @@ async function runCheckpoint02TestSuite() {
       x.renderedElement.type === 'div'
   );
 
-  // 1. Confirmar que os 54 equipamentos possuem descrição local
-  const all54HaveLocalDescriptions =
-    visualClassifications.length === 54 &&
+  // 1. Confirmar que os 55 equipamentos possuem descrição local
+  const all55HaveLocalDescriptions =
+    visualClassifications.length === 55 &&
     visualClassifications.every((x) => x.hasLocalDescription);
 
   // 2. Confirmar que todos os 16 equipamentos priorizados e o 17º específico possuem condição id === '...' e SVG específico (1-para-1)
@@ -1169,20 +1173,23 @@ async function runCheckpoint02TestSuite() {
     Object.keys(sharedGroupsMap).length === 13 &&
     Object.values(sharedGroupsMap).every((group) => group.length >= 2);
 
-  // 5. Confirmar que os 4 placeholders nominais esperados são exatamente os itens sem condição específica/compartilhada
+  // 5. Confirmar que os 5 placeholders nominais esperados são exatamente os itens sem condição específica/compartilhada
+  // (CP10: a Máquina de Abdominal entra aqui — sem SVG específico nem imagem
+  // 3D, usa o placeholder nominal com o nome exato do equipamento.)
   const expectedPlaceholderIds = [
     'std_chest_supino_inclinado_barra',
     'std_chest_supino_declinado',
     'std_arms_polia_triceps',
     'std_cardio_esteira',
+    'std_general_maquina_abdominal',
   ];
   const actualPlaceholderIds = placeholderItems.map((item) => item.id);
   const placeholderIdsMatchExact =
-    actualPlaceholderIds.length === 4 &&
+    actualPlaceholderIds.length === 5 &&
     expectedPlaceholderIds.every((id) => actualPlaceholderIds.includes(id));
 
   const placeholderDisplaysExactName =
-    placeholderItems.length === 4 &&
+    placeholderItems.length === 5 &&
     placeholderItems.every(
       (item) =>
         item.classification.placeholderLabel === item.name &&
@@ -1209,21 +1216,21 @@ async function runCheckpoint02TestSuite() {
     extractReactText(unmappedSampleRender).includes('Aparelho Especial Sem Ilustração');
 
   assert(
-    all54HaveStrictParity &&
+    all55HaveStrictParity &&
       divergenceDetectorCatchesMismatch &&
-      all54HaveLocalDescriptions &&
+      all55HaveLocalDescriptions &&
       prioritizedAllSpecific &&
       allSpecificTemplatesAreUnique &&
       allSharedTemplatesAreValidFamilies &&
       specificItems.length === 17 &&
       sharedItems.length === 33 &&
-      placeholderItems.length === 4 &&
+      placeholderItems.length === 5 &&
       placeholderIdsMatchExact &&
       placeholderDisplaysExactName &&
       unmappedUsesExactName,
     'COBERTURA VISUAL FIEL',
-    'Correspondência Estrita entre StandardEquipmentSvg e classifyEquipmentIllustration (54 Equipamentos)',
-    `Descrições locais: 54/54 | SVGs específicos implementados (id === '...'): ${specificItems.length} | SVGs compartilhados por família mecânica: ${sharedItems.length} (${Object.keys(sharedGroupsMap).length} famílias) | Placeholders nominais: ${placeholderItems.length} (${placeholderItems.map((i) => `"${i.name}"`).join(', ')}).`
+    'Correspondência Estrita entre StandardEquipmentSvg e classifyEquipmentIllustration (55 Equipamentos)',
+    `Descrições locais: 55/55 | SVGs específicos implementados (id === '...'): ${specificItems.length} | SVGs compartilhados por família mecânica: ${sharedItems.length} (${Object.keys(sharedGroupsMap).length} famílias) | Placeholders nominais: ${placeholderItems.length} (${placeholderItems.map((i) => `"${i.name}"`).join(', ')}).`
   );
 
   // ===========================================================================

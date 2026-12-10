@@ -13,11 +13,15 @@ import {
 import { DEFAULT_EQUIPMENTS_CATALOG } from './equipmentsCatalog';
 import { ORDERED_MUSCLE_GROUPS, buildExplicitCustomCompatibilityMap } from './exerciseCatalogMeta';
 import type { ExplicitCustomCompatibilityMap } from './exerciseCatalogMeta';
+import { EXERCISES_EXPANSION_A } from './exercisesExpansionA';
+import { EXERCISES_EXPANSION_B } from './exercisesExpansionB';
+import { EXERCISES_INSTRUCTOR_FICHAS } from './exercisesInstructorFichas';
 export { ORDERED_MUSCLE_GROUPS, buildExplicitCustomCompatibilityMap } from './exerciseCatalogMeta';
 export type { ExplicitCustomCompatibilityMap } from './exerciseCatalogMeta';
 
 /**
- * Ordem oficial dos 11 grupos musculares da biblioteca do TREINO CERTO (Checkpoint 03).
+ * Ordem oficial dos 16 grupos musculares da biblioteca do TREINO CERTO
+ * (11 grupos do Checkpoint 03 + 5 grupos adicionados no CP10).
  */
 
 /**
@@ -125,7 +129,8 @@ export function isExternalVideoVerifiedAndValid(
  * Catálogo oficial de exercícios do TREINO CERTO (Checkpoint 03 em expansão).
  *
  * Diretrizes seguidas:
- * - Exercícios distribuídos nos 11 grupos musculares oficiais.
+ * - Exercícios distribuídos nos 16 grupos musculares oficiais
+ *   (11 grupos do Checkpoint 03 + 5 grupos adicionados no CP10).
  * - Compatibilidade biomecânica real utilizando exclusivamente os IDs oficiais do Checkpoint 02,
  *   com combinações obrigatórias (AND) e alternativas independentes (OR) explícitas em `equipmentAlternatives`.
  * - Instruções técnicas completas, claras e fundamentadas.
@@ -1233,7 +1238,7 @@ export const DEFAULT_EXERCISES_CATALOG: readonly ExerciseItem[] = [
       primaryMuscleGroup: "ombros",
       secondaryMuscleGroups: ["triceps"],
       compatibleEquipmentIds: ["std_general_halteres", "std_general_bancos_regulaveis"],
-      equipmentAlternatives: [["std_general_halteres"]],
+      equipmentAlternatives: [["std_general_halteres", "std_general_bancos_regulaveis"]],
       shortDescription: "Press com rotação dos antebraços que percorre flexão e abdução do ombro.",
       initialPosition: "Sentado com encosto alto, halteres à frente dos ombros e palmas voltadas para o rosto.",
       executionSteps: ["Inicie a rotação externa enquanto eleva os halteres.", "Empurre até acima da cabeça sem bater os pesos.", "Inverta a rotação ao descer lentamente.", "Retorne à posição inicial com controle."],
@@ -1502,7 +1507,7 @@ export const DEFAULT_EXERCISES_CATALOG: readonly ExerciseItem[] = [
       name: "Rosca Scott unilateral na máquina",
       primaryMuscleGroup: "biceps",
       secondaryMuscleGroups: [],
-      compatibleEquipmentIds: ["std_arms_maquina_biceps", "std_arms_banco_scott"],
+      compatibleEquipmentIds: ["std_arms_maquina_biceps", "std_arms_banco_scott", "std_general_halteres"],
       equipmentAlternatives: [["std_arms_maquina_biceps"], ["std_arms_banco_scott", "std_general_halteres"]],
       shortDescription: "Flexão unilateral apoiada para trabalho isolado do bíceps.",
       initialPosition: "Ajuste o apoio Scott e posicione um braço totalmente apoiado na almofada.",
@@ -2081,7 +2086,7 @@ export const DEFAULT_EXERCISES_CATALOG: readonly ExerciseItem[] = [
       id: 'ex_quadriceps_agachamento_sumo_halter',
       name: 'Agachamento sumô com halter',
       primaryMuscleGroup: 'quadriceps',
-      secondaryMuscleGroups: ['gluteos', 'adutores'],
+      secondaryMuscleGroups: ['gluteos', 'adutores_abdutores'],
       compatibleEquipmentIds: ['std_general_halteres'],
       equipmentAlternatives: [['std_general_halteres']],
       shortDescription: 'Agachamento com base ampla e ponta dos pés para fora, trabalhando quadríceps e musculatura do quadril.',
@@ -2481,8 +2486,8 @@ export const DEFAULT_EXERCISES_CATALOG: readonly ExerciseItem[] = [
       name: 'Flexão de joelho unilateral na polia baixa',
       primaryMuscleGroup: 'posterior_coxa',
       secondaryMuscleGroups: ['panturrilhas'],
-      compatibleEquipmentIds: ['std_general_polias_ajustaveis', 'std_general_polias_ajustaveis'],
-      equipmentAlternatives: [['std_general_polias_ajustaveis'], ['std_general_polias_ajustaveis']],
+      compatibleEquipmentIds: ['std_general_polias_ajustaveis'],
+      equipmentAlternatives: [['std_general_polias_ajustaveis']],
       shortDescription: 'Flexão de joelho com tornozeleira na polia, permitindo resistência unilateral ajustável.',
       initialPosition: 'Prenda tornozeleira à polia baixa, fique de frente para a máquina e segure o apoio.',
       executionSteps: [
@@ -3098,7 +3103,7 @@ export const DEFAULT_EXERCISES_CATALOG: readonly ExerciseItem[] = [
       ],
       breathingGuide: 'Inspire na descida e expire durante a subida.',
       commonMistakes: ['Quicar a barra no tórax', 'abrir excessivamente os cotovelos', 'perder a fixação dos pés.'],
-      safetyTips: ['Use presilhas e solicite supervisão para cargas altas.'],
+      safetyTips: ['Use presilhas e solicite supervisão para cargas altas.', 'Aqueça os ombros e o peitoral com séries leves antes de usar a carga de trabalho.'],
       illustrationId: '3d_ex_peito_supino_declinado_barra',
       externalVideoVerified: false,
     },
@@ -3118,7 +3123,7 @@ export const DEFAULT_EXERCISES_CATALOG: readonly ExerciseItem[] = [
       ],
       breathingGuide: 'Expire ao empurrar e inspire ao retornar.',
       commonMistakes: ['Ajustar o assento muito alto', 'encurtar a amplitude', 'soltar o retorno da carga.'],
-      safetyTips: ['Não force amplitude que provoque dor no ombro.'],
+      safetyTips: ['Não force amplitude que provoque dor no ombro.', 'Aqueça os ombros e o peitoral com séries leves antes de usar a carga de trabalho.'],
       illustrationId: '3d_ex_peito_supino_maquina',
       externalVideoVerified: false,
     },
@@ -3138,7 +3143,7 @@ export const DEFAULT_EXERCISES_CATALOG: readonly ExerciseItem[] = [
       ],
       breathingGuide: 'Expire ao aproximar as mãos e inspire ao abrir.',
       commonMistakes: ['Transformar o movimento em supino', 'hiperestender a lombar', 'usar impulso do tronco.'],
-      safetyTips: ['Comece com carga leve para dominar o trajeto e a estabilidade.'],
+      safetyTips: ['Comece com carga leve para dominar o trajeto e a estabilidade.', 'Aqueça os ombros e o peitoral com séries leves antes de usar a carga de trabalho.'],
       illustrationId: '3d_ex_peito_crucifixo_cabo_medio',
       externalVideoVerified: false,
     },
@@ -3158,7 +3163,7 @@ export const DEFAULT_EXERCISES_CATALOG: readonly ExerciseItem[] = [
       ],
       breathingGuide: 'Expire na elevação e inspire no retorno.',
       commonMistakes: ['Flexionar e estender os cotovelos durante a repetição', 'balançar o tronco', 'elevar os ombros.'],
-      safetyTips: ['Evite alongamento excessivo se houver desconforto anterior no ombro.'],
+      safetyTips: ['Evite alongamento excessivo se houver desconforto anterior no ombro.', 'Aqueça os ombros e o peitoral com séries leves antes de usar a carga de trabalho.'],
       illustrationId: '3d_ex_peito_crossover_polia_baixa',
       externalVideoVerified: false,
     },
@@ -3178,7 +3183,7 @@ export const DEFAULT_EXERCISES_CATALOG: readonly ExerciseItem[] = [
       ],
       breathingGuide: 'Inspire ao descer e expire ao empurrar.',
       commonMistakes: ['Deixar os punhos dobrarem', 'bater os halteres', 'perder a estabilidade escapular.'],
-      safetyTips: ['Use carga que permita controlar a descida e a subida.'],
+      safetyTips: ['Use carga que permita controlar a descida e a subida.', 'Aqueça os ombros e o peitoral com séries leves antes de usar a carga de trabalho.'],
       illustrationId: '3d_ex_peito_supino_halteres_neutro',
       externalVideoVerified: false,
     },
@@ -3198,7 +3203,7 @@ export const DEFAULT_EXERCISES_CATALOG: readonly ExerciseItem[] = [
       ],
       breathingGuide: 'Expire ao empurrar e inspire ao retornar.',
       commonMistakes: ['Assento desalinhado', 'ombros elevados', 'retorno rápido.'],
-      safetyTips: ['Ajuste a máquina antes de iniciar e não force a articulação.'],
+      safetyTips: ['Ajuste a máquina antes de iniciar e não force a articulação.', 'Aqueça os ombros e o peitoral com séries leves antes de usar a carga de trabalho.'],
       illustrationId: '3d_ex_peito_supino_inclinado_maquina',
       externalVideoVerified: false,
     },
@@ -3218,7 +3223,7 @@ export const DEFAULT_EXERCISES_CATALOG: readonly ExerciseItem[] = [
       ],
       breathingGuide: 'Inspire ao descer e expire ao empurrar.',
       commonMistakes: ['Deixar a lombar afundar', 'abrir os cotovelos a 90 graus', 'encurtar a descida.'],
-      safetyTips: ['Garanta que o apoio não deslize antes de executar.'],
+      safetyTips: ['Garanta que o apoio não deslize antes de executar.', 'Aqueça os ombros e o peitoral com séries leves antes de usar a carga de trabalho.'],
       illustrationId: '3d_ex_peito_flexao_inclinada',
       externalVideoVerified: false,
     },
@@ -3238,7 +3243,7 @@ export const DEFAULT_EXERCISES_CATALOG: readonly ExerciseItem[] = [
       ],
       breathingGuide: 'Inspire na descida e expire na subida.',
       commonMistakes: ['Abrir os cotovelos', 'deixar o quadril cair', 'posicionar as mãos de modo doloroso para os punhos.'],
-      safetyTips: ['Afaste um pouco as mãos se houver desconforto nos punhos.'],
+      safetyTips: ['Afaste um pouco as mãos se houver desconforto nos punhos.', 'Aqueça os ombros e o peitoral com séries leves antes de usar a carga de trabalho.'],
       illustrationId: '3d_ex_peito_flexao_diamante',
       externalVideoVerified: false,
     },
@@ -3258,7 +3263,7 @@ export const DEFAULT_EXERCISES_CATALOG: readonly ExerciseItem[] = [
       ],
       breathingGuide: 'Inspire ao descer e expire ao subir.',
       commonMistakes: ['Descer além da mobilidade', 'balançar o corpo', 'perder controle escapular.'],
-      safetyTips: ['Evite o exercício se houver dor no ombro e use assistência se necessário.'],
+      safetyTips: ['Evite o exercício se houver dor no ombro e use assistência se necessário.', 'Aqueça os ombros e o peitoral com séries leves antes de usar a carga de trabalho.'],
       illustrationId: '3d_ex_peito_paralelas',
       externalVideoVerified: false,
     },
@@ -3278,7 +3283,7 @@ export const DEFAULT_EXERCISES_CATALOG: readonly ExerciseItem[] = [
       ],
       breathingGuide: 'Inspire ao levar o peso para trás e expire ao retornar.',
       commonMistakes: ['Exagerar na amplitude', 'dobrar e estender os cotovelos', 'arquear a lombar.'],
-      safetyTips: ['Use carga conservadora e interrompa se houver desconforto no ombro.'],
+      safetyTips: ['Use carga conservadora e interrompa se houver desconforto no ombro.', 'Aqueça os ombros e o peitoral com séries leves antes de usar a carga de trabalho.'],
       illustrationId: '3d_ex_peito_pullover_halter',
       externalVideoVerified: false,
     },
@@ -3298,7 +3303,7 @@ export const DEFAULT_EXERCISES_CATALOG: readonly ExerciseItem[] = [
       ],
       breathingGuide: 'Expire ao puxar e inspire ao retornar.',
       commonMistakes: ['Puxar a barra atrás da nuca', 'usar balanço', 'transformar o movimento em remada.'],
-      safetyTips: ['Mantenha a barra à frente e ajuste a carga para evitar compensações.'],
+      safetyTips: ['Mantenha a barra à frente e ajuste a carga para evitar compensações.', 'Mantenha as escápulas estáveis e evite puxar apenas com os braços.'],
       illustrationId: '3d_ex_costas_puxada_aberta_frontal',
       externalVideoVerified: false,
     },
@@ -3318,7 +3323,7 @@ export const DEFAULT_EXERCISES_CATALOG: readonly ExerciseItem[] = [
       ],
       breathingGuide: 'Expire na puxada e inspire no retorno.',
       commonMistakes: ['Inclinar demais o tronco', 'elevar os ombros', 'puxar com impulso.'],
-      safetyTips: ['Evite tracionar atrás da cabeça.'],
+      safetyTips: ['Evite tracionar atrás da cabeça.', 'Mantenha as escápulas estáveis e evite puxar apenas com os braços.'],
       illustrationId: '3d_ex_costas_puxada_neutra',
       externalVideoVerified: false,
     },
@@ -3338,7 +3343,7 @@ export const DEFAULT_EXERCISES_CATALOG: readonly ExerciseItem[] = [
       ],
       breathingGuide: 'Expire ao puxar e inspire ao retornar.',
       commonMistakes: ['Usar balanço', 'levar a barra atrás da nuca', 'flexionar os punhos.'],
-      safetyTips: ['Use amplitude confortável para cotovelos e ombros.'],
+      safetyTips: ['Use amplitude confortável para cotovelos e ombros.', 'Mantenha as escápulas estáveis e evite puxar apenas com os braços.'],
       illustrationId: '3d_ex_costas_puxada_supinada',
       externalVideoVerified: false,
     },
@@ -3358,7 +3363,7 @@ export const DEFAULT_EXERCISES_CATALOG: readonly ExerciseItem[] = [
       ],
       breathingGuide: 'Expire ao remar e inspire ao descer.',
       commonMistakes: ['Arredondar a lombar', 'usar impulso do quadril', 'puxar em direção ao peito.'],
-      safetyTips: ['Reduza a carga se não conseguir manter a coluna neutra.'],
+      safetyTips: ['Reduza a carga se não conseguir manter a coluna neutra.', 'Mantenha as escápulas estáveis e evite puxar apenas com os braços.'],
       illustrationId: '3d_ex_costas_remada_curvada_supinada',
       externalVideoVerified: false,
     },
@@ -3378,7 +3383,7 @@ export const DEFAULT_EXERCISES_CATALOG: readonly ExerciseItem[] = [
       ],
       breathingGuide: 'Expire na puxada e inspire no retorno.',
       commonMistakes: ['Tracionar com lombar', 'encolher os ombros', 'soltar o peso rapidamente.'],
-      safetyTips: ['Ajuste o apoio para não comprimir o tórax.'],
+      safetyTips: ['Ajuste o apoio para não comprimir o tórax.', 'Mantenha as escápulas estáveis e evite puxar apenas com os braços.'],
       illustrationId: '3d_ex_costas_remada_cavalinho',
       externalVideoVerified: false,
     },
@@ -3398,7 +3403,7 @@ export const DEFAULT_EXERCISES_CATALOG: readonly ExerciseItem[] = [
       ],
       breathingGuide: 'Expire ao puxar e inspire ao estender.',
       commonMistakes: ['Rotacionar excessivamente o tronco', 'elevar o ombro', 'usar impulso.'],
-      safetyTips: ['Execute os dois lados com amplitude e carga equivalentes.'],
+      safetyTips: ['Execute os dois lados com amplitude e carga equivalentes.', 'Mantenha as escápulas estáveis e evite puxar apenas com os braços.'],
       illustrationId: '3d_ex_costas_remada_unilateral_polia',
       externalVideoVerified: false,
     },
@@ -3418,7 +3423,7 @@ export const DEFAULT_EXERCISES_CATALOG: readonly ExerciseItem[] = [
       ],
       breathingGuide: 'Expire ao remar e inspire ao descer.',
       commonMistakes: ['Girar o tronco', 'puxar em direção ao ombro', 'arredondar as costas.'],
-      safetyTips: ['Use apoio firme e não torça a coluna para elevar a carga.'],
+      safetyTips: ['Use apoio firme e não torça a coluna para elevar a carga.', 'Mantenha as escápulas estáveis e evite puxar apenas com os braços.'],
       illustrationId: '3d_ex_costas_remada_serrote_banco',
       externalVideoVerified: false,
     },
@@ -3438,7 +3443,7 @@ export const DEFAULT_EXERCISES_CATALOG: readonly ExerciseItem[] = [
       ],
       breathingGuide: 'Expire ao puxar e inspire no retorno.',
       commonMistakes: ['Descolar o peito do apoio', 'encolher os ombros', 'usar impulso.'],
-      safetyTips: ['Regule o assento antes da série e respeite a amplitude articular.'],
+      safetyTips: ['Regule o assento antes da série e respeite a amplitude articular.', 'Mantenha as escápulas estáveis e evite puxar apenas com os braços.'],
       illustrationId: '3d_ex_costas_remada_maquina_peito_apoiado',
       externalVideoVerified: false,
     },
@@ -3458,7 +3463,7 @@ export const DEFAULT_EXERCISES_CATALOG: readonly ExerciseItem[] = [
       ],
       breathingGuide: 'Expire ao puxar para baixo e inspire ao retornar.',
       commonMistakes: ['Flexionar os cotovelos como uma puxada', 'balançar o tronco', 'hiperestender a lombar.'],
-      safetyTips: ['Mantenha a carga leve o suficiente para isolar a extensão do ombro.'],
+      safetyTips: ['Mantenha a carga leve o suficiente para isolar a extensão do ombro.', 'Mantenha as escápulas estáveis e evite puxar apenas com os braços.'],
       illustrationId: '3d_ex_costas_pulldown_braco_reto',
       externalVideoVerified: false,
     },
@@ -3478,7 +3483,7 @@ export const DEFAULT_EXERCISES_CATALOG: readonly ExerciseItem[] = [
       ],
       breathingGuide: 'Expire ao subir e inspire ao descer.',
       commonMistakes: ['Dar impulso com as pernas', 'encurtar a descida', 'elevar os ombros sem controle.'],
-      safetyTips: ['Use o Graviton ou elástico de assistência se necessário.'],
+      safetyTips: ['Use o Graviton ou elástico de assistência se necessário.', 'Mantenha as escápulas estáveis e evite puxar apenas com os braços.'],
       illustrationId: '3d_ex_costas_barra_fixa_pronada',
       externalVideoVerified: false,
     },
@@ -3498,7 +3503,7 @@ export const DEFAULT_EXERCISES_CATALOG: readonly ExerciseItem[] = [
       ],
       breathingGuide: 'Expire ao subir e inspire ao descer.',
       commonMistakes: ['Balançar o corpo', 'elevar o queixo sem subir o tronco', 'cair na descida.'],
-      safetyTips: ['Use assistência quando não conseguir controlar todo o percurso.'],
+      safetyTips: ['Use assistência quando não conseguir controlar todo o percurso.', 'Mantenha as escápulas estáveis e evite puxar apenas com os braços.'],
       illustrationId: '3d_ex_costas_barra_fixa_supinada',
       externalVideoVerified: false,
     },
@@ -3518,7 +3523,7 @@ export const DEFAULT_EXERCISES_CATALOG: readonly ExerciseItem[] = [
       ],
       breathingGuide: 'Expire ao puxar e inspire ao descer.',
       commonMistakes: ['Deixar o quadril afundar', 'projetar a cabeça', 'usar impulso das pernas.'],
-      safetyTips: ['Ajuste a altura da barra para controlar a dificuldade.'],
+      safetyTips: ['Ajuste a altura da barra para controlar a dificuldade.', 'Mantenha as escápulas estáveis e evite puxar apenas com os braços.'],
       illustrationId: '3d_ex_costas_remada_invertida',
       externalVideoVerified: false,
     },
@@ -4255,7 +4260,17 @@ export const DEFAULT_EXERCISES_CATALOG: readonly ExerciseItem[] = [
       safetyTips: ["Ajuste a carga e a amplitude à capacidade individual e à orientação do instrutor.", "Interrompa a execução se houver dor articular ou perda de controle técnico."],
       illustrationId: '3d_ex_panturrilhas_isometria_degrau',
       externalVideoVerified: false,
-    }
+    },
+  // CP10 — Ampliação da biblioteca: 5 grupos novos (antebraços, trapézio, lombar,
+  // adutores e abdutores, pescoço) e variações nos 11 grupos existentes.
+  // Os exercícios novos seguem o mesmo formato dos demais e usam o placeholder
+  // nominal padrão (sem ilustração específica nem vídeo externo não verificado).
+  ...EXERCISES_EXPANSION_A,
+  ...EXERCISES_EXPANSION_B,
+  // CP10 — Fichas do instrutor (Treinos A e B): as 2 variações que faltavam
+  // na biblioteca ("Puxada Alta com Pegada Fechada" e "Abdominal na Máquina").
+  // As outras 13 prescrições já estavam cobertas por registros existentes.
+  ...EXERCISES_INSTRUCTOR_FICHAS,
 ];
 
 /**
@@ -4318,7 +4333,7 @@ interface InternalResolvedEquipment extends ResolvedCompatibleEquipment {
 }
 
 /**
- * Resolve um ID de equipamento exclusivamente contra o catálogo padrão de 54 equipamentos
+ * Resolve um ID de equipamento exclusivamente contra o catálogo padrão de 55 equipamentos
  * ou contra a lista de equipamentos personalizados efetivamente cadastrados (`customEquipments`).
  *
  * IMPORTANTE:

@@ -135,7 +135,6 @@ function MainApp() {
                 <DashboardPreview
                   onNavigate={handleTabChange}
                   onOpenThemeModal={() => setIsThemeModalOpen(true)}
-                  onOpenEquipments={() => setActiveView('my-gym')}
                 />
               )}
 
@@ -177,6 +176,8 @@ function MainApp() {
       <BottomNav
         currentTab={activeView === 'my-gym' ? 'home' : currentTab}
         onTabChange={handleTabChange}
+        onOpenEquipments={() => setActiveView('my-gym')}
+        isGymActive={activeView === 'my-gym'}
       />
 
       {/* Theme Customization Modal (Perfil > Aparência > Biblioteca de Temas) */}

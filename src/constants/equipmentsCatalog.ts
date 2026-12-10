@@ -217,7 +217,7 @@ export const DEFAULT_EQUIPMENTS_CATALOG: readonly CatalogEquipmentDefinition[] =
     category: 'arms',
   },
 
-  // --- Equipamentos gerais (11 equipamentos) ---
+  // --- Equipamentos gerais (12 equipamentos) ---
   {
     id: 'std_general_halteres',
     name: 'Halteres',
@@ -271,6 +271,15 @@ export const DEFAULT_EQUIPMENTS_CATALOG: readonly CatalogEquipmentDefinition[] =
   {
     id: 'std_general_elasticos_resistencia',
     name: 'Elásticos de resistência',
+    category: 'general',
+  },
+  {
+    // CP10: adicionado para viabilizar o "Abdominal na Máquina" da ficha
+    // do instrutor (Treino A). Sem ele, o exercício não teria equipamento
+    // oficial. Não possui imagem 3D individual: usa o placeholder nominal
+    // do StandardEquipmentSvg até que um render seja produzido.
+    id: 'std_general_maquina_abdominal',
+    name: 'Máquina de Abdominal',
     category: 'general',
   },
 

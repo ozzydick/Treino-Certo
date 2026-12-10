@@ -16,6 +16,11 @@ export const ORDERED_MUSCLE_GROUPS: readonly MuscleGroupId[] = [
   'panturrilhas',
   'abdomen_core',
   'corpo_inteiro',
+  'antebracos',
+  'trapezio',
+  'lombar',
+  'adutores_abdutores',
+  'pescoco',
 ];
 
 export type ExplicitCustomCompatibilityMap = Record<string, Array<string | string[]>>;

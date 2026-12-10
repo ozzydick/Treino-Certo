@@ -5,7 +5,9 @@
 
 /**
  * Descrições funcionais detalhadas para facilitar o reconhecimento visual de cada
- * um dos 54 equipamentos padrão em academias de qualquer porte ou padrão de fabricação.
+ * um dos 55 equipamentos padrão em academias de qualquer porte ou padrão de fabricação.
+ * (CP10: a Máquina de Abdominal foi adicionada para o "Abdominal na Máquina"
+ * da ficha do instrutor; o catálogo passou de 54 para 55 equipamentos.)
  */
 export const EQUIPMENT_DESCRIPTIONS: Record<string, string> = {
   // --- Peito (7 equipamentos) ---
@@ -160,6 +162,9 @@ export const EQUIPMENT_DESCRIPTIONS: Record<string, string> = {
 
   std_general_elasticos_resistencia:
     'Faixas circulares de látex elástico (super bands e mini bands) com diferentes espessuras e tensões para aquecimentos articulares, ativação muscular e auxílio em barras.',
+
+  std_general_maquina_abdominal:
+    'Máquina guiada de abdominal com assento vertical, encosto para as costas, apoios para os pés e manoplas acima dos ombros, onde o praticante flexiona o tronco contra a resistência da torre de placas para trabalhar o reto abdominal.',
 
   // --- Cardio (5 equipamentos) ---
   std_cardio_esteira:

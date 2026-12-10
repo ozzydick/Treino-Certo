@@ -158,7 +158,12 @@ export type MuscleGroupId =
   | 'gluteos'
   | 'panturrilhas'
   | 'abdomen_core'
-  | 'corpo_inteiro';
+  | 'corpo_inteiro'
+  | 'antebracos'
+  | 'trapezio'
+  | 'lombar'
+  | 'adutores_abdutores'
+  | 'pescoco';
 
 export const MUSCLE_GROUP_LABELS: Record<MuscleGroupId, string> = {
   peito: 'Peito',
@@ -172,6 +177,11 @@ export const MUSCLE_GROUP_LABELS: Record<MuscleGroupId, string> = {
   panturrilhas: 'Panturrilhas',
   abdomen_core: 'Abdômen e core',
   corpo_inteiro: 'Corpo inteiro',
+  antebracos: 'Antebraços',
+  trapezio: 'Trapézio',
+  lombar: 'Lombar',
+  adutores_abdutores: 'Adutores e abdutores',
+  pescoco: 'Pescoço',
 };
 
 export interface ExerciseItem {

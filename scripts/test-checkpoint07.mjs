@@ -46,16 +46,21 @@ async function runCheckpoint07TestSuite() {
   // ===========================================================================
   console.log('--- BLOCO 1: NAVEGAÇÃO E RESTRINÇÃO DE ESCOPO CARDIO ---');
 
-  // Teste 01: Navegação com 5 opções (sem Cardio)
+  // Teste 01: Navegação com 6 opções (sem Cardio)
+  // CP10: a barra inferior ganhou o 6º item "Academia" (equipamentos), pois o
+  // atalho de Equipamentos foi removido da tela inicial e ambos — Equipamentos
+  // e Biblioteca — devem seguir acessíveis no menu. Cardio segue fora da
+  // navegação ativa, como antes.
   const bottomNavContent = fs.readFileSync('src/components/common/BottomNav.tsx', 'utf8');
   const hasCardioInNav = bottomNavContent.includes("id: 'cardio'");
-  const navCols = bottomNavContent.includes('grid-cols-5');
+  const navCols = bottomNavContent.includes('grid-cols-6');
+  const hasGymItem = bottomNavContent.includes("id: 'gym'");
 
   assert(
-    !hasCardioInNav && navCols,
+    !hasCardioInNav && navCols && hasGymItem,
     'CENÁRIO 01',
-    'Navegação inferior configurada estritamente com 5 opções (Início, Ficha, Exercícios, Evolução, Perfil)',
-    `Aba Cardio removida da navegação ativa | Layout ajustado para grid-cols-5: ${navCols}`
+    'Navegação inferior configurada com 6 opções (Início, Ficha, Exercícios, Academia, Evolução, Perfil)',
+    `Aba Cardio removida da navegação ativa | Layout ajustado para grid-cols-6: ${navCols} | Item Academia presente: ${hasGymItem}`
   );
 
   // Teste 02: Bloqueio de acesso e redirecionamento de rotas Cardio

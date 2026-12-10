@@ -98,7 +98,7 @@ export const CustomExercisesProvider: React.FC<{ children: React.ReactNode }> = 
     loadCustomExercises();
   }, [loadCustomExercises]);
 
-  // O catálogo oficial (180 exercícios) fica fora do bundle inicial.
+  // O catálogo oficial fica fora do bundle inicial.
   // É carregado apenas quando uma tela que precisa dele é aberta.
   const ensureCatalogLoaded = useCallback(async (): Promise<ExerciseItem[]> => {
     if (isCatalogLoaded) return officialExercises;

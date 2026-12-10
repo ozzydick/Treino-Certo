@@ -342,7 +342,9 @@ async function runCheckpoint03TestSuite() {
   );
 
   // ===========================================================================
-  // TESTE 03: Grupos musculares válidos e cobertura dos 11 grupos oficiais
+  // TESTE 03: Grupos musculares válidos e cobertura dos 16 grupos oficiais
+  // (11 grupos do Checkpoint 03 + 5 grupos adicionados no CP10: antebraços,
+  // trapézio, lombar, adutores e abdutores, pescoço)
   // ===========================================================================
   const expectedMuscleGroups = [
     'peito',
@@ -356,9 +358,14 @@ async function runCheckpoint03TestSuite() {
     'panturrilhas',
     'abdomen_core',
     'corpo_inteiro',
+    'antebracos',
+    'trapezio',
+    'lombar',
+    'adutores_abdutores',
+    'pescoco',
   ];
   const exact11GroupsOrder =
-    ORDERED_MUSCLE_GROUPS.length === 11 &&
+    ORDERED_MUSCLE_GROUPS.length === 16 &&
     expectedMuscleGroups.every((g, i) => ORDERED_MUSCLE_GROUPS[i] === g);
 
   const countsByGroup = getExerciseCountByMuscleGroup(DEFAULT_EXERCISES_CATALOG);
@@ -381,7 +388,7 @@ async function runCheckpoint03TestSuite() {
   assert(
     exact11GroupsOrder && everyGroupHasExercises && allPrimaryAndSecondaryGroupsValid,
     'TESTE 03',
-    'Grupos Musculares Válidos e Distribuição nos 11 Grupos Oficiais',
+    'Grupos Musculares Válidos e Distribuição nos 16 Grupos Oficiais',
     distributionSummary
   );
 
@@ -438,7 +445,7 @@ async function runCheckpoint03TestSuite() {
       noUnlinkedCustomAppears &&
       explicitCustomAppearsCorrectly,
     'TESTE 04',
-    'Compatibilidade com IDs Reais do Catálogo de 54 Equipamentos e Regra Estrita de Personalizados',
+    'Compatibilidade com IDs Reais do Catálogo de 55 Equipamentos e Regra Estrita de Personalizados',
     '100% dos exercícios referenciam IDs reais do catálogo padrão e personalizados aparecem somente mediante vínculo explícito.'
   );
 
@@ -496,9 +503,9 @@ async function runCheckpoint03TestSuite() {
   });
 
   assert(
-    searchSupino.length === 4 &&
+    searchSupino.length === 13 &&
       searchSupino.every((ex) => ex.name.toLowerCase().includes('supino')) &&
-      searchElevacaoSemAcento.length === 1 &&
+      searchElevacaoSemAcento.length === 2 &&
       searchElevacaoSemAcento[0].id === 'ex_gluteos_elevacao_pelvica_maquina' &&
       searchPanturrilha.length >= 5 &&
       searchInexistente.length === 0,
@@ -537,13 +544,13 @@ async function runCheckpoint03TestSuite() {
 
   assert(
     allGroupFiltersAccurate &&
-      countsByGroup.costas === 8 &&
-      combinedBackPull.length === 5 &&
-      filteredByGymQuadriceps.length === 1 &&
+      countsByGroup.costas === 29 &&
+      combinedBackPull.length === 16 &&
+      filteredByGymQuadriceps.length === 3 &&
       filteredByGymQuadriceps[0].id === 'ex_quadriceps_cadeira_extensora',
     'TESTE 07',
     'Filtros por Grupo Muscular, Pesquisa Combinada e Disponibilidade na Academia',
-    'Todos os 11 filtros de grupo muscular (incluindo Costas com 8 exercícios e 5 variações de remada) e filtros combinados retornaram subconjuntos exatos.'
+    'Todos os 16 filtros de grupo muscular (incluindo Costas com 29 exercícios e 16 variações de remada) e filtros combinados retornaram subconjuntos exatos.'
   );
 
   // ===========================================================================
@@ -902,8 +909,15 @@ async function runCheckpoint03TestSuite() {
   // da biblioteca estão em estruturas estáticas locais em TypeScript e que os componentes SVG
   // e placeholders renderizam localmente sem disparar requisições de rede para imagens externas.
   // A validação de Service Worker e modo avião real depende de execução em navegador/dispositivo.
+  // illustrationId aceita os dois prefixos locais do projeto: 'svg_exercise_'
+  // (ilustrações vetoriais) e '3d_ex_' (imagens 3D locais em public/images).
+  // Ambos são chaves locais, sem URL externa.
   const noExternalImageUrlsInCatalog = DEFAULT_EXERCISES_CATALOG.every(
-    (ex) => !('imageUrl' in ex) && (!ex.illustrationId || ex.illustrationId.startsWith('svg_exercise_'))
+    (ex) =>
+      !('imageUrl' in ex) &&
+      (!ex.illustrationId ||
+        ex.illustrationId.startsWith('svg_exercise_') ||
+        ex.illustrationId.startsWith('3d_ex_'))
   );
   const allIllustrationsRenderLocallyWithoutNetwork = DEFAULT_EXERCISES_CATALOG.every((ex) => {
     const el = StandardExerciseSvg({
@@ -919,11 +933,11 @@ async function runCheckpoint03TestSuite() {
     noExternalImageUrlsInCatalog && allIllustrationsRenderLocallyWithoutNetwork,
     'TESTE 11',
     'Catálogo Estático Local e Renderização de Ilustrações SVG/Placeholders sem Requisição de Rede (Escopo Node.js)',
-    'Dados em estruturas estáticas locais e 109 ilustrações locais renderizadas em memória sem dependência de URLs externas de imagem.'
+    `Dados em estruturas estáticas locais e ${DEFAULT_EXERCISES_CATALOG.length} ilustrações locais renderizadas em memória sem dependência de URLs externas de imagem.`
   );
 
   // ===========================================================================
-  // TESTE 12: Preservação integral dos CHECKPOINTS 01 e 02 (Bancos, 7 Stores, 54 Equipamentos e Mídia)
+  // TESTE 12: Preservação integral dos CHECKPOINTS 01 e 02 (Bancos, 7 Stores, 55 Equipamentos e Mídia)
   // ===========================================================================
   const cpDbFactory = new IDBFactory();
   const cpDb = new FitAppDB(cpDbFactory);
@@ -958,7 +972,7 @@ async function runCheckpoint03TestSuite() {
 
   assert(
     storesIntact &&
-      DEFAULT_EQUIPMENTS_CATALOG.length === 54 &&
+      DEFAULT_EQUIPMENTS_CATALOG.length === 55 &&
       savedProfile?.name === 'Atleta Checkpoint 03' &&
       savedEquipments.length === 1 &&
       isExerciseCompatibleWithGym(
@@ -966,8 +980,8 @@ async function runCheckpoint03TestSuite() {
         new Set(savedEquipments.map((e) => e.id))
       ) === true,
     'TESTE 12',
-    'Preservação Integral dos CHECKPOINTS 01 e 02 (fit_app_db, 7 Tabelas e 54 Equipamentos)',
-    'Banco fit_app_db com 7 stores intactas, catálogo de 54 equipamentos preservado e integrado à biblioteca.'
+    'Preservação Integral dos CHECKPOINTS 01 e 02 (fit_app_db, 7 Tabelas e 55 Equipamentos)',
+    'Banco fit_app_db com 7 stores intactas, catálogo de 55 equipamentos preservado e integrado à biblioteca.'
   );
 
   // ===========================================================================

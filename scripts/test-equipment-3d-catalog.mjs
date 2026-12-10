@@ -61,8 +61,12 @@ const imageIds = [
   'std_cardio_simulador_escada',
 ];
 const ids = [...catalog.matchAll(/id:\s*'([^']+)'/g)].map(m => m[1]);
-assert.equal(ids.length, 54, `Esperados 54 equipamentos, encontrados ${ids.length}`);
-assert.equal(new Set(ids).size, 54, 'IDs duplicados no catálogo');
+// CP10: o catálogo passou de 54 para 55 equipamentos com a Máquina de
+// Abdominal (std_general_maquina_abdominal). A lista imageIds abaixo segue
+// com 54 entradas: o novo equipamento ainda não possui render 3D individual
+// e usa o StandardEquipmentSvg (fallback) já verificado no fim deste teste.
+assert.equal(ids.length, 55, `Esperados 55 equipamentos, encontrados ${ids.length}`);
+assert.equal(new Set(ids).size, 55, 'IDs duplicados no catálogo');
 assert.ok(ids.includes('std_chest_supino_reto_barra'), 'ID do piloto ausente');
 for (const id of imageIds) {
   assert.ok(fs.existsSync(path.join(root, `public/images/equipments/3d/${id}.webp`)), `Imagem 3D ausente: ${id}`);
@@ -74,7 +78,7 @@ assert.ok(view.includes('width={realisticImage.width}') && view.includes('height
 assert.ok(view.includes('React.memo<EquipmentIllustrationProps>'), 'Componente de equipamentos não está memoizado');
 assert.ok(view.includes('<StandardEquipmentSvg id={equipmentId}'), 'Fallback SVG original ausente');
 assert.ok(view.includes('loading="lazy"') && view.includes('decoding="async"'), 'Carregamento otimizado ausente');
-console.log('PASS: catálogo oficial contém 54 IDs únicos');
+console.log('PASS: catálogo oficial contém 55 IDs únicos');
 console.log(`PASS: ${imageIds.length} imagens 3D individuais vinculadas aos IDs corretos`);
 console.log('PASS: carregamento lazy/async configurado');
 console.log('PASS: SVG original preservado como fallback para os equipamentos ainda sem render 3D');
