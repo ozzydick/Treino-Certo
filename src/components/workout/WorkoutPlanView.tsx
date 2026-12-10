@@ -17,6 +17,7 @@ import {
   FileDown,
   History,
   Layers,
+  Pencil,
   Play,
   Plus,
   Repeat,
@@ -35,7 +36,7 @@ import {
 import { useEquipments } from '../../context/EquipmentsContext';
 import { useWorkout } from '../../context/WorkoutContext';
 import { useCustomExercises } from '../../context/CustomExercisesContext';
-import { ExerciseItem, NavigationTab, WorkoutDivision, WorkoutPlanItem } from '../../types';
+import { ExerciseItem, NavigationTab, WorkoutDivision, WorkoutPlanExercise, WorkoutPlanItem } from '../../types';
 import { ExerciseDetailModal } from '../exercises/ExerciseDetailModal';
 import { ExerciseIllustration } from '../exercises/ExerciseIllustration';
 import { WorkoutExecutionView } from './WorkoutExecutionView';
@@ -50,6 +51,12 @@ import {
   formatLastTrainedAt,
   getRecoveringMusclesForDivision,
 } from '../../utils/todayWorkout';
+import {
+  clampQuickEditDraft,
+  updatePlanExercisePrescription,
+  validateQuickEditDraft,
+  type QuickEditDraft,
+} from '../../utils/planQuickEdit';
 
 interface WorkoutPlanViewProps {
   onOpenEquipments?: () => void;
@@ -85,6 +92,16 @@ export function WorkoutPlanView({ onOpenEquipments }: WorkoutPlanViewProps) {
   const [pendingDivision, setPendingDivision] = useState<WorkoutDivision | null>(null);
   const [isRecoveryModalOpen, setIsRecoveryModalOpen] = useState(false);
   const [isStartingWorkout, setIsStartingWorkout] = useState(false);
+  // CP16 — edição rápida de um exercício direto na lista (sem abrir o editor)
+  const [quickEditId, setQuickEditId] = useState<string | null>(null);
+  const [quickEditDraft, setQuickEditDraft] = useState<QuickEditDraft>({
+    sets: 3,
+    reps: '10-12',
+    weight: '',
+    rest: 60,
+  });
+  const [quickEditError, setQuickEditError] = useState<string | null>(null);
+  const [isSavingQuickEdit, setIsSavingQuickEdit] = useState(false);
 
   useEffect(() => {
     void ensureCatalogLoaded().catch((error) => {
@@ -187,6 +204,55 @@ export function WorkoutPlanView({ onOpenEquipments }: WorkoutPlanViewProps) {
     if (displayedPlan) {
       setPlanToEdit(displayedPlan);
       setIsEditorOpen(true);
+    }
+  };
+
+  // CP16 — edição rápida: abre o formulário inline de um exercício da lista.
+  const handleOpenQuickEdit = (planEx: WorkoutPlanExercise) => {
+    setQuickEditId(planEx.id);
+    setQuickEditDraft({
+      sets: planEx.prescribedSets,
+      reps: planEx.prescribedReps,
+      weight: planEx.prescribedWeightKg !== undefined ? String(planEx.prescribedWeightKg) : '',
+      rest: planEx.restIntervalSeconds,
+    });
+    setQuickEditError(null);
+  };
+
+  // CP16 — salva só o exercício editado, sem abrir o editor da ficha inteira.
+  const handleSaveQuickEdit = async (planEx: WorkoutPlanExercise) => {
+    if (!displayedPlan || !currentDivision) return;
+    const validationError = validateQuickEditDraft(quickEditDraft);
+    if (validationError) {
+      setQuickEditError(validationError);
+      return;
+    }
+    const clamped = clampQuickEditDraft(quickEditDraft);
+    const updatedPlan = updatePlanExercisePrescription(
+      displayedPlan,
+      currentDivision.id,
+      planEx.id,
+      {
+        prescribedSets: clamped.sets,
+        prescribedReps: clamped.reps,
+        prescribedWeightKg: clamped.weightKg,
+        restIntervalSeconds: clamped.rest,
+      }
+    );
+    if (!updatedPlan) {
+      setQuickEditError('Não foi possível encontrar este exercício na ficha.');
+      return;
+    }
+    setIsSavingQuickEdit(true);
+    setQuickEditError(null);
+    try {
+      await savePlan(updatedPlan);
+      setQuickEditId(null);
+    } catch (e) {
+      console.error('Falha ao salvar edição rápida do exercício:', e);
+      setQuickEditError('Falha ao salvar. Tente novamente.');
+    } finally {
+      setIsSavingQuickEdit(false);
     }
   };
 
@@ -436,42 +502,46 @@ export function WorkoutPlanView({ onOpenEquipments }: WorkoutPlanViewProps) {
           </div>
         </div>
 
-        {/* Ações Superiores */}
-        <div className="flex items-center gap-2 flex-wrap">
-          <button
-            onClick={() => setCurrentView('history')}
-            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold transition-colors"
-          >
-            <History className="w-4 h-4 text-orange-400" />
-            <span>Histórico de Treinos</span>
-          </button>
-
-          <button
-            onClick={() => setIsImportOpen(true)}
-            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold transition-colors"
-          >
-            <Upload className="w-4 h-4 text-orange-400" />
-            <span>Importar Ficha</span>
-          </button>
-
-          {displayedPlan && (
-            <button
-              onClick={handleExportCurrentPlan}
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold transition-colors"
-              title="Exportar esta ficha em JSON (pode ser importada de volta)"
-            >
-              <FileDown className="w-4 h-4 text-orange-400" />
-              <span>Exportar JSON</span>
-            </button>
-          )}
-
+        {/* CP16 — ação principal isolada em destaque; secundárias discretas.
+            Sem ficha, o topo mostra só "Nova Ficha": Histórico e Importar já
+            estão no cartão de estado vazio, sem duplicação. */}
+        <div className="flex flex-col items-stretch sm:items-end gap-2 w-full sm:w-auto">
           <button
             onClick={handleCreateNewPlan}
-            className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-xs font-semibold shadow-md shadow-orange-500/20 transition-all"
+            className="flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold shadow-md shadow-orange-500/20 transition-all"
           >
             <Plus className="w-4 h-4" />
             <span>Nova Ficha</span>
           </button>
+
+          {displayedPlan && (
+            <div className="flex items-center gap-1.5 flex-wrap justify-end">
+              <button
+                onClick={() => setCurrentView('history')}
+                className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-transparent hover:bg-slate-800 text-slate-400 hover:text-slate-200 text-[11px] font-medium transition-colors"
+              >
+                <History className="w-3.5 h-3.5 text-orange-400" />
+                <span>Histórico de Treinos</span>
+              </button>
+
+              <button
+                onClick={() => setIsImportOpen(true)}
+                className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-transparent hover:bg-slate-800 text-slate-400 hover:text-slate-200 text-[11px] font-medium transition-colors"
+              >
+                <Upload className="w-3.5 h-3.5 text-orange-400" />
+                <span>Importar Ficha</span>
+              </button>
+
+              <button
+                onClick={handleExportCurrentPlan}
+                className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-transparent hover:bg-slate-800 text-slate-400 hover:text-slate-200 text-[11px] font-medium transition-colors"
+                title="Exportar esta ficha em JSON (pode ser importada de volta)"
+              >
+                <FileDown className="w-3.5 h-3.5 text-orange-400" />
+                <span>Exportar JSON</span>
+              </button>
+            </div>
+          )}
         </div>
       </div>
 
@@ -485,6 +555,44 @@ export function WorkoutPlanView({ onOpenEquipments }: WorkoutPlanViewProps) {
             <h2 className="text-lg font-bold text-white">Nenhuma Ficha Cadastrada</h2>
             <p className="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-lg mx-auto">
               O Treino Certo não prescreve treinos aleatórios: o aplicativo é sua ferramenta oficial para organizar a prescrição passada pelo seu instrutor, consultar a biomecânica correta em 3D e registrar o aumento das suas cargas a cada série.
+            </p>
+            <p className="text-xs text-slate-400 leading-relaxed max-w-lg mx-auto">
+              Uma ficha é dividida em <strong className="text-slate-200">treinos</strong> — Treino A, Treino B, Treino C — e cada treino tem seus exercícios com séries, repetições e carga.
+            </p>
+          </div>
+
+          {/* CP16 — fluxo antecipado: o que vem depois de criar a ficha */}
+          <ol className="max-w-lg mx-auto grid grid-cols-3 gap-2 text-left">
+            {[
+              { n: '1', title: 'Crie sua ficha', text: 'Manual, importada ou de exemplo' },
+              { n: '2', title: 'Inicie o treino', text: 'O botão aparece no treino do dia' },
+              { n: '3', title: 'Registre as cargas', text: 'Acompanhe recordes e evolução' },
+            ].map((step) => (
+              <li
+                key={step.n}
+                className="rounded-xl bg-slate-900 border border-slate-800 p-3 space-y-1"
+              >
+                <span className="w-6 h-6 rounded-full bg-orange-500/20 text-orange-400 text-xs font-black flex items-center justify-center">
+                  {step.n}
+                </span>
+                <p className="text-xs font-bold text-white leading-snug">{step.title}</p>
+                <p className="text-[11px] text-slate-400 leading-snug">{step.text}</p>
+              </li>
+            ))}
+          </ol>
+
+          <div className="pt-1">
+            <button
+              type="button"
+              disabled
+              title="Crie ou importe uma ficha para liberar o início do treino"
+              className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3 bg-slate-800 text-slate-500 text-xs font-bold rounded-xl border border-slate-700 cursor-not-allowed"
+            >
+              <Play className="w-4 h-4 fill-current" /> Iniciar Treino
+            </button>
+            <p className="text-[11px] text-slate-500 mt-2">
+              O botão de iniciar fica desabilitado até você ter uma ficha — depois ele aparece
+              no treino do dia e em cada divisão da ficha.
             </p>
           </div>
 
@@ -704,8 +812,9 @@ export function WorkoutPlanView({ onOpenEquipments }: WorkoutPlanViewProps) {
                   return (
                     <div
                       key={planEx.id || exIdx}
-                      className="bg-slate-850 border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 hover:border-slate-700 transition-all shadow-md"
+                      className="bg-slate-850 border border-slate-800 rounded-2xl shadow-md overflow-hidden hover:border-slate-700 transition-all"
                     >
+                    <div className="p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                       <div className="flex items-center gap-3.5 min-w-0 flex-1">
                         <span className="w-7 h-7 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 text-xs font-bold flex items-center justify-center flex-shrink-0">
                           {exIdx + 1}
@@ -766,8 +875,16 @@ export function WorkoutPlanView({ onOpenEquipments }: WorkoutPlanViewProps) {
                         </div>
                       </div>
 
-                      {/* Botão para Ver Técnica */}
+                      {/* CP16 — edição rápida de séries/reps/carga/descanso */}
                       <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
+                        <button
+                          onClick={() => handleOpenQuickEdit(planEx)}
+                          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-700/80 text-xs font-medium transition-colors"
+                          title="Editar séries, repetições, carga e descanso deste exercício"
+                        >
+                          <Pencil className="w-3.5 h-3.5 text-orange-400" />
+                          <span>Editar</span>
+                        </button>
                         {catalogEx && (
                           <button
                             onClick={() => setDetailModalExercise(catalogEx)}
@@ -778,6 +895,101 @@ export function WorkoutPlanView({ onOpenEquipments }: WorkoutPlanViewProps) {
                           </button>
                         )}
                       </div>
+                    </div>
+
+                    {/* CP16 — formulário inline de edição rápida */}
+                    {quickEditId === planEx.id && (
+                      <div className="border-t border-slate-800 bg-slate-900/60 p-4 space-y-3">
+                        <p className="text-xs font-semibold text-slate-200">
+                          Edição rápida — {exerciseName}
+                        </p>
+                        <div className="grid grid-cols-4 gap-2">
+                          <label className="block">
+                            <span className="text-[10px] font-semibold text-slate-400 uppercase">Séries</span>
+                            <input
+                              type="number"
+                              min={1}
+                              max={20}
+                              value={quickEditDraft.sets}
+                              onChange={(e) =>
+                                setQuickEditDraft((d) => ({
+                                  ...d,
+                                  sets: parseInt(e.target.value, 10) || 1,
+                                }))
+                              }
+                              className="mt-0.5 w-full px-2 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-white text-xs focus:outline-none focus:border-orange-500/60"
+                            />
+                          </label>
+                          <label className="block">
+                            <span className="text-[10px] font-semibold text-slate-400 uppercase">Reps</span>
+                            <input
+                              type="text"
+                              value={quickEditDraft.reps}
+                              onChange={(e) =>
+                                setQuickEditDraft((d) => ({ ...d, reps: e.target.value }))
+                              }
+                              className="mt-0.5 w-full px-2 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-white text-xs focus:outline-none focus:border-orange-500/60"
+                            />
+                          </label>
+                          <label className="block">
+                            <span className="text-[10px] font-semibold text-slate-400 uppercase">Carga (kg)</span>
+                            <input
+                              type="number"
+                              min={0}
+                              step={0.5}
+                              value={quickEditDraft.weight}
+                              placeholder="—"
+                              onChange={(e) =>
+                                setQuickEditDraft((d) => ({ ...d, weight: e.target.value }))
+                              }
+                              className="mt-0.5 w-full px-2 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-white text-xs focus:outline-none focus:border-orange-500/60"
+                            />
+                          </label>
+                          <label className="block">
+                            <span className="text-[10px] font-semibold text-slate-400 uppercase">Desc. (s)</span>
+                            <input
+                              type="number"
+                              min={0}
+                              step={5}
+                              value={quickEditDraft.rest}
+                              onChange={(e) =>
+                                setQuickEditDraft((d) => ({
+                                  ...d,
+                                  rest: parseInt(e.target.value, 10) || 0,
+                                }))
+                              }
+                              className="mt-0.5 w-full px-2 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-white text-xs focus:outline-none focus:border-orange-500/60"
+                            />
+                          </label>
+                        </div>
+                        {quickEditError && (
+                          <p className="text-xs text-red-400">{quickEditError}</p>
+                        )}
+                        <p className="text-[11px] text-slate-500">
+                          Para reordenar, trocar ou remover o exercício, use “Editar Ficha”.
+                        </p>
+                        <div className="flex items-center justify-end gap-2">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setQuickEditId(null);
+                              setQuickEditError(null);
+                            }}
+                            className="px-3 py-2 text-xs font-semibold text-slate-300 hover:text-white rounded-xl hover:bg-slate-800 transition-colors"
+                          >
+                            Cancelar
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => void handleSaveQuickEdit(planEx)}
+                            disabled={isSavingQuickEdit}
+                            className="px-4 py-2 bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold rounded-xl shadow-md shadow-orange-500/20 transition disabled:opacity-50"
+                          >
+                            {isSavingQuickEdit ? 'Salvando…' : 'Salvar'}
+                          </button>
+                        </div>
+                      </div>
+                    )}
                     </div>
                   );
                 })}

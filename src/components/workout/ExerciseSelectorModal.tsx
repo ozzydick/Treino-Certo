@@ -239,7 +239,8 @@ export function ExerciseSelectorModal({
 
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <h4 className="text-sm font-semibold text-white truncate">
+                          {/* CP16 — nome sem corte: pode quebrar em 2 linhas */}
+                          <h4 className="text-sm font-semibold text-white leading-snug">
                             {exercise.name}
                           </h4>
                           <span className="text-[10px] px-2 py-0.5 rounded-full bg-slate-700 text-slate-300 font-medium">
@@ -260,7 +261,8 @@ export function ExerciseSelectorModal({
                             </span>
                           )}
                         </div>
-                        <p className="text-xs text-slate-400 truncate mt-0.5">
+                        {/* CP16 — descrição em até 2 linhas, sem corte no meio da frase */}
+                        <p className="text-xs text-slate-400 line-clamp-2 mt-0.5">
                           {exercise.shortDescription}
                         </p>
                       </div>

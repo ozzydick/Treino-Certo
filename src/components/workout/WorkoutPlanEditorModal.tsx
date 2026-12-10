@@ -76,6 +76,17 @@ export function WorkoutPlanEditorModal({
 
   const currentDivision = divisions[activeDivisionIndex] || divisions[0];
 
+  // CP16 — por que o botão Salvar está desabilitado (explicado no rodapé).
+  const totalExercises = divisions.reduce((acc, d) => acc + d.exercises.length, 0);
+  const saveBlockReason = !name.trim()
+    ? 'Informe o nome da ficha para salvar.'
+    : totalExercises === 0
+    ? 'Adicione ao menos 1 exercício para salvar.'
+    : divisions.some((d) => d.exercises.length === 0)
+    ? 'Todas as divisões precisam de ao menos 1 exercício para salvar.'
+    : null;
+  const canSave = saveBlockReason === null;
+
   const handleAddDivision = () => {
     const letters = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
     const nextLetter = letters[divisions.length] || `${divisions.length + 1}`;
@@ -363,6 +374,13 @@ export function WorkoutPlanEditorModal({
               </button>
             </div>
 
+            {/* CP16 — o que é uma divisão, sem jargão */}
+            <p className="text-[11px] text-slate-400 leading-relaxed">
+              Uma <strong className="text-slate-200">divisão</strong> é um dia de treino da
+              ficha — por exemplo, Treino A (peito e tríceps), Treino B (costas e bíceps). A
+              ficha é o conjunto das divisões, e cada divisão tem seus exercícios.
+            </p>
+
             {/* Division Tabs */}
             <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-thin">
               {divisions.map((div, idx) => {
@@ -633,22 +651,31 @@ export function WorkoutPlanEditorModal({
         </div>
 
         {/* Footer actions */}
-        <div className="px-5 py-3.5 border-t border-slate-800 bg-slate-900/90 flex items-center justify-between">
-          <button
-            type="button"
-            onClick={onClose}
-            className="px-4 py-2 text-xs font-medium text-slate-300 hover:text-white rounded-lg hover:bg-slate-800 transition-colors"
-          >
-            Cancelar
-          </button>
+        <div className="px-5 py-3.5 border-t border-slate-800 bg-slate-900/90 flex flex-col gap-2">
+          {saveBlockReason && (
+            <p className="text-[11px] text-amber-300/90 text-center sm:text-right">
+              {saveBlockReason}
+            </p>
+          )}
+          <div className="flex items-center justify-between">
+            <button
+              type="button"
+              onClick={onClose}
+              className="px-4 py-2 text-xs font-medium text-slate-300 hover:text-white rounded-lg hover:bg-slate-800 transition-colors"
+            >
+              Cancelar
+            </button>
 
-          <button
-            type="button"
-            onClick={handleSave}
-            className="flex items-center gap-2 px-5 py-2.5 bg-orange-500 hover:bg-orange-600 text-white text-xs font-semibold rounded-xl shadow-lg shadow-orange-500/20 transition-all"
-          >
-            <Check className="w-4 h-4" /> Salvar Ficha de Treino
-          </button>
+            <button
+              type="button"
+              onClick={handleSave}
+              disabled={!canSave}
+              title={saveBlockReason || 'Salvar ficha de treino'}
+              className="flex items-center gap-2 px-5 py-2.5 bg-orange-500 hover:bg-orange-600 text-white text-xs font-semibold rounded-xl shadow-lg shadow-orange-500/20 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              <Check className="w-4 h-4" /> Salvar Ficha de Treino
+            </button>
+          </div>
         </div>
       </div>
 
