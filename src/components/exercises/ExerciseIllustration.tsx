@@ -39,6 +39,7 @@ const MUSCLE_GROUP_ACCENT: Record<
   lombar: { stroke: '#EAB308', body: '#E2E8F0', equipment: '#64748B' },
   adutores_abdutores: { stroke: '#EC4899', body: '#E2E8F0', equipment: '#64748B' },
   pescoco: { stroke: '#94A3B8', body: '#E2E8F0', equipment: '#64748B' },
+  alongamento_mobilidade: { stroke: '#A3E635', body: '#E2E8F0', equipment: '#64748B' },
 };
 
 /**

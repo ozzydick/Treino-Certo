@@ -69,16 +69,16 @@ async function assertThrowsAsync(fn, testCode, testTitle, details = '') {
 // --- Item 1: deduplicação ---------------------------------------------------
 const catalogIds = DEFAULT_EXERCISES_CATALOG.map((e) => e.id);
 assert(
-  DEFAULT_EXERCISES_CATALOG.length === 309,
+  DEFAULT_EXERCISES_CATALOG.length === 325,
   'CP18-01',
-  'Catálogo deduplicado: 312 → 309 exercícios',
+  'Catálogo deduplicado: 312 → 309 exercícios (325 após o CP24)',
   `Total atual: ${DEFAULT_EXERCISES_CATALOG.length}`
 );
 assert(
   new Set(catalogIds).size === catalogIds.length,
   'CP18-02',
   'Nenhum ID duplicado no catálogo',
-  '309 IDs únicos'
+  '325 IDs únicos'
 );
 assert(
   !['ex_corpo_kettlebell_swing_bloco05', 'ex_corpo_thruster_halteres', 'ex_gluteos_extensao_quadril_banco_45'].some((id) => catalogIds.includes(id)),
@@ -342,9 +342,9 @@ assert(
 );
 const gymView = readSrc('src/components/equipments/GymEquipmentsView.tsx');
 assert(
-  gymView.includes('item.aliases') && gymView.includes('309 exercícios'),
+  gymView.includes('item.aliases') && gymView.includes('325 exercícios'),
   'CP18-30',
-  'Busca da Academia usa os aliases e o banner mostra 309 exercícios',
+  'Busca da Academia usa os aliases e o banner mostra 325 exercícios',
   'Total atualizado após a deduplicação'
 );
 const libraryView = readSrc('src/components/exercises/ExerciseLibraryView.tsx');

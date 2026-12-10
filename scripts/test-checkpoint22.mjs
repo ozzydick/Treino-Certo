@@ -142,7 +142,7 @@ const missingInCatalog = BATCH.filter(({ id }) => !DEFAULT_EXERCISES_CATALOG.som
 assert(
   missingInCatalog.length === 0,
   'CP22-04',
-  'Os 8 exercícios existem no catálogo oficial (309 exercícios)',
+  'Os 8 exercícios existem no catálogo oficial (325 exercícios)',
   `Catálogo: ${DEFAULT_EXERCISES_CATALOG.length} exercícios`
 );
 
@@ -195,9 +195,9 @@ const missingFiles = DEFAULT_EXERCISES_CATALOG.filter(
   (ex) => !filesInPublic.includes(`${ex.id}.webp`)
 );
 assert(
-  missingFiles.length === 142,
+  missingFiles.length === 158,
   'CP22-08',
-  'Exercícios sem imagem real: 142 arquivos ausentes (eram 143 antes do CP22)',
+  'Exercícios sem imagem real: 158 arquivos ausentes (eram 143 antes do CP22; 158 após o CP24)',
   `Catálogo: ${DEFAULT_EXERCISES_CATALOG.length} | Arquivos WebP no diretório: ${filesInPublic.filter((f) => f.endsWith('.webp')).length} | Ausentes: ${missingFiles.length}`
 );
 

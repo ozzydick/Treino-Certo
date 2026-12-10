@@ -21,6 +21,7 @@ export const ORDERED_MUSCLE_GROUPS: readonly MuscleGroupId[] = [
   'lombar',
   'adutores_abdutores',
   'pescoco',
+  'alongamento_mobilidade',
 ];
 
 export type ExplicitCustomCompatibilityMap = Record<string, Array<string | string[]>>;

@@ -342,9 +342,10 @@ async function runCheckpoint03TestSuite() {
   );
 
   // ===========================================================================
-  // TESTE 03: Grupos musculares válidos e cobertura dos 16 grupos oficiais
+  // TESTE 03: Grupos musculares válidos e cobertura dos 17 grupos oficiais
   // (11 grupos do Checkpoint 03 + 5 grupos adicionados no CP10: antebraços,
-  // trapézio, lombar, adutores e abdutores, pescoço)
+  // trapézio, lombar, adutores e abdutores, pescoço + 1 grupo adicionado no
+  // CP24: alongamento e mobilidade)
   // ===========================================================================
   const expectedMuscleGroups = [
     'peito',
@@ -363,9 +364,10 @@ async function runCheckpoint03TestSuite() {
     'lombar',
     'adutores_abdutores',
     'pescoco',
+    'alongamento_mobilidade',
   ];
   const exact11GroupsOrder =
-    ORDERED_MUSCLE_GROUPS.length === 16 &&
+    ORDERED_MUSCLE_GROUPS.length === 17 &&
     expectedMuscleGroups.every((g, i) => ORDERED_MUSCLE_GROUPS[i] === g);
 
   const countsByGroup = getExerciseCountByMuscleGroup(DEFAULT_EXERCISES_CATALOG);
@@ -388,7 +390,7 @@ async function runCheckpoint03TestSuite() {
   assert(
     exact11GroupsOrder && everyGroupHasExercises && allPrimaryAndSecondaryGroupsValid,
     'TESTE 03',
-    'Grupos Musculares Válidos e Distribuição nos 16 Grupos Oficiais',
+    'Grupos Musculares Válidos e Distribuição nos 17 Grupos Oficiais',
     distributionSummary
   );
 
@@ -544,13 +546,13 @@ async function runCheckpoint03TestSuite() {
 
   assert(
     allGroupFiltersAccurate &&
-      countsByGroup.costas === 29 &&
-      combinedBackPull.length === 16 &&
+      countsByGroup.costas === 31 &&
+      combinedBackPull.length === 17 &&
       filteredByGymQuadriceps.length === 3 &&
       filteredByGymQuadriceps[0].id === 'ex_quadriceps_cadeira_extensora',
     'TESTE 07',
     'Filtros por Grupo Muscular, Pesquisa Combinada e Disponibilidade na Academia',
-    'Todos os 16 filtros de grupo muscular (incluindo Costas com 29 exercícios e 16 variações de remada) e filtros combinados retornaram subconjuntos exatos.'
+    'Todos os 17 filtros de grupo muscular (incluindo Costas com 31 exercícios e 17 variações de remada) e filtros combinados retornaram subconjuntos exatos.'
   );
 
   // ===========================================================================

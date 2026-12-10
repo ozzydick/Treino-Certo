@@ -15,13 +15,15 @@ import { ORDERED_MUSCLE_GROUPS, buildExplicitCustomCompatibilityMap } from './ex
 import type { ExplicitCustomCompatibilityMap } from './exerciseCatalogMeta';
 import { EXERCISES_EXPANSION_A } from './exercisesExpansionA';
 import { EXERCISES_EXPANSION_B } from './exercisesExpansionB';
+import { EXERCISES_EXPANSION_C } from './exercisesExpansionC';
 import { EXERCISES_INSTRUCTOR_FICHAS } from './exercisesInstructorFichas';
 export { ORDERED_MUSCLE_GROUPS, buildExplicitCustomCompatibilityMap } from './exerciseCatalogMeta';
 export type { ExplicitCustomCompatibilityMap } from './exerciseCatalogMeta';
 
 /**
- * Ordem oficial dos 16 grupos musculares da biblioteca do TREINO CERTO
- * (11 grupos do Checkpoint 03 + 5 grupos adicionados no CP10).
+ * Ordem oficial dos 17 grupos musculares da biblioteca do TREINO CERTO
+ * (11 grupos do Checkpoint 03 + 5 grupos adicionados no CP10 + 1 grupo
+ * adicionado no CP24: alongamento e mobilidade).
  */
 
 /**
@@ -129,8 +131,9 @@ export function isExternalVideoVerifiedAndValid(
  * Catálogo oficial de exercícios do TREINO CERTO (Checkpoint 03 em expansão).
  *
  * Diretrizes seguidas:
- * - Exercícios distribuídos nos 16 grupos musculares oficiais
- *   (11 grupos do Checkpoint 03 + 5 grupos adicionados no CP10).
+ * - Exercícios distribuídos nos 17 grupos musculares oficiais
+ *   (11 grupos do Checkpoint 03 + 5 grupos adicionados no CP10 + 1 grupo
+ *   adicionado no CP24: alongamento e mobilidade).
  * - Compatibilidade biomecânica real utilizando exclusivamente os IDs oficiais do Checkpoint 02,
  *   com combinações obrigatórias (AND) e alternativas independentes (OR) explícitas em `equipmentAlternatives`.
  * - Instruções técnicas completas, claras e fundamentadas.
@@ -4222,6 +4225,9 @@ export const DEFAULT_EXERCISES_CATALOG: readonly ExerciseItem[] = [
   // nominal padrão (sem ilustração específica nem vídeo externo não verificado).
   ...EXERCISES_EXPANSION_A,
   ...EXERCISES_EXPANSION_B,
+  // CP24 — Exercícios que faltavam (prints da biblioteca de outro app):
+  // 16 exercícios novos, incluindo o grupo novo "Alongamento e mobilidade".
+  ...EXERCISES_EXPANSION_C,
   // CP10 — Fichas do instrutor (Treinos A e B): as 2 variações que faltavam
   // na biblioteca ("Puxada Alta com Pegada Fechada" e "Abdominal na Máquina").
   // As outras 13 prescrições já estavam cobertas por registros existentes.

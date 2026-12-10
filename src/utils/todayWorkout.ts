@@ -54,6 +54,7 @@ export const RECOVERY_THRESHOLD_HOURS: Record<MuscleGroupId, number> = {
   lombar: 48,
   adutores_abdutores: 48,
   pescoco: 48,
+  alongamento_mobilidade: 48,
 };
 
 export type MuscleRecoveryStatus = 'today' | 'recovering' | 'recovered' | 'never';
@@ -93,7 +94,7 @@ function sameLocalDay(aMs: number, bMs: number): boolean {
 }
 
 /**
- * Para cada um dos 16 grupos musculares, encontra o último treino a partir
+ * Para cada um dos 17 grupos musculares, encontra o último treino a partir
  * das sessões concluídas. Um grupo conta como treinado quando aparece como
  * músculo principal OU secundário de um exercício com ao menos uma série
  * concluída (não pulada, com repetições registradas) — o trabalho secundário

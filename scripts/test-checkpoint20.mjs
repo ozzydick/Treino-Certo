@@ -118,7 +118,7 @@ PILOT.forEach(({ id, file }, index) => {
 assert(
   PILOT.every(({ id }) => DEFAULT_EXERCISES_CATALOG.some((ex) => ex.id === id)),
   'CP20-07',
-  'Os 2 exercícios do piloto existem no catálogo oficial (309 exercícios)',
+  'Os 2 exercícios do piloto existem no catálogo oficial (325 exercícios)',
   `Catálogo: ${DEFAULT_EXERCISES_CATALOG.length} exercícios`
 );
 
@@ -148,9 +148,9 @@ const missingFiles = DEFAULT_EXERCISES_CATALOG.filter(
   (ex) => !filesInPublic.includes(`${ex.id}.webp`)
 );
 assert(
-  missingFiles.length === 142,
+  missingFiles.length === 158,
   'CP20-10',
-  'Exercícios sem imagem real: 142 arquivos ausentes (145 antes do piloto; 143 após o CP20; 142 após o CP22)',
+  'Exercícios sem imagem real: 158 arquivos ausentes (145 antes do piloto; 143 após o CP20; 142 após o CP22; 158 após o CP24)',
   `Catálogo: ${DEFAULT_EXERCISES_CATALOG.length} | Arquivos WebP no diretório: ${filesInPublic.filter((f) => f.endsWith('.webp')).length} | Ausentes: ${missingFiles.length}`
 );
 

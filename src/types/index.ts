@@ -171,7 +171,8 @@ export type MuscleGroupId =
   | 'trapezio'
   | 'lombar'
   | 'adutores_abdutores'
-  | 'pescoco';
+  | 'pescoco'
+  | 'alongamento_mobilidade';
 
 export const MUSCLE_GROUP_LABELS: Record<MuscleGroupId, string> = {
   peito: 'Peito',
@@ -190,6 +191,7 @@ export const MUSCLE_GROUP_LABELS: Record<MuscleGroupId, string> = {
   lombar: 'Lombar',
   adutores_abdutores: 'Adutores e abdutores',
   pescoco: 'Pescoço',
+  alongamento_mobilidade: 'Alongamento e mobilidade',
 };
 
 export interface ExerciseItem {

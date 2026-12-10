@@ -368,7 +368,7 @@ export const GymEquipmentsView: React.FC<Props> = ({ onBack }) => {
             Aqui estão os{' '}
             <strong className="text-white">{combinedCatalogList.length} aparelhos e equipamentos</strong>{' '}
             da academia. Toque em cada um para marcar os que a sua academia tem — os{' '}
-            <strong className="text-white">309 exercícios</strong> ficam na aba Exercícios.
+            <strong className="text-white">325 exercícios</strong> ficam na aba Exercícios.
             {totalSelectedCount === 0 && (
               <>
                 {' '}
