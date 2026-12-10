@@ -102,7 +102,7 @@ export function WorkoutHistoryView({ onBack }: WorkoutHistoryViewProps) {
       {/* Header */}
       <div className="flex items-center justify-between flex-wrap gap-4">
         <div className="flex items-center gap-3">
-          <div className="p-3 rounded-2xl bg-orange-500/10 border border-orange-500/20 text-orange-400">
+          <div className="p-3 rounded-2xl bg-primary-soft border border-primary-soft text-primary-app">
             <History className="w-6 h-6" />
           </div>
           <div>
@@ -117,7 +117,7 @@ export function WorkoutHistoryView({ onBack }: WorkoutHistoryViewProps) {
       {/* Stats Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <div className="bg-slate-850 border border-slate-800 rounded-2xl p-4 flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-orange-500/10 text-orange-400">
+          <div className="p-2.5 rounded-xl bg-primary-soft text-primary-app">
             <Dumbbell className="w-5 h-5" />
           </div>
           <div>
@@ -188,7 +188,7 @@ export function WorkoutHistoryView({ onBack }: WorkoutHistoryViewProps) {
               </div>
               <div className="bg-slate-900 rounded-xl p-3">
                 <span className="text-[10px] text-slate-500 block">Volume registrado</span>
-                <strong className="text-xl text-orange-400">{performanceInsights.totalVolumeKg.toLocaleString('pt-BR', { maximumFractionDigits: 0 })} kg</strong>
+                <strong className="text-xl text-primary-app">{performanceInsights.totalVolumeKg.toLocaleString('pt-BR', { maximumFractionDigits: 0 })} kg</strong>
                 <span className="text-[10px] text-slate-500">nas oito semanas</span>
               </div>
             </div>
@@ -224,14 +224,13 @@ export function WorkoutHistoryView({ onBack }: WorkoutHistoryViewProps) {
         )}
       </section>
 
-      {/* CP08.2 — Recordes pessoais e progressão */}
+      {/* Recordes pessoais e progressão */}
       <section className="bg-slate-850 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
         <div className="flex items-center justify-between gap-3 flex-wrap">
           <div>
             <h2 className="text-sm font-black text-white">Recordes pessoais e progressão</h2>
             <p className="text-xs text-slate-400 mt-1">Evolução calculada a partir das séries concluídas.</p>
           </div>
-          <span className="text-[10px] px-2 py-1 rounded-full bg-orange-500/10 text-orange-400">CP08.2</span>
         </div>
         {personalRecords.length === 0 ? (
           <p className="text-xs text-slate-500 bg-slate-900 rounded-xl p-4">Ainda não há séries concluídas com carga suficiente para calcular recordes. Os dados aparecerão após os próximos treinos.</p>
@@ -239,7 +238,7 @@ export function WorkoutHistoryView({ onBack }: WorkoutHistoryViewProps) {
           <>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <div className="bg-slate-900 rounded-xl p-3"><span className="text-[10px] text-slate-500 block">Exercícios com histórico</span><strong className="text-xl text-white">{personalRecords.length}</strong></div>
-              <div className="bg-slate-900 rounded-xl p-3"><span className="text-[10px] text-slate-500 block">Maior carga registrada</span><strong className="text-xl text-orange-400">{Math.max(...personalRecords.map(r => r.maxWeightKg)).toLocaleString('pt-BR')} kg</strong></div>
+              <div className="bg-slate-900 rounded-xl p-3"><span className="text-[10px] text-slate-500 block">Maior carga registrada</span><strong className="text-xl text-primary-app">{Math.max(...personalRecords.map(r => r.maxWeightKg)).toLocaleString('pt-BR')} kg</strong></div>
               <div className="bg-slate-900 rounded-xl p-3"><span className="text-[10px] text-slate-500 block">Maior 1RM estimado</span><strong className="text-xl text-emerald-400">{Math.max(...personalRecords.map(r => r.estimatedOneRepMaxKg)).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} kg</strong></div>
             </div>
             <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] gap-4">
@@ -251,7 +250,7 @@ export function WorkoutHistoryView({ onBack }: WorkoutHistoryViewProps) {
                 {selectedRecord && <div className="bg-slate-900 rounded-xl p-3 space-y-2">
                   <div><span className="text-[10px] text-slate-500 block">Recorde de carga</span><strong className="text-lg text-white">{selectedRecord.maxWeightKg.toLocaleString('pt-BR')} kg</strong></div>
                   <div><span className="text-[10px] text-slate-500 block">1RM estimado (Epley)</span><strong className="text-lg text-emerald-400">{selectedRecord.estimatedOneRepMaxKg.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} kg</strong></div>
-                  <div><span className="text-[10px] text-slate-500 block">Melhor volume em uma série</span><strong className="text-sm text-orange-400">{selectedRecord.bestSetVolumeKg.toLocaleString('pt-BR')} kg·reps</strong></div>
+                  <div><span className="text-[10px] text-slate-500 block">Melhor volume em uma série</span><strong className="text-sm text-primary-app">{selectedRecord.bestSetVolumeKg.toLocaleString('pt-BR')} kg·reps</strong></div>
                 </div>}
               </div>
               <div className="bg-slate-900/70 border border-slate-800 rounded-xl p-3">
@@ -262,7 +261,7 @@ export function WorkoutHistoryView({ onBack }: WorkoutHistoryViewProps) {
             <div className="space-y-2">
               <h3 className="text-[10px] text-slate-400 uppercase font-bold">Recordes por exercício</h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                {personalRecords.slice(0, 8).map(record => <button type="button" key={record.exerciseId} onClick={() => setSelectedProgressExerciseId(record.exerciseId)} className={`text-left rounded-xl border p-3 ${selectedExerciseId === record.exerciseId ? 'border-orange-500/50 bg-orange-500/5' : 'border-slate-800 bg-slate-900'}`}><span className="block text-xs font-semibold text-white">{record.exerciseName}</span><span className="text-[10px] text-slate-400">{record.maxWeightKg.toLocaleString('pt-BR')} kg · 1RM {record.estimatedOneRepMaxKg.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} kg</span></button>)}
+                {personalRecords.slice(0, 8).map(record => <button type="button" key={record.exerciseId} onClick={() => setSelectedProgressExerciseId(record.exerciseId)} className={`text-left rounded-xl border p-3 ${selectedExerciseId === record.exerciseId ? 'border-primary-strong bg-primary-soft-xs' : 'border-slate-800 bg-slate-900'}`}><span className="block text-xs font-semibold text-white">{record.exerciseName}</span><span className="text-[10px] text-slate-400">{record.maxWeightKg.toLocaleString('pt-BR')} kg · 1RM {record.estimatedOneRepMaxKg.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} kg</span></button>)}
               </div>
             </div>
           </>
@@ -273,17 +272,17 @@ export function WorkoutHistoryView({ onBack }: WorkoutHistoryViewProps) {
       <section className="bg-slate-850 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3">
         <div className="flex items-center justify-between gap-3 flex-wrap">
           <div className="flex items-center gap-2">
-            <SlidersHorizontal className="w-4 h-4 text-orange-400" />
+            <SlidersHorizontal className="w-4 h-4 text-primary-app" />
             <h2 className="text-sm font-bold text-white">Explorar histórico</h2>
           </div>
-          <button type="button" onClick={exportFilteredHistory} disabled={!filteredSessions.length} className="inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-orange-500/10 border border-orange-500/20 text-orange-300 text-xs font-bold disabled:opacity-40 disabled:cursor-not-allowed hover:bg-orange-500/20 transition-colors" aria-label="Exportar histórico filtrado em CSV">
+          <button type="button" onClick={exportFilteredHistory} disabled={!filteredSessions.length} className="inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-primary-soft border border-primary-soft text-primary-light text-xs font-bold disabled:opacity-40 disabled:cursor-not-allowed hover:bg-primary-soft-lg transition-colors" aria-label="Exportar histórico filtrado em CSV">
             <Download className="w-4 h-4" /> Exportar CSV
           </button>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)] gap-2">
           <label className="relative block">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
-            <input value={historySearch} onChange={event => setHistorySearch(event.target.value)} placeholder="Buscar ficha, divisão ou exercício..." aria-label="Buscar no histórico de treinos" className="w-full min-h-11 pl-9 pr-3 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-orange-500/60" />
+            <input value={historySearch} onChange={event => setHistorySearch(event.target.value)} placeholder="Buscar ficha, divisão ou exercício..." aria-label="Buscar no histórico de treinos" className="w-full min-h-11 pl-9 pr-3 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-primary-strong" />
           </label>
           <select value={historyPeriod} onChange={event => setHistoryPeriod(event.target.value as typeof historyPeriod)} aria-label="Filtrar período do histórico" className="min-h-11 px-3 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white">
             <option value="all">Todo o período</option><option value="7">Últimos 7 dias</option><option value="30">Últimos 30 dias</option><option value="90">Últimos 90 dias</option>
@@ -294,7 +293,7 @@ export function WorkoutHistoryView({ onBack }: WorkoutHistoryViewProps) {
         </div>
         <div className="flex items-center justify-between gap-3 text-[11px] text-slate-400">
           <span>{filteredSessions.length} de {sessionsHistory.length} treinos · {filteredVolume.toLocaleString('pt-BR')} kg no filtro</span>
-          {(historySearch || historyPeriod !== 'all' || historySort !== 'newest') && <button type="button" onClick={() => { setHistorySearch(''); setHistoryPeriod('all'); setHistorySort('newest'); }} className="text-orange-300 hover:text-orange-200 font-semibold">Limpar filtros</button>}
+          {(historySearch || historyPeriod !== 'all' || historySort !== 'newest') && <button type="button" onClick={() => { setHistorySearch(''); setHistoryPeriod('all'); setHistorySort('newest'); }} className="text-primary-light hover:text-primary-light font-semibold">Limpar filtros</button>}
         </div>
       </section>
 
@@ -314,7 +313,7 @@ export function WorkoutHistoryView({ onBack }: WorkoutHistoryViewProps) {
               <Search className="w-7 h-7 mx-auto text-slate-600" />
               <h3 className="text-sm font-semibold text-white">Nenhum treino encontrado</h3>
               <p className="text-xs text-slate-400">Ajuste a busca ou o período para visualizar outros registros.</p>
-              <button type="button" onClick={() => { setHistorySearch(''); setHistoryPeriod('all'); }} className="text-xs font-bold text-orange-300">Limpar busca e período</button>
+              <button type="button" onClick={() => { setHistorySearch(''); setHistoryPeriod('all'); }} className="text-xs font-bold text-primary-light">Limpar busca e período</button>
             </div>
           ) : filteredSessions.map((session: WorkoutSessionItem) => {
             const isExpanded = expandedSessionId === session.id;
@@ -341,7 +340,7 @@ export function WorkoutHistoryView({ onBack }: WorkoutHistoryViewProps) {
                   className="p-4 sm:p-5 flex items-center justify-between gap-4 cursor-pointer select-none"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-10 h-10 rounded-xl bg-orange-500/10 border border-orange-500/20 text-orange-400 flex items-center justify-center font-bold text-sm flex-shrink-0">
+                    <div className="w-10 h-10 rounded-xl bg-primary-soft border border-primary-soft text-primary-app flex items-center justify-center font-bold text-sm flex-shrink-0">
                       <Check className="w-5 h-5 text-emerald-400" />
                     </div>
                     <div className="min-w-0">
@@ -359,7 +358,7 @@ export function WorkoutHistoryView({ onBack }: WorkoutHistoryViewProps) {
                         <span className="flex items-center gap-1">
                           <Clock className="w-3.5 h-3.5 text-slate-500" /> {durationMin} min
                         </span>
-                        <span className="flex items-center gap-1 text-orange-400 font-semibold">
+                        <span className="flex items-center gap-1 text-primary-app font-semibold">
                           <Weight className="w-3.5 h-3.5" />{' '}
                           {(session.totalVolumeKg || 0).toLocaleString('pt-BR')} kg
                         </span>
@@ -393,7 +392,7 @@ export function WorkoutHistoryView({ onBack }: WorkoutHistoryViewProps) {
                   <div className="p-4 sm:p-5 border-t border-slate-800 bg-slate-900/60 space-y-4">
                     {session.notes && (
                       <div className="p-3 bg-slate-950 border border-slate-800 rounded-xl text-xs text-slate-300">
-                        <strong className="text-orange-400 block mb-0.5">
+                        <strong className="text-primary-app block mb-0.5">
                           Observações da Sessão:
                         </strong>
                         {session.notes}

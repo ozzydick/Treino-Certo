@@ -465,7 +465,7 @@ export const CustomExerciseModal: React.FC<CustomExerciseModalProps> = ({
                           type="checkbox"
                           checked={isChecked}
                           onChange={() => toggleEquipmentSelection(eq.id)}
-                          className="w-4 h-4 rounded border-slate-600 text-orange-500 focus:ring-0 cursor-pointer"
+                          className="w-4 h-4 rounded border-slate-600 accent-primary focus:ring-0 cursor-pointer"
                         />
                         <span className="flex-1 font-medium">{eq.name}</span>
                         {eq.isCustom && (

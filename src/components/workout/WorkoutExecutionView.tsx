@@ -442,8 +442,8 @@ export function WorkoutExecutionView({ onMinimize, onFinish }: WorkoutExecutionV
 
           {/* Central Timer & Controls */}
           <div className="flex items-center gap-3">
-            <div className="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-slate-950 border border-slate-800 font-mono text-sm font-bold text-orange-400 shadow-inner">
-              <Clock className="w-4 h-4 text-orange-400" />
+            <div className="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-slate-950 border border-slate-800 font-mono text-sm font-bold text-primary-app shadow-inner">
+              <Clock className="w-4 h-4 text-primary-app" />
               <span aria-label={`Tempo de treino ${formattedTime}`} aria-live="off">{formattedTime}</span>
             </div>
             {isSavingSession && (
@@ -469,7 +469,7 @@ export function WorkoutExecutionView({ onMinimize, onFinish }: WorkoutExecutionV
             <button
               onClick={() => setIsFinishModalOpen(true)}
               disabled={isFinishing || isDiscarding}
-              className="flex items-center gap-1.5 disabled:opacity-50 px-3.5 py-1.5 bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white text-xs font-bold rounded-xl shadow-md shadow-orange-500/20 transition-all"
+              className="flex items-center gap-1.5 disabled:opacity-50 px-3.5 py-1.5 bg-primary-gradient hover:bg-primary-gradient-dark text-on-primary text-xs font-bold rounded-xl shadow-md glow-primary-sm transition-all"
             >
               <Check className="w-4 h-4" /> Finalizar
             </button>
@@ -482,7 +482,7 @@ export function WorkoutExecutionView({ onMinimize, onFinish }: WorkoutExecutionV
         <div className="max-w-4xl mx-auto space-y-1.5">
           <div className="flex items-center justify-between text-[11px]">
             <span className="font-semibold text-slate-300">Progresso do treino</span>
-            <span className="font-bold tabular-nums text-orange-400">
+            <span className="font-bold tabular-nums text-primary-app">
               {completedSetsCount}/{totalSetsCount} séries · {sessionProgressPercent}%
             </span>
           </div>
@@ -495,7 +495,7 @@ export function WorkoutExecutionView({ onMinimize, onFinish }: WorkoutExecutionV
             className="h-1.5 rounded-full bg-slate-800 overflow-hidden"
           >
             <div
-              className="h-full rounded-full bg-gradient-to-r from-orange-500 to-amber-400 transition-[width] duration-300 ease-out"
+              className="h-full rounded-full bg-primary-gradient transition-[width] duration-300 ease-out"
               style={{ width: `${sessionProgressPercent}%` }}
             />
           </div>
@@ -550,7 +550,7 @@ export function WorkoutExecutionView({ onMinimize, onFinish }: WorkoutExecutionV
                   onClick={() => setCurrentExerciseIndex(idx)}
                   className={`flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all border ${
                     isSelected
-                      ? 'bg-orange-500 text-white border-orange-400 shadow-md scale-105'
+                      ? 'bg-primary-app text-on-primary border-primary-app shadow-md scale-105'
                       : isAllSetsCompleted
                       ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30'
                       : hasSomeCompleted
@@ -615,7 +615,7 @@ export function WorkoutExecutionView({ onMinimize, onFinish }: WorkoutExecutionV
           {/* Header do Exercício */}
           <div className="p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-slate-800 bg-slate-900/60">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-xl bg-orange-500/10 border border-orange-500/20 text-orange-400 flex items-center justify-center font-black text-lg">
+              <div className="w-12 h-12 rounded-xl bg-primary-soft border border-primary-soft text-primary-app flex items-center justify-center font-black text-lg">
                 {currentExerciseIndex + 1}
               </div>
               <div>
@@ -639,7 +639,7 @@ export function WorkoutExecutionView({ onMinimize, onFinish }: WorkoutExecutionV
                   )}
                 </div>
                 {currentExLog.notes && (
-                  <p className="text-xs text-orange-400 font-medium mt-0.5">
+                  <p className="text-xs text-primary-app font-medium mt-0.5">
                     Instrutor: {currentExLog.notes}
                   </p>
                 )}
@@ -652,7 +652,7 @@ export function WorkoutExecutionView({ onMinimize, onFinish }: WorkoutExecutionV
                   onClick={() => setDetailModalExercise(catalogEntry)}
                   className="flex items-center gap-1 text-xs px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors"
                 >
-                  <BookOpen className="w-3.5 h-3.5 text-orange-400" />
+                  <BookOpen className="w-3.5 h-3.5 text-primary-app" />
                   <span>Ver Técnica e Biomecânica</span>
                 </button>
               )}
@@ -701,7 +701,7 @@ export function WorkoutExecutionView({ onMinimize, onFinish }: WorkoutExecutionV
             )}
             <div className="flex items-center justify-between">
               <h3 className="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
-                <Dumbbell className="w-4 h-4 text-orange-400" /> Séries e Registro de Cargas
+                <Dumbbell className="w-4 h-4 text-primary-app" /> Séries e Registro de Cargas
               </h3>
               <span className="text-xs text-slate-400 tabular-nums">
                 {currentExerciseCompletedSets} de {currentExerciseTotalSets} concluídas · {currentExerciseProgressPercent}%
@@ -911,7 +911,7 @@ export function WorkoutExecutionView({ onMinimize, onFinish }: WorkoutExecutionV
               <button
                 type="button"
                 onClick={handleAddExtraSet}
-                className="text-xs text-orange-400 hover:text-orange-300 font-semibold flex items-center gap-1 hover:underline"
+                className="text-xs text-primary-app hover:text-primary-light font-semibold flex items-center gap-1 hover:underline"
               >
                 + Adicionar Série Extra (Drop-set / Adicional)
               </button>
@@ -923,12 +923,12 @@ export function WorkoutExecutionView({ onMinimize, onFinish }: WorkoutExecutionV
                     className="flex items-center gap-1 text-xs px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold transition-colors"
                   >
                     <span>Próximo Exercício</span>
-                    <ChevronRight className="w-4 h-4 text-orange-400" />
+                    <ChevronRight className="w-4 h-4 text-primary-app" />
                   </button>
                 ) : (
                   <button
                     onClick={() => setIsFinishModalOpen(true)}
-                    className="flex items-center gap-1 text-xs px-4 py-2 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold transition-colors shadow-md shadow-orange-500/20"
+                    className="flex items-center gap-1 text-xs px-4 py-2 rounded-xl bg-primary-app hover:bg-primary-dark text-on-primary font-bold transition-colors shadow-md glow-primary-sm"
                   >
                     <Check className="w-4 h-4" />
                     <span>Concluir Treino</span>
@@ -954,7 +954,7 @@ export function WorkoutExecutionView({ onMinimize, onFinish }: WorkoutExecutionV
             <span className="text-[11px] text-slate-400 uppercase font-semibold block">
               Volume Levantado
             </span>
-            <span className="text-base sm:text-lg font-bold text-orange-400">
+            <span className="text-base sm:text-lg font-bold text-primary-app">
               {currentVolume.toLocaleString('pt-BR')} kg
             </span>
           </div>
@@ -997,7 +997,7 @@ export function WorkoutExecutionView({ onMinimize, onFinish }: WorkoutExecutionV
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fadeIn">
           <div ref={finishTrapRef} className="bg-slate-900 border border-slate-700/80 rounded-2xl w-full max-w-md p-6 space-y-4 shadow-2xl">
             <div className="text-center space-y-2">
-              <div className="w-14 h-14 rounded-2xl bg-orange-500/10 border border-orange-500/20 text-orange-400 flex items-center justify-center mx-auto">
+              <div className="w-14 h-14 rounded-2xl bg-primary-soft border border-primary-soft text-primary-app flex items-center justify-center mx-auto">
                 <Award className="w-8 h-8" />
               </div>
               <h3 className="text-lg font-bold text-white">Finalizar Treino</h3>
@@ -1014,7 +1014,7 @@ export function WorkoutExecutionView({ onMinimize, onFinish }: WorkoutExecutionV
               </div>
               <div>
                 <span className="text-[11px] text-slate-500 uppercase block">Volume Total</span>
-                <span className="text-sm font-bold text-orange-400">{currentVolume.toLocaleString('pt-BR')} kg</span>
+                <span className="text-sm font-bold text-primary-app">{currentVolume.toLocaleString('pt-BR')} kg</span>
               </div>
               <div>
                 <span className="text-[11px] text-slate-500 uppercase block">Séries concluídas</span>
@@ -1058,7 +1058,7 @@ export function WorkoutExecutionView({ onMinimize, onFinish }: WorkoutExecutionV
                 onChange={(e) => setSessionNotes(e.target.value)}
                 placeholder="Ex: Treino muito intenso, aumentei 2kg no supino, ótima recuperação..."
                 rows={2}
-                className="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-xs text-white placeholder-slate-600 focus:outline-none focus:border-orange-500 resize-none"
+                className="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-xs text-white placeholder-slate-600 focus:outline-none focus:border-primary-app resize-none"
               />
             </div>
 
@@ -1075,7 +1075,7 @@ export function WorkoutExecutionView({ onMinimize, onFinish }: WorkoutExecutionV
                 type="button"
                 onClick={handleConfirmFinish}
                 disabled={isFinishing || isSavingSession}
-                className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold rounded-xl shadow-lg shadow-orange-500/20 transition-all disabled:opacity-60 disabled:cursor-wait"
+                className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-primary-app hover:bg-primary-dark text-on-primary text-xs font-bold rounded-xl shadow-lg glow-primary-sm transition-all disabled:opacity-60 disabled:cursor-wait"
               >
                 {isFinishing ? <><span className="w-3.5 h-3.5 border-2 border-white/50 border-t-white rounded-full animate-spin" /> Salvando...</> : <><Check className="w-4 h-4" /> Salvar no Histórico</>}
               </button>

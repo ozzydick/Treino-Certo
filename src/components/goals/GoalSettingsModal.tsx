@@ -242,7 +242,7 @@ export const GoalSettingsModal: React.FC<Props> = ({ isOpen, onClose }) => {
                   onChange={(e) => setReminderActive(e.target.checked)}
                   className="sr-only peer"
                 />
-                <div className="w-9 h-5 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-amber-400" />
+                <div className="w-9 h-5 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary-app" />
               </label>
             </div>
 
@@ -263,7 +263,7 @@ export const GoalSettingsModal: React.FC<Props> = ({ isOpen, onClose }) => {
                           onClick={() => toggleReminderDay(day.id)}
                           className={`py-2 rounded-xl text-xs font-semibold transition border ${
                             isSelected
-                              ? 'bg-amber-500/15 text-amber-400 border-amber-500/40'
+                              ? 'bg-primary-soft-md text-primary-app border-primary-strong'
                               : 'bg-surface-input text-slate-500 border-white/5 hover:text-slate-300'
                           }`}
                         >
@@ -284,7 +284,7 @@ export const GoalSettingsModal: React.FC<Props> = ({ isOpen, onClose }) => {
                     type="time"
                     value={reminderTime}
                     onChange={(e) => setReminderTime(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-surface-input border border-white/10 text-xs text-white focus:outline-none focus:border-amber-400"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-surface-input border border-white/10 text-xs text-white focus:outline-none focus:border-primary-app"
                   />
                 </div>
 
@@ -299,7 +299,7 @@ export const GoalSettingsModal: React.FC<Props> = ({ isOpen, onClose }) => {
                     placeholder="Ex: Hora de treinar! Foco nos objetivos."
                     value={reminderMessage}
                     onChange={(e) => setReminderMessage(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-surface-input border border-white/10 text-xs text-white focus:outline-none focus:border-amber-400 placeholder:text-slate-600"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-surface-input border border-white/10 text-xs text-white focus:outline-none focus:border-primary-app placeholder:text-slate-600"
                   />
                 </div>
 

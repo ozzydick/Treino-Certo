@@ -172,16 +172,35 @@ body {
 .bg-surface-elevated { background-color: var(--app-elevated); border: 1px solid var(--app-border-strong); }
 .bg-surface-input { background-color: var(--app-input); border: 1px solid var(--app-border); }
 
-/* Dynamic Primary Color Helpers */
-.bg-primary-app { background-color: var(--primary); }
-.text-primary-app { color: var(--primary); }
+/* Dynamic Primary Color Helpers — CP19/CP23.
+ * Definidas como @utility (Tailwind v4) para que as variantes funcionem
+ * (hover:, focus:, peer-checked: etc.): a cor primária é a do tema ativo
+ * (ThemeContext define --primary/--primary-rgb/--on-primary a cada troca).
+ * Telas que usavam laranja fixo (bg-orange-500 etc.) devem usar estas
+ * utilidades; âmbar fica reservado para semântica de aviso (pausado,
+ * pulado, equipamento ausente, recorde, recuperação). */
+@utility bg-primary-app { background-color: var(--primary); }
+@utility text-primary-app { color: var(--primary); }
+@utility text-primary-light { color: var(--primary-light); }
 /* CP19 — texto sobre fundo da cor primária, com contraste calculado
    pela luminância (ThemeContext define --on-primary a cada troca de tema). */
-.text-on-primary { color: var(--on-primary); }
-.border-primary-app { border-color: var(--primary); }
-.ring-primary-app { --tw-ring-color: var(--primary); }
-.glow-primary-app { box-shadow: 0 4px 20px -2px var(--primary-glow); }
-.glow-primary-sm { box-shadow: 0 2px 10px -1px var(--primary-glow); }
+@utility text-on-primary { color: var(--on-primary); }
+@utility border-primary-app { border-color: var(--primary); }
+@utility border-primary-soft { border-color: rgb(var(--primary-rgb) / 0.2); }
+@utility border-primary-soft-md { border-color: rgb(var(--primary-rgb) / 0.3); }
+@utility border-primary-strong { border-color: rgb(var(--primary-rgb) / 0.4); }
+@utility bg-primary-soft-xs { background-color: rgb(var(--primary-rgb) / 0.05); }
+@utility bg-primary-soft { background-color: rgb(var(--primary-rgb) / 0.1); }
+@utility bg-primary-soft-md { background-color: rgb(var(--primary-rgb) / 0.15); }
+@utility bg-primary-soft-lg { background-color: rgb(var(--primary-rgb) / 0.2); }
+@utility bg-primary-dark { background-color: var(--primary-dark); }
+@utility bg-primary-light { background-color: var(--primary-light); }
+@utility bg-primary-gradient { background-image: linear-gradient(to right, var(--primary), var(--primary-light)); }
+@utility bg-primary-gradient-dark { background-image: linear-gradient(to right, var(--primary-dark), var(--primary)); }
+@utility accent-primary { accent-color: var(--primary); }
+@utility ring-primary-app { --tw-ring-color: var(--primary); }
+@utility glow-primary-app { box-shadow: 0 4px 20px -2px var(--primary-glow); }
+@utility glow-primary-sm { box-shadow: 0 2px 10px -1px var(--primary-glow); }
 
 /* Keyboard accessibility and visible focus across controls. */
 :where(button, a, input, select, textarea, [role="button"], [tabindex]:not([tabindex="-1"])):focus-visible {

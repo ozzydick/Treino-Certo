@@ -76,7 +76,7 @@ export function ExerciseSelectorModal({
           {/* Header */}
           <div className="flex items-center justify-between px-5 py-4 border-b border-slate-800 bg-slate-900/90">
             <div className="flex items-center gap-3">
-              <div className="p-2 rounded-xl bg-orange-500/10 text-orange-400 border border-orange-500/20">
+              <div className="p-2 rounded-xl bg-primary-soft text-primary-app border border-primary-soft">
                 <Dumbbell className="w-5 h-5" />
               </div>
               <div>
@@ -117,7 +117,7 @@ export function ExerciseSelectorModal({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Buscar por nome do exercício (ex: Supino, Agachamento, Puxada)..."
-                className="w-full pl-9 pr-4 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:border-orange-500 transition-colors"
+                className="w-full pl-9 pr-4 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:border-primary-app transition-colors"
               />
               {searchQuery && (
                 <button
@@ -137,7 +137,7 @@ export function ExerciseSelectorModal({
                 onClick={() => setSelectedMuscleGroup('all')}
                 className={`px-3 py-1 rounded-lg text-xs font-medium whitespace-nowrap transition-colors ${
                   selectedMuscleGroup === 'all'
-                    ? 'bg-orange-500 text-white font-semibold'
+                    ? 'bg-primary-app text-on-primary font-semibold'
                     : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
                 }`}
               >
@@ -152,7 +152,7 @@ export function ExerciseSelectorModal({
                     onClick={() => setSelectedMuscleGroup(group)}
                     className={`px-3 py-1 rounded-lg text-xs font-medium whitespace-nowrap transition-colors ${
                       isSelected
-                        ? 'bg-orange-500 text-white font-semibold'
+                        ? 'bg-primary-app text-on-primary font-semibold'
                         : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
                     }`}
                   >
@@ -172,10 +172,10 @@ export function ExerciseSelectorModal({
                   type="checkbox"
                   checked={onlyAvailableInGym}
                   onChange={(e) => setOnlyAvailableInGym(e.target.checked)}
-                  className="w-4 h-4 rounded border-slate-700 text-orange-500 focus:ring-0 bg-slate-800 cursor-pointer"
+                  className="w-4 h-4 rounded border-slate-700 accent-primary focus:ring-0 bg-slate-800 cursor-pointer"
                 />
                 <span className="flex items-center gap-1">
-                  <Filter className="w-3 h-3 text-orange-400" /> Apenas disponíveis na minha academia
+                  <Filter className="w-3 h-3 text-primary-app" /> Apenas disponíveis na minha academia
                 </span>
               </label>
             </div>
@@ -194,7 +194,7 @@ export function ExerciseSelectorModal({
                       setSelectedMuscleGroup('all');
                       setOnlyAvailableInGym(false);
                     }}
-                    className="text-xs text-orange-400 hover:underline"
+                    className="text-xs text-primary-app hover:underline"
                   >
                     Limpar filtros
                   </button>
@@ -224,7 +224,7 @@ export function ExerciseSelectorModal({
                     className={`flex items-center justify-between p-3 rounded-xl border transition-all ${
                       isAlreadyInDivision
                         ? 'bg-slate-800/40 border-slate-800/60 opacity-80'
-                        : 'bg-slate-800/70 border-slate-700/60 hover:border-orange-500/50 hover:bg-slate-800'
+                        : 'bg-slate-800/70 border-slate-700/60 hover:border-primary-strong hover:bg-slate-800'
                     }`}
                   >
                     <div className="flex items-center gap-3 min-w-0 flex-1">
@@ -282,7 +282,7 @@ export function ExerciseSelectorModal({
                             onSelectExercise(exercise);
                             onClose();
                           }}
-                          className="flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-lg bg-orange-500 text-white hover:bg-orange-600 transition-colors shadow-sm"
+                          className="flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-lg bg-primary-app text-on-primary hover:bg-primary-dark transition-colors shadow-sm"
                         >
                           <Plus className="w-3.5 h-3.5" /> Adicionar
                         </button>

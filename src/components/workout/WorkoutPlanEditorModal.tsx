@@ -235,7 +235,7 @@ export function WorkoutPlanEditorModal({
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-slate-800 bg-slate-900/90">
           <div className="flex items-center gap-3">
-            <div className="p-2 rounded-xl bg-orange-500/10 text-orange-400 border border-orange-500/20">
+            <div className="p-2 rounded-xl bg-primary-soft text-primary-app border border-primary-soft">
               <ClipboardList className="w-5 h-5" />
             </div>
             <div>
@@ -268,7 +268,7 @@ export function WorkoutPlanEditorModal({
 
           {/* Section 1: Dados Gerais da Ficha */}
           <div className="bg-slate-850 border border-slate-800 rounded-xl p-4 space-y-4">
-            <h3 className="text-xs font-semibold text-orange-400 uppercase tracking-wider flex items-center gap-1.5">
+            <h3 className="text-xs font-semibold text-primary-app uppercase tracking-wider flex items-center gap-1.5">
               <ClipboardList className="w-4 h-4" /> Informações da Ficha
             </h3>
 
@@ -280,7 +280,7 @@ export function WorkoutPlanEditorModal({
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Ex: Treino ABC - Hipertrofia (Prof. Carlos)"
-                  className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:border-orange-500"
+                  className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:border-primary-app"
                 />
               </div>
 
@@ -291,7 +291,7 @@ export function WorkoutPlanEditorModal({
                   min="1"
                   value={version}
                   onChange={(e) => setVersion(parseInt(e.target.value, 10) || 1)}
-                  className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-sm text-white focus:outline-none focus:border-orange-500"
+                  className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-sm text-white focus:outline-none focus:border-primary-app"
                 />
               </div>
             </div>
@@ -305,7 +305,7 @@ export function WorkoutPlanEditorModal({
                   type="date"
                   value={startDate}
                   onChange={(e) => setStartDate(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-sm text-white focus:outline-none focus:border-orange-500"
+                  className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-sm text-white focus:outline-none focus:border-primary-app"
                 />
               </div>
 
@@ -317,7 +317,7 @@ export function WorkoutPlanEditorModal({
                   type="date"
                   value={reviewDate}
                   onChange={(e) => setReviewDate(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-sm text-white focus:outline-none focus:border-orange-500"
+                  className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-sm text-white focus:outline-none focus:border-primary-app"
                 />
               </div>
             </div>
@@ -330,7 +330,7 @@ export function WorkoutPlanEditorModal({
                   onChange={(e) => setInstructorNotes(e.target.value)}
                   rows={2}
                   placeholder="Ex: Foco em cadência lenta na fase excêntrica. Manter descanso estrito de 60s."
-                  className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-orange-500 resize-none"
+                  className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-primary-app resize-none"
                 />
               </div>
 
@@ -341,7 +341,7 @@ export function WorkoutPlanEditorModal({
                   onChange={(e) => setNotes(e.target.value)}
                   rows={2}
                   placeholder="Ex: Ficha passada pelo instrutor na terça-feira após avaliação física."
-                  className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-orange-500 resize-none"
+                  className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-primary-app resize-none"
                 />
               </div>
             </div>
@@ -352,7 +352,7 @@ export function WorkoutPlanEditorModal({
                   type="checkbox"
                   checked={isActive}
                   onChange={(e) => setIsActive(e.target.checked)}
-                  className="w-4 h-4 rounded border-slate-700 text-orange-500 bg-slate-800"
+                  className="w-4 h-4 rounded border-slate-700 accent-primary bg-slate-800"
                 />
                 <span className="text-xs text-slate-200 font-medium">
                   Definir como Ficha Ativa no aplicativo (rotina principal de treino)
@@ -364,7 +364,7 @@ export function WorkoutPlanEditorModal({
           {/* Section 2: Gestão de Divisões */}
           <div className="space-y-4">
             <div className="flex items-center justify-between flex-wrap gap-2">
-              <h3 className="text-xs font-semibold text-orange-400 uppercase tracking-wider flex items-center gap-1.5">
+              <h3 className="text-xs font-semibold text-primary-app uppercase tracking-wider flex items-center gap-1.5">
                 <Layers className="w-4 h-4" /> Divisões da Ficha ({divisions.length})
               </h3>
               <button
@@ -372,7 +372,7 @@ export function WorkoutPlanEditorModal({
                 onClick={handleAddDivision}
                 className="flex items-center gap-1 text-xs px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors"
               >
-                <Plus className="w-3.5 h-3.5 text-orange-400" /> Adicionar Divisão
+                <Plus className="w-3.5 h-3.5 text-primary-app" /> Adicionar Divisão
               </button>
             </div>
 
@@ -394,7 +394,7 @@ export function WorkoutPlanEditorModal({
                     onClick={() => setActiveDivisionIndex(idx)}
                     className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all border ${
                       isSelected
-                        ? 'bg-orange-500 text-white border-orange-400 shadow-md'
+                        ? 'bg-primary-app text-on-primary border-primary-app shadow-md'
                         : 'bg-slate-800/80 text-slate-300 border-slate-700/80 hover:bg-slate-800'
                     }`}
                   >
@@ -423,7 +423,7 @@ export function WorkoutPlanEditorModal({
                         value={currentDivision.name}
                         onChange={(e) => handleUpdateDivisionMeta('name', e.target.value)}
                         placeholder="Ex: Treino A"
-                        className="w-full px-3 py-1.5 bg-slate-900 border border-slate-700 rounded-lg text-xs text-white focus:outline-none focus:border-orange-500"
+                        className="w-full px-3 py-1.5 bg-slate-900 border border-slate-700 rounded-lg text-xs text-white focus:outline-none focus:border-primary-app"
                       />
                     </div>
                     <div className="space-y-1">
@@ -433,7 +433,7 @@ export function WorkoutPlanEditorModal({
                         value={currentDivision.muscleFocus}
                         onChange={(e) => handleUpdateDivisionMeta('muscleFocus', e.target.value)}
                         placeholder="Ex: Peito, Ombros e Tríceps"
-                        className="w-full px-3 py-1.5 bg-slate-900 border border-slate-700 rounded-lg text-xs text-white focus:outline-none focus:border-orange-500"
+                        className="w-full px-3 py-1.5 bg-slate-900 border border-slate-700 rounded-lg text-xs text-white focus:outline-none focus:border-primary-app"
                       />
                     </div>
                   </div>
@@ -459,7 +459,7 @@ export function WorkoutPlanEditorModal({
                     <button
                       type="button"
                       onClick={() => setIsExerciseSelectorOpen(true)}
-                      className="flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-lg bg-orange-500 text-white hover:bg-orange-600 transition-colors shadow-sm"
+                      className="flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-lg bg-primary-app text-on-primary hover:bg-primary-dark transition-colors shadow-sm"
                     >
                       <Plus className="w-3.5 h-3.5" /> Adicionar Exercício
                     </button>
@@ -474,7 +474,7 @@ export function WorkoutPlanEditorModal({
                       <button
                         type="button"
                         onClick={() => setIsExerciseSelectorOpen(true)}
-                        className="text-xs font-medium text-orange-400 hover:underline"
+                        className="text-xs font-medium text-primary-app hover:underline"
                       >
                         Abrir catálogo oficial ({DEFAULT_EXERCISES_CATALOG.length} exercícios)
                       </button>
@@ -550,7 +550,7 @@ export function WorkoutPlanEditorModal({
                             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs pt-1">
                               <div>
                                 <label className="text-[10px] text-slate-400 flex items-center gap-1 mb-1">
-                                  <Repeat className="w-3 h-3 text-orange-400" /> Séries
+                                  <Repeat className="w-3 h-3 text-primary-app" /> Séries
                                 </label>
                                 <input
                                   type="number"
@@ -570,7 +570,7 @@ export function WorkoutPlanEditorModal({
 
                               <div>
                                 <label className="text-[10px] text-slate-400 flex items-center gap-1 mb-1">
-                                  <ChevronRight className="w-3 h-3 text-orange-400" /> Repetições
+                                  <ChevronRight className="w-3 h-3 text-primary-app" /> Repetições
                                 </label>
                                 <input
                                   type="text"
@@ -585,7 +585,7 @@ export function WorkoutPlanEditorModal({
 
                               <div>
                                 <label className="text-[10px] text-slate-400 flex items-center gap-1 mb-1">
-                                  <Weight className="w-3 h-3 text-orange-400" /> Carga Alvo (kg)
+                                  <Weight className="w-3 h-3 text-primary-app" /> Carga Alvo (kg)
                                 </label>
                                 <input
                                   type="number"
@@ -606,7 +606,7 @@ export function WorkoutPlanEditorModal({
 
                               <div>
                                 <label className="text-[10px] text-slate-400 flex items-center gap-1 mb-1">
-                                  <Clock className="w-3 h-3 text-orange-400" /> Descanso (seg)
+                                  <Clock className="w-3 h-3 text-primary-app" /> Descanso (seg)
                                 </label>
                                 <select
                                   value={planEx.restIntervalSeconds}
@@ -673,7 +673,7 @@ export function WorkoutPlanEditorModal({
               onClick={handleSave}
               disabled={!canSave}
               title={saveBlockReason || 'Salvar ficha de treino'}
-              className="flex items-center gap-2 px-5 py-2.5 bg-orange-500 hover:bg-orange-600 text-white text-xs font-semibold rounded-xl shadow-lg shadow-orange-500/20 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+              className="flex items-center gap-2 px-5 py-2.5 bg-primary-app hover:bg-primary-dark text-on-primary text-xs font-semibold rounded-xl shadow-lg glow-primary-sm transition-all disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <Check className="w-4 h-4" /> Salvar Ficha de Treino
             </button>

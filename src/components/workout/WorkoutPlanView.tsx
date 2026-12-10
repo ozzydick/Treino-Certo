@@ -451,14 +451,14 @@ export function WorkoutPlanView({ onOpenEquipments }: WorkoutPlanViewProps) {
     <div className="p-4 sm:p-6 space-y-6 animate-fadeIn pb-24">
       {/* Banner de Treino em Andamento (Resiliência a recargas) */}
       {activeSession && !activeSession.isCompleted && (
-        <div className="bg-gradient-to-r from-orange-500/20 via-amber-500/20 to-orange-500/10 border-2 border-orange-500/60 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xl">
+        <div className="bg-primary-soft border-2 border-primary-strong rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xl">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-xl bg-orange-500 text-white flex items-center justify-center animate-pulse flex-shrink-0">
+            <div className="w-12 h-12 rounded-xl bg-primary-app text-on-primary flex items-center justify-center animate-pulse flex-shrink-0">
               <Play className="w-6 h-6 fill-current" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-orange-500 text-white">
+                <span className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-primary-app text-on-primary">
                   Em Andamento
                 </span>
                 <h3 className="text-sm sm:text-base font-bold text-white">
@@ -480,7 +480,7 @@ export function WorkoutPlanView({ onOpenEquipments }: WorkoutPlanViewProps) {
             </button>
             <button
               onClick={() => setCurrentView('executing')}
-              className="flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-2.5 bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold rounded-xl shadow-lg shadow-orange-500/30 transition-all"
+              className="flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-2.5 bg-primary-app hover:bg-primary-dark text-on-primary text-xs font-bold rounded-xl shadow-lg glow-primary-app transition-all"
             >
               <Play className="w-4 h-4 fill-current" /> Retomar Treino Agora
             </button>
@@ -491,7 +491,7 @@ export function WorkoutPlanView({ onOpenEquipments }: WorkoutPlanViewProps) {
       {/* Header Principal da Seção */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="p-3 rounded-2xl bg-orange-500/10 border border-orange-500/20 text-orange-400">
+          <div className="p-3 rounded-2xl bg-primary-soft border border-primary-soft text-primary-app">
             <ClipboardList className="w-6 h-6" />
           </div>
           <div>
@@ -508,7 +508,7 @@ export function WorkoutPlanView({ onOpenEquipments }: WorkoutPlanViewProps) {
         <div className="flex flex-col items-stretch sm:items-end gap-2 w-full sm:w-auto">
           <button
             onClick={handleCreateNewPlan}
-            className="flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold shadow-md shadow-orange-500/20 transition-all"
+            className="flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-primary-app hover:bg-primary-dark text-on-primary text-sm font-bold shadow-md glow-primary-sm transition-all"
           >
             <Plus className="w-4 h-4" />
             <span>Nova Ficha</span>
@@ -520,7 +520,7 @@ export function WorkoutPlanView({ onOpenEquipments }: WorkoutPlanViewProps) {
                 onClick={() => setCurrentView('history')}
                 className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-transparent hover:bg-slate-800 text-slate-400 hover:text-slate-200 text-[11px] font-medium transition-colors"
               >
-                <History className="w-3.5 h-3.5 text-orange-400" />
+                <History className="w-3.5 h-3.5 text-primary-app" />
                 <span>Histórico de Treinos</span>
               </button>
 
@@ -528,7 +528,7 @@ export function WorkoutPlanView({ onOpenEquipments }: WorkoutPlanViewProps) {
                 onClick={() => setIsImportOpen(true)}
                 className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-transparent hover:bg-slate-800 text-slate-400 hover:text-slate-200 text-[11px] font-medium transition-colors"
               >
-                <Upload className="w-3.5 h-3.5 text-orange-400" />
+                <Upload className="w-3.5 h-3.5 text-primary-app" />
                 <span>Importar Ficha</span>
               </button>
 
@@ -537,7 +537,7 @@ export function WorkoutPlanView({ onOpenEquipments }: WorkoutPlanViewProps) {
                 className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-transparent hover:bg-slate-800 text-slate-400 hover:text-slate-200 text-[11px] font-medium transition-colors"
                 title="Exportar esta ficha em JSON (pode ser importada de volta)"
               >
-                <FileDown className="w-3.5 h-3.5 text-orange-400" />
+                <FileDown className="w-3.5 h-3.5 text-primary-app" />
                 <span>Exportar JSON</span>
               </button>
             </div>
@@ -548,7 +548,7 @@ export function WorkoutPlanView({ onOpenEquipments }: WorkoutPlanViewProps) {
       {/* Se não houver fichas cadastradas */}
       {!displayedPlan ? (
         <div className="bg-slate-850 border border-slate-800 rounded-2xl p-8 sm:p-12 text-center space-y-4 max-w-2xl mx-auto shadow-xl">
-          <div className="w-16 h-16 rounded-2xl bg-orange-500/10 border border-orange-500/20 text-orange-400 flex items-center justify-center mx-auto">
+          <div className="w-16 h-16 rounded-2xl bg-primary-soft border border-primary-soft text-primary-app flex items-center justify-center mx-auto">
             <ClipboardList className="w-8 h-8" />
           </div>
           <div className="space-y-2">
@@ -572,7 +572,7 @@ export function WorkoutPlanView({ onOpenEquipments }: WorkoutPlanViewProps) {
                 key={step.n}
                 className="rounded-xl bg-slate-900 border border-slate-800 p-3 space-y-1"
               >
-                <span className="w-6 h-6 rounded-full bg-orange-500/20 text-orange-400 text-xs font-black flex items-center justify-center">
+                <span className="w-6 h-6 rounded-full bg-primary-soft-lg text-primary-app text-xs font-black flex items-center justify-center">
                   {step.n}
                 </span>
                 <p className="text-xs font-bold text-white leading-snug">{step.title}</p>
@@ -599,7 +599,7 @@ export function WorkoutPlanView({ onOpenEquipments }: WorkoutPlanViewProps) {
           <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
             <button
               onClick={handleCreateNewPlan}
-              className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3 bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold rounded-xl shadow-lg shadow-orange-500/30 transition-all"
+              className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3 bg-primary-app hover:bg-primary-dark text-on-primary text-xs font-bold rounded-xl shadow-lg glow-primary-app transition-all"
             >
               <Plus className="w-4 h-4" /> Cadastrar Minha Ficha Manualmente
             </button>
@@ -608,14 +608,14 @@ export function WorkoutPlanView({ onOpenEquipments }: WorkoutPlanViewProps) {
               onClick={() => setIsImportOpen(true)}
               className="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-3 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold rounded-xl transition-colors"
             >
-              <Upload className="w-4 h-4 text-orange-400" /> Importar Ficha de Arquivo (PDF, foto, CSV, TXT, JSON)
+              <Upload className="w-4 h-4 text-primary-app" /> Importar Ficha de Arquivo (PDF, foto, CSV, TXT, JSON)
             </button>
 
             <button
               onClick={handleLoadSamplePlan}
               className="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-3 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold rounded-xl transition-colors"
             >
-              <Sparkles className="w-4 h-4 text-orange-400" /> Carregar Ficha Exemplo (ABC)
+              <Sparkles className="w-4 h-4 text-primary-app" /> Carregar Ficha Exemplo (ABC)
             </button>
           </div>
         </div>
@@ -633,7 +633,7 @@ export function WorkoutPlanView({ onOpenEquipments }: WorkoutPlanViewProps) {
                     onClick={() => setSelectedPlanId(plan.id)}
                     className={`flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all border ${
                       isSelected
-                        ? 'bg-orange-500/20 text-orange-400 border-orange-500/40 shadow-sm'
+                        ? 'bg-primary-soft-lg text-primary-app border-primary-strong shadow-sm'
                         : 'bg-slate-850 text-slate-400 border-slate-800 hover:bg-slate-800'
                     }`}
                   >
@@ -693,7 +693,7 @@ export function WorkoutPlanView({ onOpenEquipments }: WorkoutPlanViewProps) {
                   onClick={handleEditCurrentPlan}
                   className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold transition-colors"
                 >
-                  <Edit3 className="w-3.5 h-3.5 text-orange-400" />
+                  <Edit3 className="w-3.5 h-3.5 text-primary-app" />
                   <span>Editar Ficha</span>
                 </button>
                 <button
@@ -709,7 +709,7 @@ export function WorkoutPlanView({ onOpenEquipments }: WorkoutPlanViewProps) {
             {/* Orientações do Instrutor */}
             {displayedPlan.instructorNotes && (
               <div className="p-3 bg-slate-900 border border-slate-800 rounded-xl text-xs text-slate-300 space-y-1">
-                <span className="text-[11px] font-bold text-orange-400 uppercase tracking-wider block">
+                <span className="text-[11px] font-bold text-primary-app uppercase tracking-wider block">
                   Prescrição e Recomendações do Instrutor:
                 </span>
                 <p className="leading-relaxed">{displayedPlan.instructorNotes}</p>
@@ -720,7 +720,7 @@ export function WorkoutPlanView({ onOpenEquipments }: WorkoutPlanViewProps) {
             <div className="space-y-3 pt-2">
               <div className="flex items-center justify-between">
                 <h3 className="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
-                  <Layers className="w-4 h-4 text-orange-400" /> Divisões da Ficha
+                  <Layers className="w-4 h-4 text-primary-app" /> Divisões da Ficha
                 </h3>
               </div>
 
@@ -733,7 +733,7 @@ export function WorkoutPlanView({ onOpenEquipments }: WorkoutPlanViewProps) {
                       onClick={() => setActiveDivisionIndex(idx)}
                       className={`p-3.5 rounded-xl text-left transition-all border ${
                         isSelected
-                          ? 'bg-orange-500/15 border-orange-500 text-white shadow-md'
+                          ? 'bg-primary-soft-md border-primary-app text-white shadow-md'
                           : 'bg-slate-900 border-slate-800 hover:border-slate-700 text-slate-300'
                       }`}
                     >
@@ -759,7 +759,7 @@ export function WorkoutPlanView({ onOpenEquipments }: WorkoutPlanViewProps) {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-850 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="w-8 h-8 rounded-lg bg-orange-500/20 text-orange-400 font-black flex items-center justify-center text-xs">
+                    <span className="w-8 h-8 rounded-lg bg-primary-soft-lg text-primary-app font-black flex items-center justify-center text-xs">
                       {currentDivision.name.replace(/[^A-Za-z0-9]/g, '').slice(-1) || 'A'}
                     </span>
                     <h3 className="text-base sm:text-lg font-bold text-white">
@@ -786,7 +786,7 @@ export function WorkoutPlanView({ onOpenEquipments }: WorkoutPlanViewProps) {
                 {/* Botão de Destaque para Iniciar Treino */}
                 <button
                   onClick={() => handleStartWorkout(currentDivision)}
-                  className="flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white text-xs sm:text-sm font-black rounded-xl shadow-lg shadow-orange-500/25 transition-all transform active:scale-95"
+                  className="flex items-center justify-center gap-2 px-6 py-3 bg-primary-gradient hover:bg-primary-gradient-dark text-on-primary text-xs sm:text-sm font-black rounded-xl shadow-lg glow-primary-app transition-all transform active:scale-95"
                 >
                   <Play className="w-4 h-4 fill-current" />
                   <span>Iniciar Treino {currentDivision.name}</span>
@@ -852,12 +852,12 @@ export function WorkoutPlanView({ onOpenEquipments }: WorkoutPlanViewProps) {
                           {/* Prescrição Detalhada */}
                           <div className="flex items-center gap-3 text-xs text-slate-300 flex-wrap">
                             <span className="flex items-center gap-1 font-semibold text-white">
-                              <Repeat className="w-3.5 h-3.5 text-orange-400" />
+                              <Repeat className="w-3.5 h-3.5 text-primary-app" />
                               {planEx.prescribedSets} séries × {planEx.prescribedReps} reps
                             </span>
                             {planEx.prescribedWeightKg !== undefined && (
                               <span className="flex items-center gap-1 text-slate-300">
-                                <Weight className="w-3.5 h-3.5 text-orange-400" />
+                                <Weight className="w-3.5 h-3.5 text-primary-app" />
                                 {planEx.prescribedWeightKg} kg
                               </span>
                             )}
@@ -868,7 +868,7 @@ export function WorkoutPlanView({ onOpenEquipments }: WorkoutPlanViewProps) {
                           </div>
 
                           {planEx.instructorNotes && (
-                            <p className="text-[11px] text-orange-400/90 font-medium pt-0.5">
+                            <p className="text-[11px] text-primary-app/90 font-medium pt-0.5">
                               Instrutor: {planEx.instructorNotes}
                             </p>
                           )}
@@ -882,7 +882,7 @@ export function WorkoutPlanView({ onOpenEquipments }: WorkoutPlanViewProps) {
                           className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-700/80 text-xs font-medium transition-colors"
                           title="Editar séries, repetições, carga e descanso deste exercício"
                         >
-                          <Pencil className="w-3.5 h-3.5 text-orange-400" />
+                          <Pencil className="w-3.5 h-3.5 text-primary-app" />
                           <span>Editar</span>
                         </button>
                         {catalogEx && (
@@ -890,7 +890,7 @@ export function WorkoutPlanView({ onOpenEquipments }: WorkoutPlanViewProps) {
                             onClick={() => setDetailModalExercise(catalogEx)}
                             className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-700/80 text-xs font-medium transition-colors"
                           >
-                            <BookOpen className="w-3.5 h-3.5 text-orange-400" />
+                            <BookOpen className="w-3.5 h-3.5 text-primary-app" />
                             <span>Biomecânica</span>
                           </button>
                         )}
@@ -917,7 +917,7 @@ export function WorkoutPlanView({ onOpenEquipments }: WorkoutPlanViewProps) {
                                   sets: parseInt(e.target.value, 10) || 1,
                                 }))
                               }
-                              className="mt-0.5 w-full px-2 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-white text-xs focus:outline-none focus:border-orange-500/60"
+                              className="mt-0.5 w-full px-2 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-white text-xs focus:outline-none focus:border-primary-strong"
                             />
                           </label>
                           <label className="block">
@@ -928,7 +928,7 @@ export function WorkoutPlanView({ onOpenEquipments }: WorkoutPlanViewProps) {
                               onChange={(e) =>
                                 setQuickEditDraft((d) => ({ ...d, reps: e.target.value }))
                               }
-                              className="mt-0.5 w-full px-2 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-white text-xs focus:outline-none focus:border-orange-500/60"
+                              className="mt-0.5 w-full px-2 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-white text-xs focus:outline-none focus:border-primary-strong"
                             />
                           </label>
                           <label className="block">
@@ -942,7 +942,7 @@ export function WorkoutPlanView({ onOpenEquipments }: WorkoutPlanViewProps) {
                               onChange={(e) =>
                                 setQuickEditDraft((d) => ({ ...d, weight: e.target.value }))
                               }
-                              className="mt-0.5 w-full px-2 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-white text-xs focus:outline-none focus:border-orange-500/60"
+                              className="mt-0.5 w-full px-2 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-white text-xs focus:outline-none focus:border-primary-strong"
                             />
                           </label>
                           <label className="block">
@@ -958,7 +958,7 @@ export function WorkoutPlanView({ onOpenEquipments }: WorkoutPlanViewProps) {
                                   rest: parseInt(e.target.value, 10) || 0,
                                 }))
                               }
-                              className="mt-0.5 w-full px-2 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-white text-xs focus:outline-none focus:border-orange-500/60"
+                              className="mt-0.5 w-full px-2 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-white text-xs focus:outline-none focus:border-primary-strong"
                             />
                           </label>
                         </div>
@@ -983,7 +983,7 @@ export function WorkoutPlanView({ onOpenEquipments }: WorkoutPlanViewProps) {
                             type="button"
                             onClick={() => void handleSaveQuickEdit(planEx)}
                             disabled={isSavingQuickEdit}
-                            className="px-4 py-2 bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold rounded-xl shadow-md shadow-orange-500/20 transition disabled:opacity-50"
+                            className="px-4 py-2 bg-primary-app hover:bg-primary-dark text-on-primary text-xs font-bold rounded-xl shadow-md glow-primary-sm transition disabled:opacity-50"
                           >
                             {isSavingQuickEdit ? 'Salvando…' : 'Salvar'}
                           </button>

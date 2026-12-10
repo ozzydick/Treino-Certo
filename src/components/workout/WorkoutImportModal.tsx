@@ -261,7 +261,7 @@ export function WorkoutImportModal({ isOpen, onClose, onImported }: WorkoutImpor
           {/* Header */}
           <div className="flex items-center justify-between px-5 py-4 border-b border-slate-800">
             <div className="flex items-center gap-3">
-              <div className="p-2 rounded-xl bg-orange-500/10 text-orange-400 border border-orange-500/20">
+              <div className="p-2 rounded-xl bg-primary-soft text-primary-app border border-primary-soft">
                 <FileUp className="w-5 h-5" />
               </div>
               <div>
@@ -300,9 +300,9 @@ export function WorkoutImportModal({ isOpen, onClose, onImported }: WorkoutImpor
                 />
                 <button
                   onClick={() => fileInputRef.current?.click()}
-                  className="w-full flex flex-col items-center justify-center gap-2 py-8 px-4 rounded-2xl border-2 border-dashed border-slate-700 hover:border-orange-500/60 bg-slate-800/50 hover:bg-slate-800 transition"
+                  className="w-full flex flex-col items-center justify-center gap-2 py-8 px-4 rounded-2xl border-2 border-dashed border-slate-700 hover:border-primary-strong bg-slate-800/50 hover:bg-slate-800 transition"
                 >
-                  <Upload className="w-8 h-8 text-orange-400" />
+                  <Upload className="w-8 h-8 text-primary-app" />
                   <span className="text-sm font-bold text-white">Escolher arquivo da ficha</span>
                   <span className="text-xs text-slate-400">
                     PDF, JPG, PNG, WEBP, CSV, TXT ou JSON
@@ -311,7 +311,7 @@ export function WorkoutImportModal({ isOpen, onClose, onImported }: WorkoutImpor
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <div className="p-3 rounded-xl bg-slate-800/60 border border-slate-800 flex gap-2.5">
-                    <FileText className="w-4 h-4 text-orange-400 shrink-0 mt-0.5" />
+                    <FileText className="w-4 h-4 text-primary-app shrink-0 mt-0.5" />
                     <p className="text-xs text-slate-300 leading-relaxed">
                       <strong className="text-white">PDF com texto, CSV, TXT e JSON</strong>
                       <br />
@@ -319,7 +319,7 @@ export function WorkoutImportModal({ isOpen, onClose, onImported }: WorkoutImpor
                     </p>
                   </div>
                   <div className="p-3 rounded-xl bg-slate-800/60 border border-slate-800 flex gap-2.5">
-                    <ScanText className="w-4 h-4 text-orange-400 shrink-0 mt-0.5" />
+                    <ScanText className="w-4 h-4 text-primary-app shrink-0 mt-0.5" />
                     <p className="text-xs text-slate-300 leading-relaxed">
                       <strong className="text-white">PDF escaneado ou foto</strong>
                       <br />
@@ -327,7 +327,7 @@ export function WorkoutImportModal({ isOpen, onClose, onImported }: WorkoutImpor
                     </p>
                   </div>
                   <div className="p-3 rounded-xl bg-slate-800/60 border border-slate-800 flex gap-2.5">
-                    <ImageIcon className="w-4 h-4 text-orange-400 shrink-0 mt-0.5" />
+                    <ImageIcon className="w-4 h-4 text-primary-app shrink-0 mt-0.5" />
                     <p className="text-xs text-slate-300 leading-relaxed">
                       <strong className="text-white">Foto da ficha</strong>
                       <br />
@@ -357,13 +357,13 @@ export function WorkoutImportModal({ isOpen, onClose, onImported }: WorkoutImpor
             {/* Etapa 2: processando */}
             {step === 'processing' && (
               <div className="py-10 space-y-4 text-center">
-                <div className="w-12 h-12 mx-auto rounded-2xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center">
-                  <ScanText className="w-6 h-6 text-orange-400 animate-pulse" />
+                <div className="w-12 h-12 mx-auto rounded-2xl bg-primary-soft border border-primary-soft flex items-center justify-center">
+                  <ScanText className="w-6 h-6 text-primary-app animate-pulse" />
                 </div>
                 <p className="text-sm font-semibold text-white">{progress.stage || 'Lendo arquivo…'}</p>
                 <div className="max-w-xs mx-auto h-2 rounded-full bg-slate-800 overflow-hidden">
                   <div
-                    className="h-full bg-orange-500 transition-all duration-300"
+                    className="h-full bg-primary-app transition-all duration-300"
                     style={{ width: `${Math.max(5, Math.min(100, progress.percent))}%` }}
                   />
                 </div>
@@ -407,7 +407,7 @@ export function WorkoutImportModal({ isOpen, onClose, onImported }: WorkoutImpor
                     type="text"
                     value={planName}
                     onChange={(e) => setPlanName(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm focus:outline-none focus:border-orange-500/60"
+                    className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm focus:outline-none focus:border-primary-strong"
                   />
                 </div>
 
@@ -536,7 +536,7 @@ export function WorkoutImportModal({ isOpen, onClose, onImported }: WorkoutImpor
                                     prescribedSets: Math.max(1, parseInt(e.target.value, 10) || 1),
                                   })
                                 }
-                                className="mt-0.5 w-full px-2 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-white text-xs focus:outline-none focus:border-orange-500/60"
+                                className="mt-0.5 w-full px-2 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-white text-xs focus:outline-none focus:border-primary-strong"
                               />
                             </label>
                             <label className="block">
@@ -545,7 +545,7 @@ export function WorkoutImportModal({ isOpen, onClose, onImported }: WorkoutImpor
                                 type="text"
                                 value={row.prescribedReps}
                                 onChange={(e) => updateRow(division.id, row.rowId, { prescribedReps: e.target.value })}
-                                className="mt-0.5 w-full px-2 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-white text-xs focus:outline-none focus:border-orange-500/60"
+                                className="mt-0.5 w-full px-2 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-white text-xs focus:outline-none focus:border-primary-strong"
                               />
                             </label>
                             <label className="block">
@@ -561,7 +561,7 @@ export function WorkoutImportModal({ isOpen, onClose, onImported }: WorkoutImpor
                                     prescribedWeightKg: e.target.value === '' ? undefined : parseFloat(e.target.value),
                                   })
                                 }
-                                className="mt-0.5 w-full px-2 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-white text-xs focus:outline-none focus:border-orange-500/60"
+                                className="mt-0.5 w-full px-2 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-white text-xs focus:outline-none focus:border-primary-strong"
                               />
                             </label>
                             <label className="block">
@@ -576,7 +576,7 @@ export function WorkoutImportModal({ isOpen, onClose, onImported }: WorkoutImpor
                                     restIntervalSeconds: Math.max(0, parseInt(e.target.value, 10) || 0),
                                   })
                                 }
-                                className="mt-0.5 w-full px-2 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-white text-xs focus:outline-none focus:border-orange-500/60"
+                                className="mt-0.5 w-full px-2 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-white text-xs focus:outline-none focus:border-primary-strong"
                               />
                             </label>
                           </div>
@@ -587,7 +587,7 @@ export function WorkoutImportModal({ isOpen, onClose, onImported }: WorkoutImpor
                     <div className="px-4 py-2.5 bg-slate-800/40 border-t border-slate-800">
                       <button
                         onClick={() => setSelectorTarget({ divisionId: division.id, rowId: null })}
-                        className="flex items-center gap-1.5 text-xs font-semibold text-orange-400 hover:text-orange-300"
+                        className="flex items-center gap-1.5 text-xs font-semibold text-primary-app hover:text-primary-light"
                       >
                         <Plus className="w-3.5 h-3.5" /> Adicionar exercício
                       </button>
@@ -601,7 +601,7 @@ export function WorkoutImportModal({ isOpen, onClose, onImported }: WorkoutImpor
                       type="checkbox"
                       checked={activatePlan}
                       onChange={(e) => setActivatePlan(e.target.checked)}
-                      className="mt-0.5 accent-orange-500"
+                      className="mt-0.5 accent-primary"
                     />
                     <span className="text-xs text-slate-300 leading-relaxed">
                       Definir esta ficha como <strong className="text-white">ficha ativa</strong>.
@@ -643,7 +643,7 @@ export function WorkoutImportModal({ isOpen, onClose, onImported }: WorkoutImpor
                 <button
                   onClick={handleSave}
                   disabled={isSaving || totalRows === 0}
-                  className="px-5 py-2 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold shadow-lg shadow-orange-500/25 transition disabled:opacity-50"
+                  className="px-5 py-2 rounded-xl bg-primary-app hover:bg-primary-dark text-on-primary text-xs font-bold shadow-lg glow-primary-app transition disabled:opacity-50"
                 >
                   {isSaving ? 'Salvando…' : 'Salvar ficha'}
                 </button>
@@ -652,7 +652,7 @@ export function WorkoutImportModal({ isOpen, onClose, onImported }: WorkoutImpor
             {(step === 'pick' || step === 'done') && (
               <button
                 onClick={handleClose}
-                className="px-5 py-2 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold shadow-lg shadow-orange-500/25 transition"
+                className="px-5 py-2 rounded-xl bg-primary-app hover:bg-primary-dark text-on-primary text-xs font-bold shadow-lg glow-primary-app transition"
               >
                 {step === 'done' ? 'Concluir' : 'Fechar'}
               </button>
