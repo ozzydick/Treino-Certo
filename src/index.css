@@ -67,12 +67,27 @@ button, a { touch-action: manipulation; }
 /* Safe area insets for mobile navigation */
 .safe-bottom { padding-bottom: env(safe-area-inset-bottom, 16px); }
 
-/* Short, low-cost navigation transition. */
+/* Short, low-cost navigation transition.
+ * CP17 — o estado final NÃO pode manter `transform`: com `fill: both`,
+ * o `translate3d(0, 0, 0)` retido virava bloco de contenção para os
+ * descendentes `fixed` (todos os modais), que passavam a se posicionar
+ * em relação ao contêiner da rota em vez da viewport — por isso o topo
+ * dos modais ficava escondido atrás do cabeçalho fixo e o rodapé do
+ * modal de Metas atrás da barra inferior. Agora só a opacidade é
+ * animada; o deslocamento existe apenas durante os 150ms da animação. */
 @keyframes app-route-enter {
   from { opacity: 0.72; transform: translate3d(0, 4px, 0); }
-  to { opacity: 1; transform: translate3d(0, 0, 0); }
+  to { opacity: 1; }
 }
 .app-route-enter { animation: app-route-enter 150ms ease-out both; }
+
+/* CP17 — fileiras de filtros/chips com rolagem horizontal: fade na borda
+ * direita indica que há mais itens, em vez de o último chip aparecer
+ * cortado sem aviso. */
+.scroll-fade-x {
+  mask-image: linear-gradient(to right, black 0, black calc(100% - 28px), transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, black 0, black calc(100% - 28px), transparent 100%);
+}
 @media (prefers-reduced-motion: reduce) {
   .app-route-enter { animation: none; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }

@@ -7,6 +7,7 @@ import React from 'react';
 import { Palette, RefreshCw } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
 import { NavigationTab } from '../../types';
+import { APP_VERSION, APP_VERSION_BADGE } from '../../utils/appVersion';
 import { PWAInstallButton } from './PWAInstallButton';
 
 interface HeaderProps {
@@ -46,11 +47,14 @@ export const Header: React.FC<HeaderProps> = ({ onNavigate, onOpenThemeSelector,
           <div>
             <div className="flex items-center gap-1.5">
               <span className="text-sm font-extrabold tracking-wider text-white">TREINO CERTO</span>
+              {/* CP17 — selo com a versão real do build (data + commit),
+                  não mais um valor fixo. O título mostra a versão completa. */}
               <span
                 className="px-1.5 py-0.2 rounded text-[9px] font-bold uppercase tracking-wider text-black"
                 style={{ backgroundColor: themeConfig.primaryHex }}
+                title={`Versão ${APP_VERSION}`}
               >
-                v1.1
+                v{APP_VERSION_BADGE}
               </span>
             </div>
             <p className="text-[10px] text-slate-400 font-medium">Seu treino. Sua evolução.</p>

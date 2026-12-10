@@ -5,9 +5,11 @@
 
 import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { Header } from './components/common/Header';
+import { AppUpdateBanner } from './components/common/AppUpdateBanner';
 import { BottomNav } from './components/common/BottomNav';
 import { OfflineIndicator } from './components/common/OfflineIndicator';
 import { DashboardPreview } from './components/dashboard/DashboardPreview';
+import { applyPendingAppUpdate } from './utils/appUpdate';
 
 // Telas secundárias são carregadas sob demanda para reduzir o JavaScript inicial.
 // Os módulos continuam locais e são incluídos no build/PWA para uso offline.
@@ -77,7 +79,7 @@ function MainApp() {
     return () => window.cancelAnimationFrame(frame);
   }, [restoredState]);
 
-  const handleRefresh = () => {
+  const handleRefresh = async () => {
     try {
       const state: AppViewState = {
         currentTab,
@@ -89,6 +91,9 @@ function MainApp() {
     } catch {
       // A recarga continua possível mesmo se o armazenamento da sessão estiver indisponível.
     }
+    // CP17 — se há versão nova aguardando, ativa e recarrega já na
+    // versão nova; senão, recarrega mantendo a tela atual (comportamento antigo).
+    if (await applyPendingAppUpdate()) return;
     window.location.reload();
   };
 
@@ -101,6 +106,9 @@ function MainApp() {
     <div className="min-h-screen bg-app-dark text-slate-100 flex flex-col">
       {/* Offline Status Pill Notification */}
       <OfflineIndicator />
+
+      {/* CP17 — Banner de nova versão disponível (só aparece quando há atualização aguardando) */}
+      <AppUpdateBanner />
 
       {/* Top Application Header */}
       <Header

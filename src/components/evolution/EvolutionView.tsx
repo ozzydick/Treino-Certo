@@ -294,7 +294,7 @@ export const EvolutionView: React.FC<EvolutionViewProps> = ({ onNavigate }) => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <span className="text-xs font-semibold tracking-wider uppercase text-slate-400">
-            CHECKPOINT 05 · ACOMPANHAMENTO REAL
+            Acompanhamento real
           </span>
           <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight flex items-center gap-2 mt-0.5">
             <TrendingUp className="w-6 h-6" style={{ color: themeConfig.primaryHex }} />
@@ -325,14 +325,14 @@ export const EvolutionView: React.FC<EvolutionViewProps> = ({ onNavigate }) => {
       </div>
 
       {/* Sub-navigation tabs */}
-      <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar border-b border-white/5">
+      <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar scroll-fade-x border-b border-white/5">
         {[
           { id: 'overview', label: 'Visão Geral', icon: Activity },
           { id: 'body', label: 'Medidas Corporais', icon: Scale },
           { id: 'performance', label: 'Desempenho por Exercício', icon: Dumbbell },
           { id: 'records', label: 'Recordes Pessoais', icon: Trophy },
           { id: 'volume', label: 'Volume Muscular', icon: BarChart3 },
-          { id: 'reports', label: 'Calendário & Relatórios', icon: Calendar },
+          { id: 'reports', label: 'Calendário & Análises', icon: Calendar },
         ].map((tab) => {
           const Icon = tab.icon;
           const isActive = activeSubTab === tab.id;
@@ -1266,7 +1266,7 @@ export const EvolutionView: React.FC<EvolutionViewProps> = ({ onNavigate }) => {
           <section className="p-5 sm:p-6 rounded-3xl bg-surface-card border border-white/10 space-y-5" aria-labelledby="performance-report-title">
             <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
               <div>
-                <span className="text-[10px] font-extrabold uppercase tracking-widest text-primary-app">CP09.3 · INTELIGÊNCIA DE DESEMPENHO</span>
+                <span className="text-[10px] font-extrabold uppercase tracking-widest text-primary-app">Inteligência de desempenho</span>
                 <h3 id="performance-report-title" className="text-base font-black text-white mt-1">Relatório analítico · últimas 8 semanas</h3>
                 <p className="text-xs text-slate-400 mt-1">Comparativo de consistência, séries efetivas, volume movimentado e exercícios com maior participação.</p>
               </div>
@@ -1384,7 +1384,7 @@ export const EvolutionView: React.FC<EvolutionViewProps> = ({ onNavigate }) => {
               <div>
                 <h3 className="text-sm font-bold text-white flex items-center gap-2">
                   <Download className="w-4 h-4 text-primary-app" />
-                  <span>Exportação de Relatórios de Evolução</span>
+                  <span>Exportar dados de evolução</span>
                 </h3>
                 <p className="text-xs text-slate-400 mt-0.5">
                   Exporte o histórico completo de treinos e avaliações físicas para análise offline ou planilhas.

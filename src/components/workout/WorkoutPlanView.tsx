@@ -623,7 +623,7 @@ export function WorkoutPlanView({ onOpenEquipments }: WorkoutPlanViewProps) {
         <>
           {/* Seletor de Múltiplas Fichas (quando há mais de uma) */}
           {workoutPlans.length > 1 && (
-            <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-thin">
+            <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-thin scroll-fade-x">
               <span className="text-xs text-slate-400 whitespace-nowrap mr-1">Suas Fichas:</span>
               {workoutPlans.map((plan) => {
                 const isSelected = plan.id === displayedPlan.id;

@@ -164,7 +164,7 @@ export function WorkoutHistoryView({ onBack }: WorkoutHistoryViewProps) {
             <h2 className="text-sm font-black text-white">Evolução e desempenho</h2>
             <p className="text-xs text-slate-400 mt-1">Frequência, séries concluídas e volume das últimas oito semanas.</p>
           </div>
-          <span className="text-[10px] px-2 py-1 rounded-full bg-emerald-500/10 text-emerald-400">CP09.5</span>
+          <span className="text-[10px] px-2 py-1 rounded-full bg-emerald-500/10 text-emerald-400">Últimas 8 semanas</span>
         </div>
         {performanceInsights.completedSessions === 0 ? (
           <p className="text-xs text-slate-500 bg-slate-900 rounded-xl p-4">Conclua uma sessão de musculação para começar a visualizar sua evolução semanal.</p>

@@ -13,7 +13,6 @@ import {
   ShieldAlert,
   Trophy,
   Wind,
-  Wifi,
   X,
 } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
@@ -281,7 +280,7 @@ export const ExerciseDetailModal: React.FC<ExerciseDetailModalProps> = ({
             <div className="flex items-center justify-between text-[11px] text-slate-400 px-1">
               <span>
                 {REALISTIC_3D_EXERCISE_IMAGES[exercise.id]
-                  ? 'Demonstração 3D realista local (disponível offline)'
+                  ? 'Ilustração local (disponível offline)'
                   : detail.illustrationMode === 'specific'
                   ? 'Ilustração vetorial biomecânica local (disponível offline)'
                   : 'Representação nominal — consulte o passo a passo técnico abaixo'}
@@ -657,24 +656,26 @@ export const ExerciseDetailModal: React.FC<ExerciseDetailModalProps> = ({
             </ul>
           </div>
 
-          {/* 9. Vídeo Externo Complementar (com aviso de internet ou indisponibilidade clara) */}
-          <div className="space-y-2.5 pt-2 border-t border-white/10">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
-              Demonstração em Vídeo Externo
-            </h3>
+          {/* 9. Vídeo externo complementar — só aparece quando há um vídeo
+              validado. CP17: sem vídeo validado, a seção não é exibida como
+              "demonstração em vídeo" com aviso técnico; a demonstração é o
+              passo a passo acima + a ilustração, e isso fica explícito no
+              aviso abaixo. Nenhum exercício do catálogo tem hoje vídeo
+              validado, então a seção fica oculta até haver links verificados. */}
+          {detail.hasValidExternalVideo && detail.validatedVideoUrl ? (
+            <div className="space-y-2.5 pt-2 border-t border-white/10">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                Demonstração em Vídeo Externo
+              </h3>
 
-            {detail.hasValidExternalVideo && detail.validatedVideoUrl ? (
               <div className="p-4 rounded-2xl bg-surface-elevated border border-white/10 space-y-3">
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <p className="text-xs font-semibold text-white">
                       {detail.externalVideoSource}
                     </p>
-                    <p className="text-[11px] text-slate-400 mt-0.5 flex items-center gap-1.5">
-                      <Wifi className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                      <span>
-                        Conteúdo externo complementar — depende de conexão com a internet.
-                      </span>
+                    <p className="text-[11px] text-slate-400 mt-0.5">
+                      Conteúdo externo complementar — depende de conexão com a internet.
                     </p>
                   </div>
                 </div>
@@ -690,13 +691,13 @@ export const ExerciseDetailModal: React.FC<ExerciseDetailModalProps> = ({
                   <ExternalLink className="w-4 h-4" />
                 </a>
               </div>
-            ) : (
-              <div className="p-3.5 rounded-2xl bg-surface-elevated border border-white/5 flex items-start gap-2.5 text-xs text-slate-400">
-                <Info className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
-                <span>{detail.videoUnavailableReason}</span>
-              </div>
-            )}
-          </div>
+            </div>
+          ) : (
+            <p className="text-[11px] text-slate-500 leading-relaxed pt-2 border-t border-white/10">
+              Demonstração: siga o passo a passo acima e a ilustração — este
+              exercício ainda não tem vídeo demonstrativo.
+            </p>
+          )}
         </div>
 
         {/* Footer Button */}

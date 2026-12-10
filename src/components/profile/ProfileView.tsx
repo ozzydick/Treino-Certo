@@ -604,19 +604,18 @@ export const ProfileView: React.FC<Props> = ({ onOpenThemeModal, onOpenEquipment
           <div className="flex items-center gap-2">
             <Database className="w-4 h-4 text-primary-app" />
             <h2 className="text-sm font-bold uppercase tracking-wider text-white">
-              Armazenamento & Backup Atômico
+              Armazenamento & Backup
             </h2>
           </div>
           <span className="text-[11px] text-emerald-400 font-semibold flex items-center gap-1">
-            <CheckCircle2 className="w-3.5 h-3.5" /> IndexedDB Ativo
+            <CheckCircle2 className="w-3.5 h-3.5" /> Dados salvos no aparelho
           </span>
         </div>
 
         <p className="text-xs text-slate-400 leading-relaxed mb-4">
-          O <strong>TREINO CERTO</strong> armazena seus dados no banco local do seu aparelho
-          (banco <code>fit_app_db</code> preservado), funcionando 100% offline. Você pode exportar
-          um backup completo em formato JSON ou restaurar backups anteriores com validação atômica
-          e suporte retroativo.
+          O <strong>TREINO CERTO</strong> salva seus dados no seu aparelho e funciona
+          100% offline. Você pode exportar um backup completo em formato JSON ou
+          restaurar backups anteriores com validação e suporte retroativo.
         </p>
 
         {backupMessage && (
@@ -743,13 +742,13 @@ export const ProfileView: React.FC<Props> = ({ onOpenThemeModal, onOpenEquipment
         </div>
       )}
 
-      {/* Checkpoint 01 Notice */}
+      {/* Sobre o app */}
       <div className="p-4 rounded-2xl bg-surface-elevated border border-white/10 flex items-start gap-3">
         <Info className="w-4 h-4 text-primary-app shrink-0 mt-0.5" />
         <div className="text-xs text-slate-400 leading-relaxed">
-          <strong className="text-white">TREINO CERTO — CHECKPOINT 01:</strong> Identidade visual,
-          sistema de 7 temas, navegação em 5 abas, PWA e Perfil implementados com IndexedDB. Nenhum
-          dado pessoal fictício está presente no banco inicial.
+          <strong className="text-white">TREINO CERTO:</strong> identidade visual,
+          sistema de 7 temas, navegação em 6 abas e Perfil, com seus dados salvos
+          no aparelho. Nenhum dado pessoal fictício está presente no início.
         </div>
       </div>
     </div>

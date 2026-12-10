@@ -228,7 +228,7 @@ export function WorkoutPlanEditorModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/85 backdrop-blur-sm animate-fadeIn">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 pb-24 sm:p-4 bg-black/85 backdrop-blur-sm animate-fadeIn">
       <div className="bg-slate-900 border border-slate-700/80 rounded-2xl w-full max-w-4xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-slate-800 bg-slate-900/90">
@@ -382,7 +382,7 @@ export function WorkoutPlanEditorModal({
             </p>
 
             {/* Division Tabs */}
-            <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-thin">
+            <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-thin scroll-fade-x">
               {divisions.map((div, idx) => {
                 const isSelected = idx === activeDivisionIndex;
                 return (

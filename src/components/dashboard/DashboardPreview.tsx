@@ -6,10 +6,8 @@
 import React, { useState } from 'react';
 import {
   ClipboardList,
-  ArrowRight,
   UserCheck,
   Building2,
-  CalendarDays,
 } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
 import { useUser } from '../../context/UserContext';
@@ -231,97 +229,41 @@ export const DashboardPreview: React.FC<Props> = ({ onNavigate, onOpenThemeModal
         </div>
       )}
 
-      {/* Situação do treino: ficha do instrutor e ação principal */}
-      <section
-        aria-label="Situação do treino"
-        className="p-5 sm:p-6 rounded-3xl bg-surface-card border border-white/10 relative overflow-hidden"
-      >
-        <div
-          className="absolute -right-16 -top-16 w-56 h-56 rounded-full blur-3xl opacity-20 pointer-events-none"
-          style={{ backgroundColor: themeConfig.primaryHex }}
-        />
-
-        <div className="relative z-10 space-y-4">
-          <div className="flex items-center justify-between gap-2 min-w-0">
-            <span className="text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-full bg-surface-elevated border border-white/10 text-slate-300 truncate">
-              {activeSession && !activeSession.isCompleted
-                ? 'Treino em Andamento'
-                : activePlan
-                ? 'Ficha Ativa do Instrutor'
-                : 'Ficha do Instrutor'}
-            </span>
-            <span className="text-xs text-slate-400 flex items-center gap-1 shrink-0">
-              <CalendarDays className="w-3.5 h-3.5" />
-              <span>
-                {activeSession && !activeSession.isCompleted
-                  ? 'Sessão iniciada'
-                  : activePlan
-                  ? `${activePlan.divisions.length} divisões`
-                  : 'Sem treino ativo'}
-              </span>
-            </span>
-          </div>
-
-          {activeSession && !activeSession.isCompleted ? (
-            <div>
-              <h2 className="text-xl font-black text-white tracking-tight flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
-                <span className="truncate">{activeSession.divisionName}</span>
-              </h2>
-              <p className="text-xs text-slate-300 mt-1 leading-relaxed">
-                Você tem uma sessão em execução ({activeSession.exercisesCompleted} exercícios registrados). Continue de onde parou ou conclua suas séries.
-              </p>
-            </div>
-          ) : activePlan ? (
-            <div>
-              <h2 className="text-xl font-black text-white tracking-tight">
-                {activePlan.name}
-              </h2>
-              <p className="text-xs text-slate-300 mt-1 leading-relaxed">
-                {activePlan.divisions.map((d) => d.name).join(' • ')} — Prescrição pronta para execução com cronômetro de descanso e registro de cargas.
-              </p>
-            </div>
-          ) : (
-            <div>
-              <h2 className="text-xl font-black text-white tracking-tight">
-                Nenhuma ficha cadastrada ainda
-              </h2>
-              <p className="text-xs text-slate-400 mt-1 leading-relaxed">
-                O <strong>TREINO CERTO</strong> respeita rigorosamente a prescrição do instrutor da sua academia. Você poderá cadastrar sua ficha física (divisões A, B, C, séries e repetições) e acompanhar a execução sem dados fictícios.
-              </p>
-            </div>
-          )}
-
-          {activePlan && (
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-1">
-              {activePlan.divisions.map((div) => (
-                <div
-                  key={div.id}
-                  className="p-2.5 rounded-xl bg-surface-elevated border border-white/5 text-xs min-w-0"
-                >
-                  <span className="font-bold text-white block truncate">{div.name}</span>
-                  <span className="text-[10px] text-slate-400 truncate block">{div.muscleFocus}</span>
-                </div>
-              ))}
-            </div>
-          )}
-
+      {/* CP17 — Resumo compacto da ficha (antes "Situação do treino"):
+          o cartão "Treino de hoje" já é a única porta de início (iniciar,
+          retomar, descanso ou cadastrar ficha), então este bloco não repete
+          o CTA nem a lista de divisões: só mostra qual ficha está ativa e
+          um atalho discreto para vê-la. Sem ficha e sem sessão em
+          andamento, o bloco nem aparece — o "Treino de hoje" já cobre. */}
+      {(activePlan || (activeSession && !activeSession.isCompleted)) && (
+        <section
+          aria-label="Resumo da ficha ativa"
+          className="px-4 py-3 rounded-2xl bg-surface-card border border-white/10 flex items-center gap-3 min-w-0"
+        >
+          <ClipboardList className="w-4 h-4 text-primary-app shrink-0" />
+          <p className="text-xs text-slate-300 min-w-0 flex-1 truncate">
+            {activeSession && !activeSession.isCompleted ? (
+              <>
+                <strong className="text-white">Em andamento:</strong> {activeSession.divisionName}
+                {' '}({activeSession.exercisesCompleted} exercícios registrados)
+              </>
+            ) : (
+              <>
+                <strong className="text-white">Ficha ativa:</strong> {activePlan?.name}
+                {' '}· {activePlan?.divisions.length}{' '}
+                {activePlan && activePlan.divisions.length === 1 ? 'divisão' : 'divisões'}
+              </>
+            )}
+          </p>
           <button
             onClick={() => onNavigate('plan')}
-            className="w-full py-3 px-5 rounded-2xl bg-surface-elevated border border-white/10 hover:border-primary-app text-xs font-bold uppercase tracking-wider text-white transition flex items-center justify-center gap-2"
+            className="text-xs font-bold shrink-0 hover:underline"
+            style={{ color: themeConfig.primaryHex }}
           >
-            <ClipboardList className="w-4 h-4 text-primary-app shrink-0" />
-            <span className="truncate">
-              {activeSession && !activeSession.isCompleted
-                ? 'Retomar Treino em Andamento'
-                : activePlan
-                ? 'Acessar Ficha e Iniciar Treino'
-                : 'Cadastrar Minha Ficha de Treino'}
-            </span>
-            <ArrowRight className="w-4 h-4 text-slate-400 shrink-0" />
+            Ver ficha
           </button>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Meta semanal e regularidade */}
       <GoalProgressCard onOpenSettings={() => setIsGoalModalOpen(true)} />

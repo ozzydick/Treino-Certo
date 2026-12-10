@@ -69,7 +69,7 @@ export function ExerciseSelectorModal({
 
   return (
     <>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-sm animate-fadeIn">
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-3 pb-24 sm:p-4 bg-black/80 backdrop-blur-sm animate-fadeIn">
         <div className="bg-slate-900 border border-slate-700/80 rounded-2xl w-full max-w-3xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
           {/* Header */}
           <div className="flex items-center justify-between px-5 py-4 border-b border-slate-800 bg-slate-900/90">
@@ -129,7 +129,7 @@ export function ExerciseSelectorModal({
             </div>
 
             {/* Muscle Group Chips */}
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-thin">
+            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-thin scroll-fade-x">
               <button
                 type="button"
                 onClick={() => setSelectedMuscleGroup('all')}
@@ -257,7 +257,7 @@ export function ExerciseSelectorModal({
                             </span>
                           ) : (
                             <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20 font-medium">
-                              Sem equipamento
+                              Equipamento ausente
                             </span>
                           )}
                         </div>

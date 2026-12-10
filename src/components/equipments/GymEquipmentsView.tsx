@@ -313,7 +313,7 @@ export const GymEquipmentsView: React.FC<Props> = ({ onBack }) => {
 
           {/* Slogan or subtle badge */}
           <span className="text-[11px] text-slate-500 font-medium">
-            Checkpoint 02 · Catálogo
+            Catálogo oficial
           </span>
         </div>
 
@@ -437,7 +437,7 @@ export const GymEquipmentsView: React.FC<Props> = ({ onBack }) => {
       </div>
 
       {/* Category Tabs / Filters */}
-      <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar -mx-4 px-4">
+      <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar scroll-fade-x -mx-4 px-4">
         {/* All Tab */}
         <button
           onClick={() => setActiveTab('all')}

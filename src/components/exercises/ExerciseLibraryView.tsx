@@ -278,7 +278,7 @@ export const ExerciseLibraryView: React.FC<ExerciseLibraryViewProps> = ({
       <div
         role="tablist"
         aria-label="Filtrar exercícios por grupo muscular"
-        className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar -mx-4 px-4"
+        className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar scroll-fade-x -mx-4 px-4"
       >
         <button
           type="button"
