@@ -41,7 +41,8 @@
     "test:cp15": "tsx scripts/test-checkpoint15.mjs",
     "test:cp16": "tsx scripts/test-checkpoint16.mjs",
     "test:cp17": "tsx scripts/test-checkpoint17.mjs",
-    "test:cp18": "tsx scripts/test-checkpoint18.mjs"
+    "test:cp18": "tsx scripts/test-checkpoint18.mjs",
+    "test:cp19": "tsx scripts/test-checkpoint19.mjs"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

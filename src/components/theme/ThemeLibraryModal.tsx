@@ -8,6 +8,7 @@ import { Check, Sparkles, X, Shield, ArrowRight, Eye } from 'lucide-react';
 import { THEMES } from '../../constants/themes';
 import { useTheme } from '../../context/ThemeContext';
 import { ThemeConfig, ThemeId } from '../../types';
+import { getOnPrimaryTextColor } from '../../utils/themeContrast';
 
 interface Props {
   isOpen: boolean;
@@ -70,8 +71,11 @@ export const ThemeLibraryModal: React.FC<Props> = ({ isOpen, onClose }) => {
                 Amostra de Cores e Contraste: {previewTheme.name}
               </span>
               <span
-                className="text-[10px] font-bold px-2 py-0.5 rounded-full text-black uppercase tracking-wider"
-                style={{ backgroundColor: previewTheme.primaryHex }}
+                className="text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider"
+                style={{
+                  backgroundColor: previewTheme.primaryHex,
+                  color: getOnPrimaryTextColor(previewTheme.primaryHex),
+                }}
               >
                 {previewTheme.label}
               </span>
@@ -83,8 +87,11 @@ export const ThemeLibraryModal: React.FC<Props> = ({ isOpen, onClose }) => {
               <div className="flex items-center justify-between border-b border-white/5 pb-2.5">
                 <div className="flex items-center gap-2">
                   <div
-                    className="w-5 h-5 rounded-md flex items-center justify-center text-[10px] font-extrabold text-black"
-                    style={{ backgroundColor: previewTheme.primaryHex }}
+                    className="w-5 h-5 rounded-md flex items-center justify-center text-[10px] font-extrabold"
+                    style={{
+                      backgroundColor: previewTheme.primaryHex,
+                      color: getOnPrimaryTextColor(previewTheme.primaryHex),
+                    }}
                   >
                     F
                   </div>
@@ -126,9 +133,10 @@ export const ThemeLibraryModal: React.FC<Props> = ({ isOpen, onClose }) => {
               <div className="grid grid-cols-2 gap-2 pt-1">
                 <button
                   type="button"
-                  className="py-2 px-3 rounded-xl text-center text-xs font-bold text-black uppercase tracking-wider transition"
+                  className="py-2 px-3 rounded-xl text-center text-xs font-bold uppercase tracking-wider transition"
                   style={{
                     backgroundColor: previewTheme.primaryHex,
+                    color: getOnPrimaryTextColor(previewTheme.primaryHex),
                     boxShadow: `0 2px 12px rgba(${previewTheme.rgb}, 0.35)`,
                   }}
                 >
@@ -192,8 +200,11 @@ export const ThemeLibraryModal: React.FC<Props> = ({ isOpen, onClose }) => {
                             <span className="text-sm font-bold text-white">{theme.name}</span>
                             {isAppActive && (
                               <span
-                                className="px-1.5 py-0.5 rounded text-[9px] font-bold text-black uppercase"
-                                style={{ backgroundColor: theme.primaryHex }}
+                                className="px-1.5 py-0.5 rounded text-[9px] font-bold uppercase"
+                                style={{
+                                  backgroundColor: theme.primaryHex,
+                                  color: getOnPrimaryTextColor(theme.primaryHex),
+                                }}
                               >
                                 Ativo
                               </span>
@@ -207,10 +218,17 @@ export const ThemeLibraryModal: React.FC<Props> = ({ isOpen, onClose }) => {
                       <div
                         className={`w-6 h-6 rounded-full flex items-center justify-center border transition ${
                           isSelected
-                            ? 'border-transparent text-black'
+                            ? 'border-transparent'
                             : 'border-white/20 text-transparent'
                         }`}
-                        style={isSelected ? { backgroundColor: theme.primaryHex } : undefined}
+                        style={
+                          isSelected
+                            ? {
+                                backgroundColor: theme.primaryHex,
+                                color: getOnPrimaryTextColor(theme.primaryHex),
+                              }
+                            : undefined
+                        }
                       >
                         <Check className="w-3.5 h-3.5 stroke-[3]" />
                       </div>
@@ -231,12 +249,13 @@ export const ThemeLibraryModal: React.FC<Props> = ({ isOpen, onClose }) => {
                       className={`w-full py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition flex items-center justify-center gap-1.5 ${
                         isAppActive
                           ? 'bg-white/5 text-slate-400 border border-white/10 cursor-default'
-                          : 'text-black'
+                          : ''
                       }`}
                       style={
                         !isAppActive
                           ? {
                               backgroundColor: theme.primaryHex,
+                              color: getOnPrimaryTextColor(theme.primaryHex),
                               boxShadow: `0 2px 10px rgba(${theme.rgb}, 0.25)`,
                             }
                           : undefined
@@ -289,9 +308,10 @@ export const ThemeLibraryModal: React.FC<Props> = ({ isOpen, onClose }) => {
             {!isCurrentlyActive ? (
               <button
                 onClick={() => handleApply(selectedThemeId)}
-                className="px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider text-black transition"
+                className="px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider transition"
                 style={{
                   backgroundColor: previewTheme.primaryHex,
+                  color: getOnPrimaryTextColor(previewTheme.primaryHex),
                   boxShadow: `0 4px 15px rgba(${previewTheme.rgb}, 0.4)`,
                 }}
               >

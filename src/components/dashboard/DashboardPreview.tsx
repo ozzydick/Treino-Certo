@@ -246,7 +246,7 @@ export const DashboardPreview: React.FC<Props> = ({ onNavigate, onOpenThemeModal
 
           <button
             onClick={() => onNavigate('profile')}
-            className="w-full sm:w-auto px-4 py-2 rounded-xl text-black font-bold text-xs uppercase tracking-wider shrink-0 transition text-center"
+            className="w-full sm:w-auto px-4 py-2 rounded-xl text-on-primary font-bold text-xs uppercase tracking-wider shrink-0 transition text-center"
             style={{
               backgroundColor: themeConfig.primaryHex,
               boxShadow: `0 2px 10px rgba(${themeConfig.rgb}, 0.3)`,

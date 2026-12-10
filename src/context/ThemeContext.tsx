@@ -7,6 +7,7 @@ import React, { createContext, useContext, useEffect, useState } from 'react';
 import { DEFAULT_THEME_ID, THEMES } from '../constants/themes';
 import { dbService, safeLocalStorageGet } from '../services/db';
 import { ThemeConfig, ThemeId } from '../types';
+import { getOnPrimaryTextColor } from '../utils/themeContrast';
 
 interface ThemeContextType {
   currentThemeId: ThemeId;
@@ -21,6 +22,10 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 function applyThemeTokens(theme: ThemeConfig) {
   const root = document.documentElement;
   root.style.setProperty('--primary', theme.primaryHex);
+  // CP19 — cor do texto sobre a cor primária, calculada pela luminância
+  // (preto ou branco, a que tiver maior contraste). Usada pela classe
+  // `.text-on-primary` em selos e botões com fundo da cor primária.
+  root.style.setProperty('--on-primary', getOnPrimaryTextColor(theme.primaryHex));
   root.style.setProperty('--primary-light', theme.complementaryHex);
   root.style.setProperty('--primary-dark', theme.primaryDarkHex);
   root.style.setProperty('--primary-rgb', theme.rgb);

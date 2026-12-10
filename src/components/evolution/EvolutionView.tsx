@@ -312,7 +312,7 @@ export const EvolutionView: React.FC<EvolutionViewProps> = ({ onNavigate }) => {
               setEditingMeasurement(null);
               setIsModalOpen(true);
             }}
-            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-black font-bold text-xs uppercase tracking-wider transition shadow-sm"
+            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-on-primary font-bold text-xs uppercase tracking-wider transition shadow-sm"
             style={{
               backgroundColor: themeConfig.primaryHex,
               boxShadow: `0 2px 10px rgba(${themeConfig.rgb}, 0.3)`,
@@ -781,7 +781,7 @@ export const EvolutionView: React.FC<EvolutionViewProps> = ({ onNavigate }) => {
                     setEditingMeasurement(null);
                     setIsModalOpen(true);
                   }}
-                  className="px-4 py-2 rounded-xl text-black font-bold text-xs uppercase tracking-wider"
+                  className="px-4 py-2 rounded-xl text-on-primary font-bold text-xs uppercase tracking-wider"
                   style={{ backgroundColor: themeConfig.primaryHex }}
                 >
                   Cadastrar Avaliação Inicial
@@ -1081,7 +1081,7 @@ export const EvolutionView: React.FC<EvolutionViewProps> = ({ onNavigate }) => {
                 </p>
                 <button
                   onClick={() => onNavigate('plan')}
-                  className="px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider text-black transition"
+                  className="px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider text-on-primary transition"
                   style={{ backgroundColor: themeConfig.primaryHex }}
                 >
                   Ir para Minha Ficha de Treino

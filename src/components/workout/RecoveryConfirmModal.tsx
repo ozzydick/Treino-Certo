@@ -91,7 +91,7 @@ export const RecoveryConfirmModal: React.FC<RecoveryConfirmModalProps> = ({
             type="button"
             onClick={onConfirm}
             disabled={isConfirming}
-            className="flex-1 px-3 py-2.5 rounded-xl text-xs font-bold text-white shadow-md transition flex items-center justify-center gap-2 disabled:opacity-50"
+            className="flex-1 px-3 py-2.5 rounded-xl text-xs font-bold text-on-primary shadow-md transition flex items-center justify-center gap-2 disabled:opacity-50"
             style={{ backgroundColor: themeConfig.primaryHex }}
           >
             <span>{isConfirming ? 'Iniciando...' : 'Treinar mesmo assim'}</span>

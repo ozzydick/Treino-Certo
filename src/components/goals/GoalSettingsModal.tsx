@@ -322,7 +322,7 @@ export const GoalSettingsModal: React.FC<Props> = ({ isOpen, onClose }) => {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider text-black transition flex items-center gap-1.5"
+              className="px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider text-on-primary transition flex items-center gap-1.5"
               style={{
                 backgroundColor: themeConfig.primaryHex,
                 boxShadow: `0 2px 10px rgba(${themeConfig.rgb}, 0.3)`,

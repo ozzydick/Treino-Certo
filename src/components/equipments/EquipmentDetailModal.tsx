@@ -269,7 +269,7 @@ export const EquipmentDetailModal: React.FC<EquipmentDetailModalProps> = ({
                         type="button"
                         onClick={handleConfirmSavePhoto}
                         disabled={isSavingPhoto}
-                        className="px-3 py-1.5 rounded-lg text-xs font-bold text-white shadow-sm flex items-center gap-1"
+                        className="px-3 py-1.5 rounded-lg text-xs font-bold text-on-primary shadow-sm flex items-center gap-1"
                         style={{ backgroundColor: themeConfig.primaryHex }}
                       >
                         <Check className="w-3.5 h-3.5" />

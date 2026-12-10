@@ -15,6 +15,7 @@
 
   /* Theme tokens dynamically updated via ThemeProvider */
   --primary: #FF7A1A;
+  --on-primary: #000000;
   --primary-light: #FFAB52;
   --primary-dark: #CC5A0A;
   --primary-rgb: 255, 122, 26;
@@ -52,6 +53,9 @@ body {
 /* Dynamic Primary Color Helpers */
 .bg-primary-app { background-color: var(--primary); }
 .text-primary-app { color: var(--primary); }
+/* CP19 — texto sobre fundo da cor primária, com contraste calculado
+   pela luminância (ThemeContext define --on-primary a cada troca de tema). */
+.text-on-primary { color: var(--on-primary); }
 .border-primary-app { border-color: var(--primary); }
 .ring-primary-app { --tw-ring-color: var(--primary); }
 .glow-primary-app { box-shadow: 0 4px 20px -2px var(--primary-glow); }

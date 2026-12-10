@@ -69,12 +69,12 @@ export const THEMES: Record<ThemeId, ThemeConfig> = {
   ocean: {
     id: 'ocean',
     name: 'OCEANO',
-    label: 'Verde Elétrico',
-    primaryHex: '#39F500',
-    complementaryHex: '#A6FF8C',
-    primaryDarkHex: '#1FA800',
-    rgb: '57, 245, 0',
-    description: 'Verde elétrico sobre tons profundos de petróleo, inspirado no visual atlântico premium.',
+    label: 'Azul Petróleo',
+    primaryHex: '#0E7490',
+    complementaryHex: '#67E8F9',
+    primaryDarkHex: '#155E75',
+    rgb: '14, 116, 144',
+    description: 'Azul-petróleo profundo, inspirado no mar atlântico. Calma, profundidade e elegância premium.',
   },
 };
 

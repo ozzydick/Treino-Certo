@@ -85,7 +85,7 @@ export const InAppReminderBanner: React.FC<Props> = ({ onNavigate }) => {
         <div className="flex items-center gap-2 shrink-0 relative z-10">
           <button
             onClick={handleGoToWorkout}
-            className="flex-1 sm:flex-initial px-3.5 py-2 rounded-xl text-black font-bold text-xs uppercase tracking-wider transition flex items-center justify-center gap-1.5 shadow-sm"
+            className="flex-1 sm:flex-initial px-3.5 py-2 rounded-xl text-on-primary font-bold text-xs uppercase tracking-wider transition flex items-center justify-center gap-1.5 shadow-sm"
             style={{ backgroundColor: themeConfig.primaryHex }}
           >
             <Dumbbell className="w-3.5 h-3.5" />

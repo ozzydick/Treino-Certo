@@ -341,7 +341,7 @@ export const GymEquipmentsView: React.FC<Props> = ({ onBack }) => {
           <div className="flex items-center gap-2">
             <button
               onClick={handleOpenAddCustom}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-bold text-white shadow-sm transition active:scale-95"
+              className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-bold text-on-primary shadow-sm transition active:scale-95"
               style={{ backgroundColor: themeConfig.primaryHex }}
             >
               <Plus className="w-3.5 h-3.5" />
@@ -447,7 +447,7 @@ export const GymEquipmentsView: React.FC<Props> = ({ onBack }) => {
           onClick={() => setActiveTab('all')}
           className={`shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
             activeTab === 'all'
-              ? 'text-white'
+              ? 'text-on-primary'
               : 'text-slate-400 hover:text-white bg-surface-card border border-white/5'
           }`}
           style={activeTab === 'all' ? { backgroundColor: themeConfig.primaryHex } : undefined}
@@ -460,7 +460,7 @@ export const GymEquipmentsView: React.FC<Props> = ({ onBack }) => {
           onClick={() => setActiveTab('selected')}
           className={`shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
             activeTab === 'selected'
-              ? 'text-white'
+              ? 'text-on-primary'
               : 'text-slate-400 hover:text-white bg-surface-card border border-white/5'
           }`}
           style={activeTab === 'selected' ? { backgroundColor: themeConfig.primaryHex } : undefined}
@@ -474,7 +474,7 @@ export const GymEquipmentsView: React.FC<Props> = ({ onBack }) => {
             onClick={() => setActiveTab('custom')}
             className={`shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
               activeTab === 'custom'
-                ? 'text-white'
+                ? 'text-on-primary'
                 : 'text-slate-400 hover:text-white bg-surface-card border border-white/5'
             }`}
             style={activeTab === 'custom' ? { backgroundColor: themeConfig.primaryHex } : undefined}
@@ -494,7 +494,7 @@ export const GymEquipmentsView: React.FC<Props> = ({ onBack }) => {
               onClick={() => setActiveTab(catKey)}
               className={`shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
                 isSelectedTab
-                  ? 'text-white'
+                  ? 'text-on-primary'
                   : 'text-slate-400 hover:text-white bg-surface-card border border-white/5'
               }`}
               style={isSelectedTab ? { backgroundColor: themeConfig.primaryHex } : undefined}
@@ -548,7 +548,7 @@ export const GymEquipmentsView: React.FC<Props> = ({ onBack }) => {
             )}
             <button
               onClick={handleOpenAddCustom}
-              className="px-3 py-1.5 rounded-lg text-xs font-bold text-white shadow-sm"
+              className="px-3 py-1.5 rounded-lg text-xs font-bold text-on-primary shadow-sm"
               style={{ backgroundColor: themeConfig.primaryHex }}
             >
               + Adicionar personalizado
@@ -592,7 +592,7 @@ export const GymEquipmentsView: React.FC<Props> = ({ onBack }) => {
                   {/* Selection indicator checkbox */}
                   <div
                     className={`w-5 h-5 rounded-md flex items-center justify-center shrink-0 border transition-all ${
-                      selected ? 'text-white' : 'border-white/20 bg-surface-dark'
+                      selected ? 'text-on-primary' : 'border-white/20 bg-surface-dark'
                     }`}
                     style={selected ? { backgroundColor: themeConfig.primaryHex, borderColor: themeConfig.primaryHex } : undefined}
                   >
@@ -843,7 +843,7 @@ export const GymEquipmentsView: React.FC<Props> = ({ onBack }) => {
                 <button
                   type="submit"
                   disabled={isSubmittingCustom || !customName.trim()}
-                  className="px-4 py-2 rounded-xl text-xs font-bold text-white shadow-sm transition disabled:opacity-50"
+                  className="px-4 py-2 rounded-xl text-xs font-bold text-on-primary shadow-sm transition disabled:opacity-50"
                   style={{ backgroundColor: themeConfig.primaryHex }}
                 >
                   {isSubmittingCustom

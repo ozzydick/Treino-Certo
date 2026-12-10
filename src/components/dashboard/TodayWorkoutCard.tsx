@@ -138,7 +138,7 @@ export const TodayWorkoutCard: React.FC<Props> = ({ onNavigate }) => {
         </div>
         <button
           onClick={resumeActiveSession}
-          className="mt-4 w-full py-3 px-5 rounded-2xl text-xs font-bold uppercase tracking-wider text-white transition flex items-center justify-center gap-2"
+          className="mt-4 w-full py-3 px-5 rounded-2xl text-xs font-bold uppercase tracking-wider text-on-primary transition flex items-center justify-center gap-2"
           style={{ backgroundColor: themeConfig.primaryHex }}
         >
           <Play className="w-4 h-4 fill-current" />
@@ -255,7 +255,7 @@ export const TodayWorkoutCard: React.FC<Props> = ({ onNavigate }) => {
             <button
               onClick={handleStartClick}
               disabled={isStarting}
-              className="mt-4 w-full py-3 px-5 rounded-2xl text-xs font-bold uppercase tracking-wider text-white transition flex items-center justify-center gap-2 disabled:opacity-50"
+              className="mt-4 w-full py-3 px-5 rounded-2xl text-xs font-bold uppercase tracking-wider text-on-primary transition flex items-center justify-center gap-2 disabled:opacity-50"
               style={{
                 backgroundColor: themeConfig.primaryHex,
                 boxShadow: `0 2px 10px rgba(${themeConfig.rgb}, 0.3)`,

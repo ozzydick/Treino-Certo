@@ -50,7 +50,7 @@ export const Header: React.FC<HeaderProps> = ({ onNavigate, onOpenThemeSelector,
               {/* CP17 — selo com a versão real do build (data + commit),
                   não mais um valor fixo. O título mostra a versão completa. */}
               <span
-                className="px-1.5 py-0.2 rounded text-[9px] font-bold uppercase tracking-wider text-black"
+                className="px-1.5 py-0.2 rounded text-[9px] font-bold uppercase tracking-wider text-on-primary"
                 style={{ backgroundColor: themeConfig.primaryHex }}
                 title={`Versão ${APP_VERSION}`}
               >

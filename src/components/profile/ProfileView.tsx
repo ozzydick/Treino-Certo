@@ -234,7 +234,7 @@ export const ProfileView: React.FC<Props> = ({ onOpenThemeModal, onOpenEquipment
 
         <div className="flex items-center gap-4 relative z-10">
           <div
-            className="w-16 h-16 rounded-2xl flex items-center justify-center border border-white/10 shrink-0 text-xl font-black text-black shadow-lg"
+            className="w-16 h-16 rounded-2xl flex items-center justify-center border border-white/10 shrink-0 text-xl font-black text-on-primary shadow-lg"
             style={{
               background: `linear-gradient(135deg, ${themeConfig.complementaryHex}, ${themeConfig.primaryHex})`,
             }}
@@ -253,7 +253,7 @@ export const ProfileView: React.FC<Props> = ({ onOpenThemeModal, onOpenEquipment
               </h1>
               {isProfileConfigured && (
                 <span
-                  className="px-2 py-0.5 rounded-full text-[11px] font-bold text-black uppercase"
+                  className="px-2 py-0.5 rounded-full text-[11px] font-bold text-on-primary uppercase"
                   style={{ backgroundColor: themeConfig.primaryHex }}
                 >
                   Ativo
@@ -322,7 +322,7 @@ export const ProfileView: React.FC<Props> = ({ onOpenThemeModal, onOpenEquipment
         <button
           type="button"
           onClick={onOpenEquipments}
-          className="flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-white transition active:scale-95 shrink-0"
+          className="flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-on-primary transition active:scale-95 shrink-0"
           style={{ backgroundColor: themeConfig.primaryHex }}
         >
           <span>Gerenciar Equipamentos</span>
@@ -558,7 +558,7 @@ export const ProfileView: React.FC<Props> = ({ onOpenThemeModal, onOpenEquipment
             <button
               type="submit"
               disabled={isSaving}
-              className="px-6 py-2.5 rounded-xl text-black font-bold text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 disabled:opacity-50"
+              className="px-6 py-2.5 rounded-xl text-on-primary font-bold text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 disabled:opacity-50"
               style={{
                 backgroundColor: themeConfig.primaryHex,
                 boxShadow: `0 3px 15px rgba(${themeConfig.rgb}, 0.35)`,
@@ -611,7 +611,7 @@ export const ProfileView: React.FC<Props> = ({ onOpenThemeModal, onOpenEquipment
               <h3 className="text-sm font-bold text-white flex items-center gap-2">
                 <span>Tema: {themeConfig.name}</span>
                 <span
-                  className="px-2 py-0.5 rounded text-[11px] font-bold text-black uppercase"
+                  className="px-2 py-0.5 rounded text-[11px] font-bold text-on-primary uppercase"
                   style={{ backgroundColor: themeConfig.primaryHex }}
                 >
                   {themeConfig.label}
@@ -624,7 +624,7 @@ export const ProfileView: React.FC<Props> = ({ onOpenThemeModal, onOpenEquipment
           <button
             type="button"
             onClick={onOpenThemeModal}
-            className="px-4 py-2.5 rounded-xl text-black font-bold text-xs uppercase tracking-wider shrink-0 transition"
+            className="px-4 py-2.5 rounded-xl text-on-primary font-bold text-xs uppercase tracking-wider shrink-0 transition"
             style={{
               backgroundColor: themeConfig.primaryHex,
               boxShadow: `0 2px 10px rgba(${themeConfig.rgb}, 0.3)`,

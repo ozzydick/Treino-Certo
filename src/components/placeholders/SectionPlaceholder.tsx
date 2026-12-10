@@ -169,7 +169,7 @@ export const SectionPlaceholder: React.FC<Props> = ({
           {tab === 'exercises' && onOpenEquipments && (
             <button
               onClick={onOpenEquipments}
-              className="w-full sm:w-auto px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider text-black transition flex items-center justify-center gap-1.5"
+              className="w-full sm:w-auto px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider text-on-primary transition flex items-center justify-center gap-1.5"
               style={{
                 backgroundColor: themeConfig.primaryHex,
                 boxShadow: `0 3px 15px rgba(${themeConfig.rgb}, 0.3)`,
@@ -185,7 +185,7 @@ export const SectionPlaceholder: React.FC<Props> = ({
             className={`w-full sm:w-auto px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider transition ${
               tab === 'exercises'
                 ? 'bg-surface-elevated border border-white/10 hover:border-primary-app text-white'
-                : 'text-black'
+                : 'text-on-primary'
             }`}
             style={
               tab !== 'exercises'

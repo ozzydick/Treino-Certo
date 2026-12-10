@@ -211,10 +211,10 @@ export const ExerciseLibraryView: React.FC<ExerciseLibraryViewProps> = ({
                 setExerciseToEdit(null);
                 setIsCustomModalOpen(true);
               }}
-              className="min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-bold text-black transition flex items-center gap-2 shadow-lg"
+              className="min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-bold text-on-primary transition flex items-center gap-2 shadow-lg"
               style={{ backgroundColor: themeConfig.primaryHex }}
             >
-              <Plus className="w-4 h-4 text-black stroke-[3]" />
+              <Plus className="w-4 h-4 text-on-primary stroke-[3]" />
               <span>Novo Exercício</span>
             </button>
 
@@ -276,7 +276,7 @@ export const ExerciseLibraryView: React.FC<ExerciseLibraryViewProps> = ({
               aria-pressed={onlyAvailableInGym}
               className={`min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-semibold transition flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 border ${
                 onlyAvailableInGym
-                  ? 'text-black border-transparent font-bold'
+                  ? 'text-on-primary border-transparent font-bold'
                   : 'bg-surface-elevated border-white/10 text-slate-300 hover:text-white'
               }`}
               style={
@@ -328,7 +328,7 @@ export const ExerciseLibraryView: React.FC<ExerciseLibraryViewProps> = ({
           onClick={() => setSelectedMuscleGroup('all')}
           className={`min-h-[38px] shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-xl text-xs font-semibold transition ${
             selectedMuscleGroup === 'all'
-              ? 'text-black font-bold'
+              ? 'text-on-primary font-bold'
               : 'text-slate-300 hover:text-white bg-surface-card border border-white/5'
           }`}
           style={
@@ -353,7 +353,7 @@ export const ExerciseLibraryView: React.FC<ExerciseLibraryViewProps> = ({
               onClick={() => setSelectedMuscleGroup(groupKey)}
               className={`min-h-[38px] shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-xl text-xs font-semibold transition ${
                 isSelected
-                  ? 'text-black font-bold'
+                  ? 'text-on-primary font-bold'
                   : 'text-slate-300 hover:text-white bg-surface-card border border-white/5'
               }`}
               style={
@@ -401,7 +401,7 @@ export const ExerciseLibraryView: React.FC<ExerciseLibraryViewProps> = ({
                 setExerciseToEdit(null);
                 setIsCustomModalOpen(true);
               }}
-              className="px-3.5 py-2 rounded-xl text-xs font-bold text-black"
+              className="px-3.5 py-2 rounded-xl text-xs font-bold text-on-primary"
               style={{ backgroundColor: themeConfig.primaryHex }}
             >
               + Criar Novo Exercício

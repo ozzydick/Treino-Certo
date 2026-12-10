@@ -86,7 +86,7 @@ export const PWAInstallButton: React.FC<Props> = ({ variant = 'card' }) => {
             <button
               onClick={handleInstallClick}
               disabled={isInstalling}
-              className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-primary-app text-black font-bold text-xs uppercase tracking-wider glow-primary-sm hover:opacity-95 transition active:scale-95 flex items-center justify-center gap-2"
+              className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-primary-app text-on-primary font-bold text-xs uppercase tracking-wider glow-primary-sm hover:opacity-95 transition active:scale-95 flex items-center justify-center gap-2"
             >
               <Download className="w-4 h-4" />
               {isInstalling ? 'Instalando...' : 'Instalar Agora'}

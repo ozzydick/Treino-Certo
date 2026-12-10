@@ -300,10 +300,10 @@ export const CustomExerciseModal: React.FC<CustomExerciseModalProps> = ({
         <div className="flex items-center justify-between px-5 py-4 border-b border-slate-800 bg-slate-950/80 shrink-0">
           <div className="flex items-center gap-3">
             <div
-              className="p-2.5 rounded-xl border flex items-center justify-center text-black font-bold"
+              className="p-2.5 rounded-xl border flex items-center justify-center text-on-primary font-bold"
               style={{ backgroundColor: themeConfig.primaryHex, borderColor: themeConfig.primaryHex }}
             >
-              <Dumbbell className="w-5 h-5 text-black" />
+              <Dumbbell className="w-5 h-5 text-on-primary" />
             </div>
             <div>
               <h2 className="text-lg font-black text-white tracking-tight">
@@ -633,10 +633,10 @@ export const CustomExerciseModal: React.FC<CustomExerciseModalProps> = ({
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="min-h-[44px] px-5 py-2 rounded-xl font-bold text-black text-xs transition flex items-center justify-center gap-2"
+                className="min-h-[44px] px-5 py-2 rounded-xl font-bold text-on-primary text-xs transition flex items-center justify-center gap-2"
                 style={{ backgroundColor: themeConfig.primaryHex }}
               >
-                <Check className="w-4 h-4 text-black" />
+                <Check className="w-4 h-4 text-on-primary" />
                 <span>{exerciseToEdit ? 'Salvar Alterações' : 'Cadastrar Exercício'}</span>
               </button>
             </div>

@@ -591,7 +591,7 @@ export const ExerciseDetailModal: React.FC<ExerciseDetailModalProps> = ({
                   className="flex items-start gap-3 p-3 rounded-2xl bg-surface-elevated border border-white/5"
                 >
                   <span
-                    className="w-6 h-6 rounded-lg text-xs font-black flex items-center justify-center shrink-0 text-black mt-0.5 tabular-nums"
+                    className="w-6 h-6 rounded-lg text-xs font-black flex items-center justify-center shrink-0 text-on-primary mt-0.5 tabular-nums"
                     style={{ backgroundColor: themeConfig.primaryHex }}
                   >
                     {index + 1}
@@ -687,7 +687,7 @@ export const ExerciseDetailModal: React.FC<ExerciseDetailModalProps> = ({
                   href={detail.validatedVideoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full min-h-[44px] py-2.5 px-4 rounded-xl text-xs font-bold text-black flex items-center justify-center gap-2 transition active:scale-[0.99]"
+                  className="w-full min-h-[44px] py-2.5 px-4 rounded-xl text-xs font-bold text-on-primary flex items-center justify-center gap-2 transition active:scale-[0.99]"
                   style={{ backgroundColor: themeConfig.primaryHex }}
                 >
                   <span>Abrir Demonstração Técnica Externa</span>
