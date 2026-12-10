@@ -11,11 +11,15 @@ import {
   ExternalLink,
   Info,
   ShieldAlert,
+  Trophy,
   Wind,
   Wifi,
   X,
 } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
+import { useWorkout } from '../../context/WorkoutContext';
+import { buildExerciseProgress, buildPersonalRecords } from '../../utils/workoutProgress';
+import { SvgLineChart } from '../evolution/SvgLineChart';
 import {
   EQUIPMENT_CATEGORY_LABELS,
   ExerciseItem,
@@ -197,6 +201,7 @@ export const ExerciseDetailModal: React.FC<ExerciseDetailModalProps> = ({
   onEditCustomExercise,
 }) => {
   const { themeConfig } = useTheme();
+  const { sessionsHistory } = useWorkout();
 
   if (!isOpen || !exercise) return null;
 
@@ -206,6 +211,12 @@ export const ExerciseDetailModal: React.FC<ExerciseDetailModalProps> = ({
     selectedEquipmentIds,
     explicitCustomCompatibilityMap
   );
+
+  // CP15 — Recordes pessoais e evolução de carga deste exercício.
+  const personalRecord = buildPersonalRecords(sessionsHistory).find(
+    (record) => record.exerciseId === exercise.id
+  );
+  const loadProgressPoints = buildExerciseProgress(sessionsHistory).get(exercise.id) || [];
 
   return (
     <div
@@ -292,6 +303,67 @@ export const ExerciseDetailModal: React.FC<ExerciseDetailModalProps> = ({
             <p className="text-sm text-slate-200 leading-relaxed">
               {detail.shortDescription}
             </p>
+          </div>
+
+          {/* 2b. CP15 — Meus recordes e evolução de carga */}
+          <div className="space-y-3 pt-2 border-t border-white/10">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+              <Trophy className="w-3.5 h-3.5 text-amber-400" />
+              <span>Meus recordes</span>
+            </h3>
+            {!personalRecord ? (
+              <p className="text-xs text-slate-400 leading-relaxed">
+                Sem histórico ainda. Complete este exercício em um treino para registrar sua
+                maior carga, seu 1RM estimado e a evolução da carga ao longo do tempo.
+              </p>
+            ) : (
+              <div className="space-y-3">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  <div className="p-3 rounded-xl bg-surface-elevated border border-white/5">
+                    <span className="text-[10px] uppercase text-slate-400 font-bold block">Maior carga</span>
+                    <span className="text-lg font-black text-white tabular-nums">
+                      {personalRecord.maxWeightKg.toLocaleString('pt-BR')} kg
+                    </span>
+                  </div>
+                  <div className="p-3 rounded-xl bg-surface-elevated border border-white/5">
+                    <span className="text-[10px] uppercase text-slate-400 font-bold block">1RM estimado*</span>
+                    <span className="text-lg font-black text-emerald-400 tabular-nums">
+                      {personalRecord.estimatedOneRepMaxKg.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} kg
+                    </span>
+                  </div>
+                  <div className="p-3 rounded-xl bg-surface-elevated border border-white/5">
+                    <span className="text-[10px] uppercase text-slate-400 font-bold block">Maior volume/sessão</span>
+                    <span className="text-lg font-black text-white tabular-nums">
+                      {personalRecord.maxSessionVolumeKg.toLocaleString('pt-BR')} kg
+                    </span>
+                  </div>
+                  <div className="p-3 rounded-xl bg-surface-elevated border border-white/5">
+                    <span className="text-[10px] uppercase text-slate-400 font-bold block">Melhor série</span>
+                    <span className="text-lg font-black text-white tabular-nums">
+                      {personalRecord.bestSet.weightKg.toLocaleString('pt-BR')} kg × {personalRecord.bestSet.reps}
+                    </span>
+                  </div>
+                </div>
+                <p className="text-[11px] text-slate-500">
+                  Recorde de {new Date(personalRecord.achievedAt).toLocaleDateString('pt-BR')}. *1RM estimado pela
+                  fórmula de Epley (carga × (1 + reps/30), até 12 reps) — é uma estimativa, não uma
+                  carga testada.
+                </p>
+                {loadProgressPoints.length > 1 && (
+                  <div className="space-y-1.5">
+                    <h4 className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                      Evolução da maior carga por treino
+                    </h4>
+                    <SvgLineChart
+                      data={loadProgressPoints.map((point) => ({ label: point.label, value: point.maxWeightKg }))}
+                      unit=" kg"
+                      height={150}
+                      emptyMessage="Poucos treinos para desenhar a evolução"
+                    />
+                  </div>
+                )}
+              </div>
+            )}
           </div>
 
           {/* 3. Equipamentos Compatíveis e Alternativas de Execução */}

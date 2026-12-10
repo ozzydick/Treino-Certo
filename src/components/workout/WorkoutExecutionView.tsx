@@ -36,6 +36,8 @@ import { ExerciseItem, WorkoutSessionExerciseLog, WorkoutSessionSetLog } from '.
 import { ExerciseDetailModal } from '../exercises/ExerciseDetailModal';
 import { ExerciseIllustration } from '../exercises/ExerciseIllustration';
 import { WorkoutRestTimerOverlay } from './WorkoutRestTimerOverlay';
+import { LoadSuggestionBanner } from './LoadSuggestionBanner';
+import { getLastExercisePerformance, suggestNextLoad } from '../../utils/loadProgression';
 
 interface WorkoutExecutionViewProps {
   onMinimize: () => void;
@@ -45,6 +47,7 @@ interface WorkoutExecutionViewProps {
 export function WorkoutExecutionView({ onMinimize, onFinish }: WorkoutExecutionViewProps) {
   const {
     activeSession,
+    sessionsHistory,
     updateActiveSession,
     pauseActiveSession,
     resumeActiveSession,
@@ -68,6 +71,8 @@ export function WorkoutExecutionView({ onMinimize, onFinish }: WorkoutExecutionV
   const [sessionNotes, setSessionNotes] = useState('');
   const [isFinishing, setIsFinishing] = useState(false);
   const [isDiscarding, setIsDiscarding] = useState(false);
+  const [dismissedSuggestionKey, setDismissedSuggestionKey] = useState<string | null>(null);
+  const [isApplyingSuggestion, setIsApplyingSuggestion] = useState(false);
 
   // Sincroniza cronômetro decorrido baseado no estado temporal persistido da sessão
   useEffect(() => {
@@ -112,6 +117,54 @@ export function WorkoutExecutionView({ onMinimize, onFinish }: WorkoutExecutionV
   const currentExLog: WorkoutSessionExerciseLog =
     exerciseLogs[currentExerciseIndex] || exerciseLogs[0];
   const catalogEntry = getExerciseById(currentExLog.exerciseId);
+
+  // CP15 — Sugestão de progressão de carga a partir da última sessão concluída.
+  // sessionsHistory só contém sessões concluídas, então a sessão ativa não entra.
+  const loadSuggestion = useMemo(() => {
+    if (!currentExLog || currentExLog.skipped) return null;
+    const last = getLastExercisePerformance(sessionsHistory, currentExLog.exerciseId);
+    if (!last) return null;
+    const firstSet = currentExLog.sets[0];
+    return suggestNextLoad({
+      last,
+      prescribedSets: currentExLog.sets.length,
+      prescribedReps: firstSet?.prescribedReps || '10-12',
+      prescribedWeightKg: firstSet?.prescribedWeightKg,
+    });
+  }, [currentExLog, sessionsHistory]);
+
+  const suggestionKey = activeSession
+    ? `${activeSession.id}:${currentExLog.exerciseId}`
+    : currentExLog.exerciseId;
+
+  const handleApplySuggestion = async () => {
+    if (!loadSuggestion) return;
+    setIsApplyingSuggestion(true);
+    try {
+      await updateActiveSession((prev) => ({
+        ...prev,
+        exerciseLogs: (prev.exerciseLogs || []).map((exLog, index) => {
+          if (index !== currentExerciseIndex) return exLog;
+          return {
+            ...exLog,
+            sets: exLog.sets.map((s) => {
+              if (s.completed) return s;
+              if (loadSuggestion.kind === 'reps' && loadSuggestion.suggestedReps) {
+                return { ...s, actualReps: loadSuggestion.suggestedReps };
+              }
+              if (loadSuggestion.suggestedWeightKg !== undefined) {
+                return { ...s, actualWeightKg: loadSuggestion.suggestedWeightKg };
+              }
+              return s;
+            }),
+          };
+        }),
+      }));
+      setDismissedSuggestionKey(suggestionKey);
+    } finally {
+      setIsApplyingSuggestion(false);
+    }
+  };
 
   // Informações de compatibilidade com a academia atual
   const isCompatible = catalogEntry
@@ -620,6 +673,15 @@ export function WorkoutExecutionView({ onMinimize, onFinish }: WorkoutExecutionV
 
           {/* Tabela de Séries e Execução Real */}
           <div className="p-4 sm:p-5 space-y-4">
+            {/* CP15 — Sugestão de progressão de carga */}
+            {loadSuggestion && dismissedSuggestionKey !== suggestionKey && (
+              <LoadSuggestionBanner
+                suggestion={loadSuggestion}
+                onApply={handleApplySuggestion}
+                onDismiss={() => setDismissedSuggestionKey(suggestionKey)}
+                isApplying={isApplyingSuggestion}
+              />
+            )}
             <div className="flex items-center justify-between">
               <h3 className="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
                 <Dumbbell className="w-4 h-4 text-orange-400" /> Séries e Registro de Cargas

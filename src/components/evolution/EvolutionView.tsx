@@ -41,6 +41,7 @@ import {
 } from '../../utils/evolutionCalculator';
 import { DEFAULT_EXERCISES_CATALOG } from '../../constants/exercisesCatalog';
 import { calculateMuscleVolume } from '../../utils/muscleVolumeCalculator';
+import { buildPersonalRecords } from '../../utils/workoutProgress';
 import {
   buildWorkoutPerformanceInsights,
   exportWorkoutPerformanceCsv,
@@ -117,6 +118,12 @@ export const EvolutionView: React.FC<EvolutionViewProps> = ({ onNavigate }) => {
   const muscleVolume = useMemo(
     () => calculateMuscleVolume(sessionsHistory, Date.now(), 8, customExercises),
     [sessionsHistory, customExercises]
+  );
+
+  // CP15 — Recordes por exercício (maior carga, 1RM estimado e maior volume/sessão).
+  const exerciseRecords = useMemo(
+    () => buildPersonalRecords(sessionsHistory),
+    [sessionsHistory]
   );
 
   const performanceInsights = useMemo(
@@ -1114,6 +1121,44 @@ export const EvolutionView: React.FC<EvolutionViewProps> = ({ onNavigate }) => {
                     </div>
                   </div>
                 ))}
+              </div>
+            )}
+
+            {/* CP15 — Recordes por exercício */}
+            {exerciseRecords.length > 0 && (
+              <div className="space-y-3 pt-2 border-t border-white/5">
+                <div>
+                  <h4 className="text-sm font-bold text-white">Recordes por exercício</h4>
+                  <p className="text-xs text-slate-400 mt-0.5">
+                    Maior carga, 1RM estimado (Epley) e maior volume em uma sessão. Toque em um
+                    exercício na Ficha ou na Biblioteca para ver sua evolução de carga.
+                  </p>
+                </div>
+                <div className="space-y-2">
+                  {exerciseRecords.slice(0, 8).map((record) => (
+                    <div
+                      key={record.exerciseId}
+                      className="flex items-center justify-between gap-3 p-3 rounded-xl bg-surface-elevated border border-white/5"
+                    >
+                      <div className="min-w-0">
+                        <span className="block text-xs font-semibold text-white truncate">
+                          {record.exerciseName}
+                        </span>
+                        <span className="text-[11px] text-slate-400">
+                          Melhor série: {record.bestSet.weightKg.toLocaleString('pt-BR')} kg × {record.bestSet.reps} reps
+                        </span>
+                      </div>
+                      <div className="text-right shrink-0">
+                        <span className="block text-sm font-black text-white tabular-nums">
+                          {record.maxWeightKg.toLocaleString('pt-BR')} kg
+                        </span>
+                        <span className="text-[11px] text-slate-400 tabular-nums">
+                          1RM {record.estimatedOneRepMaxKg.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} kg · vol. {record.maxSessionVolumeKg.toLocaleString('pt-BR')} kg
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
               </div>
             )}
           </div>

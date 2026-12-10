@@ -7,6 +7,8 @@ export interface ExerciseProgressPoint {
   maxWeightKg: number;
   estimatedOneRepMaxKg: number;
   bestSetVolumeKg: number;
+  /** Volume total do exercício na sessão (soma das séries de trabalho concluídas). */
+  sessionVolumeKg: number;
   reps: number;
 }
 
@@ -16,6 +18,10 @@ export interface ExercisePersonalRecord {
   maxWeightKg: number;
   estimatedOneRepMaxKg: number;
   bestSetVolumeKg: number;
+  /** Maior volume do exercício numa única sessão (soma das séries concluídas). */
+  maxSessionVolumeKg: number;
+  /** Melhor série: a de maior 1RM estimado (carga e reps da série). */
+  bestSet: { weightKg: number; reps: number; date: string };
   achievedAt: string;
   sessionId: string;
   reps: number;
@@ -32,8 +38,18 @@ export const estimateOneRepMax = (weightKg: number, reps: number): number =>
 
 export function buildExerciseProgress(sessions: WorkoutSessionItem[]): Map<string, ExerciseProgressPoint[]> {
   const result = new Map<string, ExerciseProgressPoint[]>();
-  const ordered = [...sessions].filter(s => s.isCompleted).sort((a, b) =>
-    new Date(a.startTime).getTime() - new Date(b.startTime).getTime());
+  // CP15 — só sessões concluídas, sem duplicar por ID e sem sessões futuras
+  // (antes, uma sessão com data futura entrava no recorde).
+  const seen = new Set<string>();
+  const nowMs = Date.now();
+  const ordered = [...sessions]
+    .filter((s) => {
+      if (!s.isCompleted || !s.id || seen.has(s.id)) return false;
+      seen.add(s.id);
+      const time = new Date(s.startTime).getTime();
+      return Number.isFinite(time) && time <= nowMs;
+    })
+    .sort((a, b) => new Date(a.startTime).getTime() - new Date(b.startTime).getTime());
 
   for (const session of ordered) {
     for (const exercise of session.exerciseLogs || []) {
@@ -50,6 +66,7 @@ export function buildExerciseProgress(sessions: WorkoutSessionItem[]): Map<strin
         maxWeightKg: Math.max(...sets.map(s => s.actualWeightKg)),
         estimatedOneRepMaxKg: estimateOneRepMax(best.actualWeightKg, best.actualReps),
         bestSetVolumeKg: best.actualWeightKg * best.actualReps,
+        sessionVolumeKg: sets.reduce((acc, s) => acc + s.actualWeightKg * s.actualReps, 0),
         reps: best.actualReps,
       };
       const points = result.get(exercise.exerciseId) || [];
@@ -74,6 +91,8 @@ export function buildPersonalRecords(sessions: WorkoutSessionItem[]): ExercisePe
       maxWeightKg: Math.max(...points.map(p => p.maxWeightKg)),
       estimatedOneRepMaxKg: best.estimatedOneRepMaxKg,
       bestSetVolumeKg: Math.max(...points.map(p => p.bestSetVolumeKg)),
+      maxSessionVolumeKg: Math.max(...points.map(p => p.sessionVolumeKg)),
+      bestSet: { weightKg: best.maxWeightKg, reps: best.reps, date: best.date },
       achievedAt: best.date, sessionId: best.sessionId, reps: best.reps });
   });
   return records.sort((a, b) => b.estimatedOneRepMaxKg - a.estimatedOneRepMaxKg || b.maxWeightKg - a.maxWeightKg);
