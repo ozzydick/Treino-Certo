@@ -721,6 +721,7 @@ export const REALISTIC_3D_EXERCISE_IMAGES: Record<string, string> = {
   ex_posterior_terra_romeno_unilateral_halter: '/images/exercises/ex_posterior_terra_romeno_unilateral_halter.webp',
   ex_gluteos_elevacao_pelvica_maquina: '/images/exercises/ex_gluteos_elevacao_pelvica_maquina.webp',
   ex_gluteos_cadeira_abdutora: '/images/exercises/ex_gluteos_cadeira_abdutora.webp',
+  ex_adutores_abdutores_aducao_cadeira_adutora: '/images/exercises/ex_adutores_abdutores_aducao_cadeira_adutora.webp',
   ex_gluteos_extensao_quadril_maquina: '/images/exercises/ex_gluteos_extensao_quadril_maquina.webp',
   ex_panturrilhas_em_pe_maquina: '/images/exercises/ex_panturrilhas_em_pe_maquina.webp',
   ex_panturrilhas_sentado_maquina: '/images/exercises/ex_panturrilhas_sentado_maquina.webp',

@@ -141,14 +141,16 @@ assert(
 );
 
 // CP20-10: exercícios sem imagem caíram de 145 para 143 (critério do CP07).
+// NOTA CP22 (10/12/2026): o CP22 ligou a Cadeira Adutora, única lacuna real
+// do lote da ficha — o total passou a 142. Expectativa atualizada.
 const filesInPublic = readdirSync(join(root, 'public/images/exercises'));
 const missingFiles = DEFAULT_EXERCISES_CATALOG.filter(
   (ex) => !filesInPublic.includes(`${ex.id}.webp`)
 );
 assert(
-  missingFiles.length === 143,
+  missingFiles.length === 142,
   'CP20-10',
-  'Exercícios sem imagem real: 143 arquivos ausentes (eram 145 antes do piloto)',
+  'Exercícios sem imagem real: 142 arquivos ausentes (145 antes do piloto; 143 após o CP20; 142 após o CP22)',
   `Catálogo: ${DEFAULT_EXERCISES_CATALOG.length} | Arquivos WebP no diretório: ${filesInPublic.filter((f) => f.endsWith('.webp')).length} | Ausentes: ${missingFiles.length}`
 );
 
