@@ -31,6 +31,7 @@ import {
 } from 'lucide-react';
 import { useCustomExercises } from '../../context/CustomExercisesContext';
 import { useWorkout } from '../../context/WorkoutContext';
+import { useFocusTrap } from '../../hooks/useFocusTrap';
 import type { ExerciseItem, WorkoutPlanItem } from '../../types';
 import { ExerciseSelectorModal } from './ExerciseSelectorModal';
 import {
@@ -86,6 +87,7 @@ export function WorkoutImportModal({ isOpen, onClose, onImported }: WorkoutImpor
   const [isSaving, setIsSaving] = useState(false);
   const [selectorTarget, setSelectorTarget] = useState<SelectorTarget | null>(null);
   const [savedPlanName, setSavedPlanName] = useState('');
+  const trapRef = useFocusTrap<HTMLDivElement>(() => handleClose(), isOpen);
 
   if (!isOpen) return null;
 
@@ -255,7 +257,7 @@ export function WorkoutImportModal({ isOpen, onClose, onImported }: WorkoutImpor
   return (
     <>
       <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-sm animate-fadeIn">
-        <div className="bg-slate-900 border border-slate-700/80 rounded-2xl w-full max-w-3xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+        <div ref={trapRef} className="bg-slate-900 border border-slate-700/80 rounded-2xl w-full max-w-3xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
           {/* Header */}
           <div className="flex items-center justify-between px-5 py-4 border-b border-slate-800">
             <div className="flex items-center gap-3">

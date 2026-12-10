@@ -10,6 +10,12 @@ export interface CatalogEquipmentDefinition {
   name: string;
   category: EquipmentCategory;
   description?: string;
+  /**
+   * CP18 — nomes pelos quais o aparelho também é conhecido (ex.: o nome
+   * original em inglês). Usados na busca da Academia, para quem procura
+   * pelo nome antigo continuar encontrando o aparelho.
+   */
+  aliases?: string[];
 }
 
 /**
@@ -40,12 +46,14 @@ export const DEFAULT_EQUIPMENTS_CATALOG: readonly CatalogEquipmentDefinition[] =
   },
   {
     id: 'std_chest_peck_deck',
-    name: 'Peck deck',
+    name: 'Voador (peck deck)',
+    aliases: ['Peck deck', 'Voador'],
     category: 'chest',
   },
   {
     id: 'std_chest_crossover',
-    name: 'Crossover',
+    name: 'Crossover de polias',
+    aliases: ['Crossover', 'Cross over'],
     category: 'chest',
   },
   {
@@ -77,7 +85,8 @@ export const DEFAULT_EQUIPMENTS_CATALOG: readonly CatalogEquipmentDefinition[] =
   },
   {
     id: 'std_back_pulldown',
-    name: 'Pulldown',
+    name: 'Puxada na polia (pulldown)',
+    aliases: ['Pulldown'],
     category: 'back',
   },
   {
@@ -87,7 +96,8 @@ export const DEFAULT_EQUIPMENTS_CATALOG: readonly CatalogEquipmentDefinition[] =
   },
   {
     id: 'std_back_graviton',
-    name: 'Graviton',
+    name: 'Puxada assistida (graviton)',
+    aliases: ['Graviton', 'Barra fixa assistida'],
     category: 'back',
   },
 
@@ -129,12 +139,14 @@ export const DEFAULT_EQUIPMENTS_CATALOG: readonly CatalogEquipmentDefinition[] =
   },
   {
     id: 'std_legs_hack_squat',
-    name: 'Hack squat',
+    name: 'Agachamento hack',
+    aliases: ['Hack squat', 'Hack'],
     category: 'legs',
   },
   {
     id: 'std_legs_smith_machine',
-    name: 'Smith machine',
+    name: 'Máquina Smith',
+    aliases: ['Smith machine', 'Smith'],
     category: 'legs',
   },
   {
@@ -154,7 +166,8 @@ export const DEFAULT_EQUIPMENTS_CATALOG: readonly CatalogEquipmentDefinition[] =
   },
   {
     id: 'std_legs_glute_drive',
-    name: 'Glute drive',
+    name: 'Elevação de quadril na máquina',
+    aliases: ['Glute drive'],
     category: 'legs',
   },
   {
@@ -296,7 +309,8 @@ export const DEFAULT_EQUIPMENTS_CATALOG: readonly CatalogEquipmentDefinition[] =
   },
   {
     id: 'std_cardio_spinning',
-    name: 'Spinning',
+    name: 'Bicicleta de spinning',
+    aliases: ['Spinning', 'Bike indoor'],
     category: 'cardio',
   },
   {

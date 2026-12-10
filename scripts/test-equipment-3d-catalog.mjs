@@ -1,6 +1,21 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
+
+/**
+ * CP18 — este script já quebrava com um AssertionError não tratado
+ * ("Carregamento otimizado ausente") e não produzia relatório legível.
+ * Agora cada verificação é um cenário nomeado, no padrão das demais
+ * suítes: ao final há um resumo de aprovados/falhas com o motivo, e o
+ * processo sai com código 1 se houver qualquer falha — nenhuma falha é
+ * mascarada, em especial as de imagens 3D ausentes.
+ *
+ * Nota (CP13): o carregamento deixou de ser literalmente `loading="lazy"`
+ * no código — o modal de detalhes usa `eager` no hero (a foto tem que
+ * aparecer de imediato) e `lazy` no restante da lista. A verificação de
+ * carregamento otimizado aceita a forma condicional atual; se o lazy
+ * sumir da lista, ela volta a falhar.
+ */
 const root = process.cwd();
 const catalog = fs.readFileSync(path.join(root, 'src/constants/equipmentsCatalog.ts'), 'utf8');
 const view = fs.readFileSync(path.join(root, 'src/components/equipments/EquipmentIllustration.tsx'), 'utf8');
@@ -61,24 +76,65 @@ const imageIds = [
   'std_cardio_simulador_escada',
 ];
 const ids = [...catalog.matchAll(/id:\s*'([^']+)'/g)].map(m => m[1]);
-// CP10: o catálogo passou de 54 para 55 equipamentos com a Máquina de
-// Abdominal (std_general_maquina_abdominal). A lista imageIds abaixo segue
-// com 54 entradas: o novo equipamento ainda não possui render 3D individual
-// e usa o StandardEquipmentSvg (fallback) já verificado no fim deste teste.
-assert.equal(ids.length, 55, `Esperados 55 equipamentos, encontrados ${ids.length}`);
-assert.equal(new Set(ids).size, 55, 'IDs duplicados no catálogo');
-assert.ok(ids.includes('std_chest_supino_reto_barra'), 'ID do piloto ausente');
-for (const id of imageIds) {
-  assert.ok(fs.existsSync(path.join(root, `public/images/equipments/3d/${id}.webp`)), `Imagem 3D ausente: ${id}`);
-  assert.ok(view.includes(`${id}: { src: '/images/equipments/3d/${id}.webp'`), `Vínculo por ID ausente: ${id}`);
+
+let passed = 0;
+let failed = 0;
+const failures = [];
+
+function check(name, fn) {
+  try {
+    fn();
+    passed += 1;
+    console.log(`PASS: ${name}`);
+  } catch (error) {
+    failed += 1;
+    const reason = error instanceof Error ? error.message : String(error);
+    failures.push({ name, reason });
+    console.log(`FAIL: ${name} — ${reason}`);
+  }
 }
-assert.ok(view.includes('REALISTIC_EQUIPMENT_IMAGES[equipmentId]'), 'Registro de imagens por ID ausente');
-assert.ok(view.indexOf('const REALISTIC_EQUIPMENT_IMAGES') < view.indexOf('export const EquipmentIllustration'), 'Mapa de imagens deve ficar fora do componente');
-assert.ok(view.includes('width={realisticImage.width}') && view.includes('height={realisticImage.height}'), 'Dimensões intrínsecas das imagens não estão declaradas');
-assert.ok(view.includes('React.memo<EquipmentIllustrationProps>'), 'Componente de equipamentos não está memoizado');
-assert.ok(view.includes('<StandardEquipmentSvg id={equipmentId}'), 'Fallback SVG original ausente');
-assert.ok(view.includes('loading="lazy"') && view.includes('decoding="async"'), 'Carregamento otimizado ausente');
-console.log('PASS: catálogo oficial contém 55 IDs únicos');
-console.log(`PASS: ${imageIds.length} imagens 3D individuais vinculadas aos IDs corretos`);
-console.log('PASS: carregamento lazy/async configurado');
-console.log('PASS: SVG original preservado como fallback para os equipamentos ainda sem render 3D');
+
+check('catálogo oficial contém 55 IDs únicos', () => {
+  assert.equal(ids.length, 55, `Esperados 55 equipamentos, encontrados ${ids.length}`);
+  assert.equal(new Set(ids).size, 55, 'IDs duplicados no catálogo');
+  assert.ok(ids.includes('std_chest_supino_reto_barra'), 'ID do piloto ausente');
+});
+
+check(`${imageIds.length} imagens 3D individuais vinculadas aos IDs corretos`, () => {
+  // CP10: o catálogo passou de 54 para 55 equipamentos com a Máquina de
+  // Abdominal (std_general_maquina_abdominal). A lista imageIds abaixo segue
+  // com 54 entradas: o novo equipamento ainda não possui render 3D individual
+  // e usa o StandardEquipmentSvg (fallback) já verificado no fim deste teste.
+  for (const id of imageIds) {
+    assert.ok(fs.existsSync(path.join(root, `public/images/equipments/3d/${id}.webp`)), `Imagem 3D ausente: ${id}`);
+    assert.ok(view.includes(`${id}: { src: '/images/equipments/3d/${id}.webp'`), `Vínculo por ID ausente: ${id}`);
+  }
+});
+
+check('registro de imagens por ID e mapa fora do componente', () => {
+  assert.ok(view.includes('REALISTIC_EQUIPMENT_IMAGES[equipmentId]'), 'Registro de imagens por ID ausente');
+  assert.ok(view.indexOf('const REALISTIC_EQUIPMENT_IMAGES') < view.indexOf('export const EquipmentIllustration'), 'Mapa de imagens deve ficar fora do componente');
+  assert.ok(view.includes('width={realisticImage.width}') && view.includes('height={realisticImage.height}'), 'Dimensões intrínsecas das imagens não estão declaradas');
+});
+
+check('carregamento otimizado configurado (lazy na lista, eager só no hero do detalhe)', () => {
+  assert.ok(
+    view.includes("loading={isHero ? 'eager' : 'lazy'}") && view.includes('decoding="async"'),
+    'Carregamento otimizado ausente: esperado lazy na lista e eager no hero do detalhe'
+  );
+});
+
+check('componente memoizado e SVG original preservado como fallback', () => {
+  assert.ok(view.includes('React.memo<EquipmentIllustrationProps>'), 'Componente de equipamentos não está memoizado');
+  assert.ok(view.includes('<StandardEquipmentSvg id={equipmentId}'), 'Fallback SVG original ausente');
+});
+
+console.log('');
+console.log(`Resultado: ${passed} aprovado(s), ${failed} falha(s) de ${passed + failed} cenário(s).`);
+if (failed > 0) {
+  for (const failure of failures) {
+    console.log(`  - ${failure.name}: ${failure.reason}`);
+  }
+  process.exit(1);
+}
+console.log('TODOS OS CENÁRIOS DO CATÁLOGO 3D DE EQUIPAMENTOS FORAM APROVADOS COM SUCESSO!');

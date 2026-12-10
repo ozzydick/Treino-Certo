@@ -119,6 +119,7 @@ export const GymEquipmentsView: React.FC<Props> = ({ onBack }) => {
       id: item.id,
       name: item.name,
       category: item.category,
+      aliases: item.aliases,
       isCustom: false,
       createdAt: '',
     }));
@@ -132,10 +133,13 @@ export const GymEquipmentsView: React.FC<Props> = ({ onBack }) => {
     const normalizedQuery = normalizeEquipmentName(searchTerm);
 
     return combinedCatalogList.filter((item) => {
-      // 1. Text Search matching
+      // 1. Text Search matching (nome ou apelidos — ex.: "smith" encontra "Máquina Smith")
       if (normalizedQuery) {
-        const itemNormalized = normalizeEquipmentName(item.name);
-        if (!itemNormalized.includes(normalizedQuery)) {
+        const haystacks = [
+          item.name,
+          ...(item.aliases || []),
+        ].map((value) => normalizeEquipmentName(value));
+        if (!haystacks.some((value) => value.includes(normalizedQuery))) {
           return false;
         }
       }
@@ -357,14 +361,14 @@ export const GymEquipmentsView: React.FC<Props> = ({ onBack }) => {
           </div>
         </div>
 
-        {/* O que é esta lista: aparelhos/equipamentos (55) x exercícios (312) */}
+        {/* O que é esta lista: aparelhos/equipamentos (55) x exercícios (309) */}
         <div className="p-3 sm:p-3.5 rounded-xl bg-surface-card border border-white/10 flex items-start gap-2.5">
           <Info className="w-4 h-4 shrink-0 mt-0.5" style={{ color: themeConfig.primaryHex }} />
           <p className="text-xs text-slate-300 leading-relaxed">
             Aqui estão os{' '}
             <strong className="text-white">{combinedCatalogList.length} aparelhos e equipamentos</strong>{' '}
             da academia. Toque em cada um para marcar os que a sua academia tem — os{' '}
-            <strong className="text-white">312 exercícios</strong> ficam na aba Exercícios.
+            <strong className="text-white">309 exercícios</strong> ficam na aba Exercícios.
             {totalSelectedCount === 0 && (
               <>
                 {' '}
@@ -624,7 +628,7 @@ export const GymEquipmentsView: React.FC<Props> = ({ onBack }) => {
                       </span>
 
                       {item.isCustom && (
-                        <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-white/10 text-slate-300">
+                        <span className="text-[11px] font-bold px-1.5 py-0.5 rounded bg-white/10 text-slate-300">
                           Personalizado
                         </span>
                       )}
@@ -635,7 +639,7 @@ export const GymEquipmentsView: React.FC<Props> = ({ onBack }) => {
                       <button
                         type="button"
                         onClick={(e) => handleOpenDetail(item, e)}
-                        className="text-[10px] text-slate-400 hover:text-white underline underline-offset-2 flex items-center gap-0.5"
+                        className="text-[11px] text-slate-400 hover:text-white underline underline-offset-2 flex items-center gap-0.5"
                       >
                         <Info className="w-3 h-3" />
                         <span>Detalhes</span>
@@ -800,7 +804,7 @@ export const GymEquipmentsView: React.FC<Props> = ({ onBack }) => {
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
                     </div>
-                    <div className="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-black/70 backdrop-blur-sm text-[10px] text-white/90 border border-white/10 flex items-center gap-1">
+                    <div className="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-black/70 backdrop-blur-sm text-[11px] text-white/90 border border-white/10 flex items-center gap-1">
                       <Camera className="w-3 h-3 text-orange-400" />
                       <span>Foto pronta para salvar</span>
                     </div>

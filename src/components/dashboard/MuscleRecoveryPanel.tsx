@@ -102,7 +102,7 @@ export const MuscleRecoveryPanel: React.FC = () => {
                 quando acrescenta informação (em recuperação / recuperado). */}
             {r.status !== 'never' && r.status !== 'today' && (
               <span
-                className={`text-[10px] font-bold px-2 py-0.5 rounded-full border shrink-0 ${STATUS_BADGE[r.status]}`}
+                className={`text-[11px] font-bold px-2 py-0.5 rounded-full border shrink-0 ${STATUS_BADGE[r.status]}`}
               >
                 {MUSCLE_RECOVERY_STATUS_LABELS[r.status]}
               </span>

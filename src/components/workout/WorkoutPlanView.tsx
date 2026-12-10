@@ -458,7 +458,7 @@ export function WorkoutPlanView({ onOpenEquipments }: WorkoutPlanViewProps) {
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-orange-500 text-white">
+                <span className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-orange-500 text-white">
                   Em Andamento
                 </span>
                 <h3 className="text-sm sm:text-base font-bold text-white">
@@ -657,17 +657,17 @@ export function WorkoutPlanView({ onOpenEquipments }: WorkoutPlanViewProps) {
                   <h2 className="text-base sm:text-lg font-bold text-white">
                     {displayedPlan.name}
                   </h2>
-                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 font-semibold border border-slate-700">
+                  <span className="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 font-semibold border border-slate-700">
                     v{displayedPlan.version}
                   </span>
                   {displayedPlan.isActive ? (
-                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 font-semibold flex items-center gap-1">
+                    <span className="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 font-semibold flex items-center gap-1">
                       <Check className="w-3 h-3" /> Ficha Ativa
                     </span>
                   ) : (
                     <button
                       onClick={() => setActivePlanId(displayedPlan.id)}
-                      className="text-[10px] px-2 py-0.5 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold border border-slate-700 transition-colors"
+                      className="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold border border-slate-700 transition-colors"
                     >
                       Definir como Ficha Ativa
                     </button>
@@ -835,15 +835,15 @@ export function WorkoutPlanView({ onOpenEquipments }: WorkoutPlanViewProps) {
                             <h4 className="text-sm font-bold text-white truncate">
                               {exerciseName}
                             </h4>
-                            <span className="text-[10px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 font-medium">
+                            <span className="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 font-medium">
                               {MUSCLE_GROUP_LABELS[muscleGroup]}
                             </span>
                             {isCompatible ? (
-                              <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-medium">
+                              <span className="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-medium">
                                 Na sua academia
                               </span>
                             ) : (
-                              <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20 font-medium">
+                              <span className="text-[11px] px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20 font-medium">
                                 Equipamento ausente
                               </span>
                             )}
@@ -905,7 +905,7 @@ export function WorkoutPlanView({ onOpenEquipments }: WorkoutPlanViewProps) {
                         </p>
                         <div className="grid grid-cols-4 gap-2">
                           <label className="block">
-                            <span className="text-[10px] font-semibold text-slate-400 uppercase">Séries</span>
+                            <span className="text-[11px] font-semibold text-slate-400 uppercase">Séries</span>
                             <input
                               type="number"
                               min={1}
@@ -921,7 +921,7 @@ export function WorkoutPlanView({ onOpenEquipments }: WorkoutPlanViewProps) {
                             />
                           </label>
                           <label className="block">
-                            <span className="text-[10px] font-semibold text-slate-400 uppercase">Reps</span>
+                            <span className="text-[11px] font-semibold text-slate-400 uppercase">Reps</span>
                             <input
                               type="text"
                               value={quickEditDraft.reps}
@@ -932,7 +932,7 @@ export function WorkoutPlanView({ onOpenEquipments }: WorkoutPlanViewProps) {
                             />
                           </label>
                           <label className="block">
-                            <span className="text-[10px] font-semibold text-slate-400 uppercase">Carga (kg)</span>
+                            <span className="text-[11px] font-semibold text-slate-400 uppercase">Carga (kg)</span>
                             <input
                               type="number"
                               min={0}
@@ -946,7 +946,7 @@ export function WorkoutPlanView({ onOpenEquipments }: WorkoutPlanViewProps) {
                             />
                           </label>
                           <label className="block">
-                            <span className="text-[10px] font-semibold text-slate-400 uppercase">Desc. (s)</span>
+                            <span className="text-[11px] font-semibold text-slate-400 uppercase">Desc. (s)</span>
                             <input
                               type="number"
                               min={0}

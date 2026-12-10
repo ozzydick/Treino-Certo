@@ -92,7 +92,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
 
               {/* Label */}
               <span
-                className={`text-[10px] leading-tight tracking-tight transition-colors duration-200 max-w-full truncate ${
+                className={`text-[11px] leading-tight tracking-tight transition-colors duration-200 max-w-full truncate ${
                   isActive ? 'font-bold' : 'text-slate-400 font-medium'
                 }`}
                 style={isActive ? { color: themeConfig.primaryHex } : undefined}

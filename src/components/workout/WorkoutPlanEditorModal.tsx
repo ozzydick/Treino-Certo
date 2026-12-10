@@ -23,6 +23,7 @@ import {
 import { DEFAULT_EXERCISES_CATALOG, MUSCLE_GROUP_LABELS } from '../../constants/exercisesCatalog';
 import { useCustomExercises } from '../../context/CustomExercisesContext';
 import { useWorkout } from '../../context/WorkoutContext';
+import { useFocusTrap } from '../../hooks/useFocusTrap';
 import { ExerciseItem, WorkoutDivision, WorkoutPlanExercise, WorkoutPlanItem } from '../../types';
 import { ExerciseIllustration } from '../exercises/ExerciseIllustration';
 import { ExerciseSelectorModal } from './ExerciseSelectorModal';
@@ -39,6 +40,7 @@ export function WorkoutPlanEditorModal({
   planToEdit,
 }: WorkoutPlanEditorModalProps) {
   const { savePlan, workoutPlans } = useWorkout();
+  const trapRef = useFocusTrap<HTMLDivElement>(onClose, isOpen);
   const { getExerciseById } = useCustomExercises();
 
   // Basic Plan info
@@ -229,7 +231,7 @@ export function WorkoutPlanEditorModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-2 pb-24 sm:p-4 bg-black/85 backdrop-blur-sm animate-fadeIn">
-      <div className="bg-slate-900 border border-slate-700/80 rounded-2xl w-full max-w-4xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+      <div ref={trapRef} className="bg-slate-900 border border-slate-700/80 rounded-2xl w-full max-w-4xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-slate-800 bg-slate-900/90">
           <div className="flex items-center gap-3">

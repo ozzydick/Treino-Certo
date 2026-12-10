@@ -129,6 +129,8 @@ export interface GymEquipmentItem {
   id: string;
   name: string;
   category: EquipmentCategory;
+  /** CP18 — nomes alternativos (ex.: nome original em inglês), usados na busca. */
+  aliases?: string[];
   isCustom?: boolean;
   isSelected?: boolean;
   /**

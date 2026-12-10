@@ -67,10 +67,51 @@ export const ExerciseLibraryView: React.FC<ExerciseLibraryViewProps> = ({
     });
   }, [ensureCatalogLoaded]);
 
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedMuscleGroup, setSelectedMuscleGroup] = useState<'all' | MuscleGroupId>('all');
-  const [onlyAvailableInGym, setOnlyAvailableInGym] = useState(false);
-  const [onlyCustom, setOnlyCustom] = useState(false);
+  // CP18 — a busca e os filtros da Biblioteca sobrevivem à troca de aba:
+  // a tela desmonta ao navegar, então os filtros ficam guardados na sessão
+  // do navegador (só nesta aba, sem salvar nada permanente).
+  const LIBRARY_FILTERS_KEY = 'treino_certo_library_filters';
+  const readSavedLibraryFilters = (): {
+    searchQuery: string;
+    selectedMuscleGroup: 'all' | MuscleGroupId;
+    onlyAvailableInGym: boolean;
+    onlyCustom: boolean;
+  } => {
+    try {
+      const raw = window.sessionStorage.getItem(LIBRARY_FILTERS_KEY);
+      if (!raw) return { searchQuery: '', selectedMuscleGroup: 'all', onlyAvailableInGym: false, onlyCustom: false };
+      const parsed = JSON.parse(raw) as Partial<{
+        searchQuery: string;
+        selectedMuscleGroup: 'all' | MuscleGroupId;
+        onlyAvailableInGym: boolean;
+        onlyCustom: boolean;
+      }>;
+      return {
+        searchQuery: typeof parsed.searchQuery === 'string' ? parsed.searchQuery : '',
+        selectedMuscleGroup: parsed.selectedMuscleGroup || 'all',
+        onlyAvailableInGym: Boolean(parsed.onlyAvailableInGym),
+        onlyCustom: Boolean(parsed.onlyCustom),
+      };
+    } catch {
+      return { searchQuery: '', selectedMuscleGroup: 'all', onlyAvailableInGym: false, onlyCustom: false };
+    }
+  };
+  const [savedLibraryFilters] = useState(readSavedLibraryFilters);
+  const [searchQuery, setSearchQuery] = useState(savedLibraryFilters.searchQuery);
+  const [selectedMuscleGroup, setSelectedMuscleGroup] = useState<'all' | MuscleGroupId>(savedLibraryFilters.selectedMuscleGroup);
+  const [onlyAvailableInGym, setOnlyAvailableInGym] = useState(savedLibraryFilters.onlyAvailableInGym);
+  const [onlyCustom, setOnlyCustom] = useState(savedLibraryFilters.onlyCustom);
+
+  useEffect(() => {
+    try {
+      window.sessionStorage.setItem(
+        LIBRARY_FILTERS_KEY,
+        JSON.stringify({ searchQuery, selectedMuscleGroup, onlyAvailableInGym, onlyCustom })
+      );
+    } catch {
+      // Falha ao gravar na sessão não impede o uso da Biblioteca.
+    }
+  }, [searchQuery, selectedMuscleGroup, onlyAvailableInGym, onlyCustom]);
   const [visibleExerciseCount, setVisibleExerciseCount] = useState(24);
   
   const [selectedExercise, setSelectedExercise] = useState<ExerciseItem | null>(null);
@@ -419,7 +460,7 @@ export const ExerciseLibraryView: React.FC<ExerciseLibraryViewProps> = ({
                       </span>
 
                       {exercise.isCustom && (
-                        <span className="px-2 py-0.5 rounded-md bg-purple-500/20 text-purple-300 border border-purple-500/30 text-[10px] font-bold">
+                        <span className="px-2 py-0.5 rounded-md bg-purple-500/20 text-purple-300 border border-purple-500/30 text-[11px] font-bold">
                           Personalizado
                         </span>
                       )}

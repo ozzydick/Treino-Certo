@@ -125,7 +125,7 @@ export const TodayWorkoutCard: React.FC<Props> = ({ onNavigate }) => {
             <Play className="w-5 h-5 text-primary-app fill-current" />
           </div>
           <div className="min-w-0 flex-1">
-            <span className="text-[10px] font-extrabold uppercase tracking-widest text-emerald-400">
+            <span className="text-[11px] font-extrabold uppercase tracking-widest text-emerald-400">
               Treino em andamento
             </span>
             <h2 className="text-lg font-black text-white tracking-tight truncate mt-0.5">
@@ -160,7 +160,7 @@ export const TodayWorkoutCard: React.FC<Props> = ({ onNavigate }) => {
 
       <div className="relative z-10 space-y-4">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-full bg-surface-elevated border border-white/10 text-slate-300">
+          <span className="text-[11px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-full bg-surface-elevated border border-white/10 text-slate-300">
             Treino de hoje
           </span>
           <span className="text-xs text-slate-400">

@@ -57,7 +57,7 @@ export const Header: React.FC<HeaderProps> = ({ onNavigate, onOpenThemeSelector,
                 v{APP_VERSION_BADGE}
               </span>
             </div>
-            <p className="text-[10px] text-slate-400 font-medium">Seu treino. Sua evolução.</p>
+            <p className="text-[11px] text-slate-400 font-medium">Seu treino. Sua evolução.</p>
           </div>
         </button>
 

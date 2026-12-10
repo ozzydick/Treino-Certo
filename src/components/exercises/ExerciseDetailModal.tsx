@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
 import { useWorkout } from '../../context/WorkoutContext';
+import { useFocusTrap } from '../../hooks/useFocusTrap';
 import { buildExerciseProgress, buildPersonalRecords } from '../../utils/workoutProgress';
 import { SvgLineChart } from '../evolution/SvgLineChart';
 import {
@@ -201,6 +202,7 @@ export const ExerciseDetailModal: React.FC<ExerciseDetailModalProps> = ({
 }) => {
   const { themeConfig } = useTheme();
   const { sessionsHistory } = useWorkout();
+  const trapRef = useFocusTrap<HTMLDivElement>(onClose, isOpen);
 
   if (!isOpen || !exercise) return null;
 
@@ -226,6 +228,7 @@ export const ExerciseDetailModal: React.FC<ExerciseDetailModalProps> = ({
       onClick={onClose}
     >
       <div
+        ref={trapRef}
         className="w-full max-w-2xl max-h-[90vh] bg-surface-card border-t sm:border border-white/10 rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >

@@ -20,6 +20,7 @@ import {
   RotateCcw,
   Sparkles,
   Repeat2,
+  Trophy,
   Workflow,
   Trash2,
   X,
@@ -38,6 +39,8 @@ import { ExerciseIllustration } from '../exercises/ExerciseIllustration';
 import { WorkoutRestTimerOverlay } from './WorkoutRestTimerOverlay';
 import { LoadSuggestionBanner } from './LoadSuggestionBanner';
 import { getLastExercisePerformance, suggestNextLoad } from '../../utils/loadProgression';
+import { NEW_RECORD_KIND_LABELS, findNewRecords } from '../../utils/workoutProgress';
+import { useFocusTrap } from '../../hooks/useFocusTrap';
 
 interface WorkoutExecutionViewProps {
   onMinimize: () => void;
@@ -67,6 +70,7 @@ export function WorkoutExecutionView({ onMinimize, onFinish }: WorkoutExecutionV
   const [localError, setLocalError] = useState<string | null>(null);
   const [detailModalExercise, setDetailModalExercise] = useState<ExerciseItem | null>(null);
   const [isFinishModalOpen, setIsFinishModalOpen] = useState(false);
+  const finishTrapRef = useFocusTrap<HTMLDivElement>(() => setIsFinishModalOpen(false), isFinishModalOpen);
   const [isDiscardConfirmOpen, setIsDiscardConfirmOpen] = useState(false);
   const [sessionNotes, setSessionNotes] = useState('');
   const [isFinishing, setIsFinishing] = useState(false);
@@ -132,6 +136,19 @@ export function WorkoutExecutionView({ onMinimize, onFinish }: WorkoutExecutionV
       prescribedWeightKg: firstSet?.prescribedWeightKg,
     });
   }, [currentExLog, sessionsHistory]);
+
+  // CP18 — Recordes batidos nesta sessão, comparados com os recordes
+  // anteriores (CP15). Calculado quando o modal de finalização abre; a
+  // sessão ativa ainda não está em sessionsHistory, então ela entra como
+  // uma cópia concluída só para a comparação — nada é salvo aqui.
+  const newRecords = useMemo(() => {
+    if (!isFinishModalOpen || !activeSession) return [];
+    return findNewRecords(sessionsHistory, {
+      ...activeSession,
+      isCompleted: true,
+      endTime: new Date().toISOString(),
+    });
+  }, [isFinishModalOpen, activeSession, sessionsHistory]);
 
   const suggestionKey = activeSession
     ? `${activeSession.id}:${currentExLog.exerciseId}`
@@ -430,7 +447,7 @@ export function WorkoutExecutionView({ onMinimize, onFinish }: WorkoutExecutionV
               <span aria-label={`Tempo de treino ${formattedTime}`} aria-live="off">{formattedTime}</span>
             </div>
             {isSavingSession && (
-              <span role="status" className="hidden sm:inline-flex items-center gap-1 text-[10px] text-sky-300">
+              <span role="status" className="hidden sm:inline-flex items-center gap-1 text-[11px] text-sky-300">
                 <span className="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse" /> Salvando
               </span>
             )}
@@ -568,7 +585,7 @@ export function WorkoutExecutionView({ onMinimize, onFinish }: WorkoutExecutionV
         <div className="rounded-2xl border border-slate-800 bg-slate-900/70 p-3 space-y-2">
           <div className="flex items-center justify-between gap-2">
             <div className="min-w-0">
-              <p className="text-[10px] uppercase tracking-wider font-bold text-slate-400">Organização da execução</p>
+              <p className="text-[11px] uppercase tracking-wider font-bold text-slate-400">Organização da execução</p>
               {currentExLog.groupId ? (
                 <p className="text-xs text-emerald-300 font-semibold mt-1">
                   {currentExLog.groupType === 'superset' ? 'Supersérie' : 'Circuito'} · exercício {currentExLog.groupOrder || 1} de {currentGroupLogs.length}
@@ -577,20 +594,20 @@ export function WorkoutExecutionView({ onMinimize, onFinish }: WorkoutExecutionV
             </div>
             <div className="flex items-center gap-1.5 flex-wrap justify-end">
               <button type="button" onClick={() => handleCreateExerciseGroup('superset')} disabled={currentExerciseIndex >= exerciseLogs.length - 1}
-                className="inline-flex items-center gap-1 rounded-lg border border-violet-500/30 bg-violet-500/10 px-2.5 py-2 text-[10px] font-bold text-violet-300 disabled:opacity-30">
+                className="inline-flex items-center gap-1 rounded-lg border border-violet-500/30 bg-violet-500/10 px-2.5 py-2 text-[11px] font-bold text-violet-300 disabled:opacity-30">
                 <Repeat2 className="h-3.5 w-3.5"/> Supersérie
               </button>
               <button type="button" onClick={() => handleCreateExerciseGroup('circuit')} disabled={currentExerciseIndex >= exerciseLogs.length - 1}
-                className="inline-flex items-center gap-1 rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-2 text-[10px] font-bold text-cyan-300 disabled:opacity-30">
+                className="inline-flex items-center gap-1 rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-2 text-[11px] font-bold text-cyan-300 disabled:opacity-30">
                 <Workflow className="h-3.5 w-3.5"/> Circuito
               </button>
-              {currentExLog.groupId && <button type="button" onClick={handleRemoveExerciseGroup} className="rounded-lg border border-slate-700 px-2.5 py-2 text-[10px] font-semibold text-slate-400 hover:text-white">Desagrupar</button>}
+              {currentExLog.groupId && <button type="button" onClick={handleRemoveExerciseGroup} className="rounded-lg border border-slate-700 px-2.5 py-2 text-[11px] font-semibold text-slate-400 hover:text-white">Desagrupar</button>}
             </div>
           </div>
           {currentExLog.groupId && <div className="flex flex-wrap gap-1.5">{currentGroupLogs.map((log, index) => (
-            <span key={`${log.exerciseId}-${index}`} className="rounded-lg bg-slate-800 px-2 py-1 text-[10px] text-slate-300">{index + 1}. {log.exerciseName}</span>
+            <span key={`${log.exerciseId}-${index}`} className="rounded-lg bg-slate-800 px-2 py-1 text-[11px] text-slate-300">{index + 1}. {log.exerciseName}</span>
           ))}</div>}
-          <p className="text-[10px] text-slate-500">Supersérie agrupa 2 exercícios; circuito agrupa até 3 exercícios consecutivos. Os registros de séries permanecem individuais.</p>
+          <p className="text-[11px] text-slate-500">Supersérie agrupa 2 exercícios; circuito agrupa até 3 exercícios consecutivos. Os registros de séries permanecem individuais.</p>
         </div>
 
         {/* Card do Exercício Atual em Destaque */}
@@ -607,16 +624,16 @@ export function WorkoutExecutionView({ onMinimize, onFinish }: WorkoutExecutionV
                     {currentExLog.exerciseName}
                   </h2>
                   {catalogEntry && (
-                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 font-medium">
+                    <span className="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 font-medium">
                       {MUSCLE_GROUP_LABELS[catalogEntry.primaryMuscleGroup]}
                     </span>
                   )}
                   {isCompatible ? (
-                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-medium">
+                    <span className="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-medium">
                       Na sua academia
                     </span>
                   ) : (
-                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20 font-medium">
+                    <span className="text-[11px] px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20 font-medium">
                       Equipamento ausente
                     </span>
                   )}
@@ -729,7 +746,7 @@ export function WorkoutExecutionView({ onMinimize, onFinish }: WorkoutExecutionV
                       </div>
 
                       <div className="text-xs">
-                        <span className="text-slate-400 block text-[10px] uppercase font-semibold">
+                        <span className="text-slate-400 block text-[11px] uppercase font-semibold">
                           Prescrito
                         </span>
                         <span className="text-white font-medium">
@@ -740,7 +757,7 @@ export function WorkoutExecutionView({ onMinimize, onFinish }: WorkoutExecutionV
                           aria-label={`Tipo da série ${setLog.setNumber}`}
                           value={setLog.setType || 'working'}
                           onChange={(e) => handleUpdateSetType(setLog.setNumber, e.target.value as WorkoutSessionSetLog['setType'])}
-                          className="mt-1 block max-w-[118px] rounded-md border border-slate-700 bg-slate-950 px-1.5 py-1 text-[10px] text-slate-300"
+                          className="mt-1 block max-w-[118px] rounded-md border border-slate-700 bg-slate-950 px-1.5 py-1 text-[11px] text-slate-300"
                         >
                           <option value="warmup">Aquecimento</option>
                           <option value="working">Efetiva</option>
@@ -876,12 +893,12 @@ export function WorkoutExecutionView({ onMinimize, onFinish }: WorkoutExecutionV
                         )}
                       </button>
                     </div>
-                    <div className="flex items-center justify-end gap-2 px-1 pb-1 text-[10px] text-slate-400">
+                    <div className="flex items-center justify-end gap-2 px-1 pb-1 text-[11px] text-slate-400">
                       <label className="flex items-center gap-1">RPE
-                        <input aria-label={`RPE série ${setLog.setNumber}`} type="number" min="1" max="10" step="0.5" value={setLog.effortRpe ?? ''} onChange={(e) => handleUpdateSetValues(setLog.setNumber, 'effortRpe', e.target.value === '' ? undefined : Math.min(10, Math.max(1, Number(e.target.value))))} placeholder="—" className="w-10 rounded bg-slate-950 border border-slate-700 px-1 py-1 text-center text-white" />
+                        <input aria-label={`RPE série ${setLog.setNumber}`} type="number" min="1" max="10" step="0.5" value={setLog.effortRpe ?? ''} onChange={(e) => handleUpdateSetValues(setLog.setNumber, 'effortRpe', e.target.value === '' ? undefined : Math.min(10, Math.max(1, Number(e.target.value))))} placeholder="—" className="w-11 min-h-11 rounded bg-slate-950 border border-slate-700 px-1 py-1 text-center text-white" />
                       </label>
                       <label className="flex items-center gap-1">RIR
-                        <input aria-label={`RIR série ${setLog.setNumber}`} type="number" min="0" max="10" step="1" value={setLog.effortRir ?? ''} onChange={(e) => handleUpdateSetValues(setLog.setNumber, 'effortRir', e.target.value === '' ? undefined : Math.min(10, Math.max(0, Number(e.target.value))))} placeholder="—" className="w-10 rounded bg-slate-950 border border-slate-700 px-1 py-1 text-center text-white" />
+                        <input aria-label={`RIR série ${setLog.setNumber}`} type="number" min="0" max="10" step="1" value={setLog.effortRir ?? ''} onChange={(e) => handleUpdateSetValues(setLog.setNumber, 'effortRir', e.target.value === '' ? undefined : Math.min(10, Math.max(0, Number(e.target.value))))} placeholder="—" className="w-11 min-h-11 rounded bg-slate-950 border border-slate-700 px-1 py-1 text-center text-white" />
                       </label>
                     </div>
                   </div>
@@ -925,7 +942,7 @@ export function WorkoutExecutionView({ onMinimize, onFinish }: WorkoutExecutionV
         {/* Resumo Dinâmico da Sessão */}
         <div className="grid grid-cols-3 gap-3">
           <div className="bg-slate-850 border border-slate-800 rounded-xl p-3 text-center">
-            <span className="text-[10px] text-slate-400 uppercase font-semibold block">
+            <span className="text-[11px] text-slate-400 uppercase font-semibold block">
               Séries Feitas
             </span>
             <span className="text-base sm:text-lg font-bold text-white">
@@ -934,7 +951,7 @@ export function WorkoutExecutionView({ onMinimize, onFinish }: WorkoutExecutionV
           </div>
 
           <div className="bg-slate-850 border border-slate-800 rounded-xl p-3 text-center">
-            <span className="text-[10px] text-slate-400 uppercase font-semibold block">
+            <span className="text-[11px] text-slate-400 uppercase font-semibold block">
               Volume Levantado
             </span>
             <span className="text-base sm:text-lg font-bold text-orange-400">
@@ -943,7 +960,7 @@ export function WorkoutExecutionView({ onMinimize, onFinish }: WorkoutExecutionV
           </div>
 
           <div className="bg-slate-850 border border-slate-800 rounded-xl p-3 text-center">
-            <span className="text-[10px] text-slate-400 uppercase font-semibold block">
+            <span className="text-[11px] text-slate-400 uppercase font-semibold block">
               Exercícios
             </span>
             <span className="text-base sm:text-lg font-bold text-white">
@@ -978,7 +995,7 @@ export function WorkoutExecutionView({ onMinimize, onFinish }: WorkoutExecutionV
       {/* Modal de Confirmação de Finalização */}
       {isFinishModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fadeIn">
-          <div className="bg-slate-900 border border-slate-700/80 rounded-2xl w-full max-w-md p-6 space-y-4 shadow-2xl">
+          <div ref={finishTrapRef} className="bg-slate-900 border border-slate-700/80 rounded-2xl w-full max-w-md p-6 space-y-4 shadow-2xl">
             <div className="text-center space-y-2">
               <div className="w-14 h-14 rounded-2xl bg-orange-500/10 border border-orange-500/20 text-orange-400 flex items-center justify-center mx-auto">
                 <Award className="w-8 h-8" />
@@ -992,22 +1009,46 @@ export function WorkoutExecutionView({ onMinimize, onFinish }: WorkoutExecutionV
             {/* Estatísticas Finais */}
             <div className="grid grid-cols-2 gap-3 p-3 bg-slate-950 rounded-xl border border-slate-800 text-center">
               <div>
-                <span className="text-[10px] text-slate-500 uppercase block">Tempo Total</span>
+                <span className="text-[11px] text-slate-500 uppercase block">Tempo Total</span>
                 <span className="text-sm font-bold text-white">{formattedTime}</span>
               </div>
               <div>
-                <span className="text-[10px] text-slate-500 uppercase block">Volume Total</span>
+                <span className="text-[11px] text-slate-500 uppercase block">Volume Total</span>
                 <span className="text-sm font-bold text-orange-400">{currentVolume.toLocaleString('pt-BR')} kg</span>
               </div>
               <div>
-                <span className="text-[10px] text-slate-500 uppercase block">Séries concluídas</span>
+                <span className="text-[11px] text-slate-500 uppercase block">Séries concluídas</span>
                 <span className="text-sm font-bold text-white">{completedSetsCount}/{totalSetsCount}</span>
               </div>
               <div>
-                <span className="text-[10px] text-slate-500 uppercase block">Exercícios realizados</span>
+                <span className="text-[11px] text-slate-500 uppercase block">Exercícios realizados</span>
                 <span className="text-sm font-bold text-white">{exerciseLogs.filter((entry) => !entry.skipped && entry.sets.some((set) => set.completed)).length}/{exerciseLogs.filter((entry) => !entry.skipped).length}</span>
               </div>
             </div>
+
+            {/* CP18 — Novos recordes batidos nesta sessão */}
+            {newRecords.length > 0 && (
+              <div className="p-3.5 rounded-xl border border-amber-400/40 bg-amber-400/10 space-y-2">
+                <div className="flex items-center gap-2">
+                  <Trophy className="w-4 h-4 text-amber-300 shrink-0" />
+                  <span className="text-xs font-bold text-amber-200 uppercase tracking-wide">
+                    Novos recordes pessoais
+                  </span>
+                </div>
+                <ul className="space-y-1.5">
+                  {newRecords.map((hit) => (
+                    <li key={`${hit.exerciseId}-${hit.kind}`} className="text-xs text-amber-100 leading-relaxed">
+                      <span className="font-bold text-white">{hit.exerciseName}</span>
+                      {' — '}{NEW_RECORD_KIND_LABELS[hit.kind]}:{' '}
+                      <span className="font-bold text-amber-300">
+                        {hit.value.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} kg
+                      </span>
+                      {' '}(antes {hit.previousValue.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} kg)
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
             {/* Anotações da Sessão */}
             <div className="space-y-1">

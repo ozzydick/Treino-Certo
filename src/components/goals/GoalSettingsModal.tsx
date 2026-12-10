@@ -7,6 +7,7 @@ import React, { useState } from 'react';
 import { X, Target, Bell, Calendar, Clock, CheckCircle2, MessageSquare } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
 import { useUser } from '../../context/UserContext';
+import { useFocusTrap } from '../../hooks/useFocusTrap';
 import { LocalReminderConfig, WorkoutGoalConfig } from '../../types';
 
 interface Props {
@@ -27,6 +28,7 @@ const WEEK_DAYS = [
 export const GoalSettingsModal: React.FC<Props> = ({ isOpen, onClose }) => {
   const { themeConfig } = useTheme();
   const { preferences, savePreferences, saveProfile, profile } = useUser();
+  const trapRef = useFocusTrap<HTMLDivElement>(onClose, isOpen);
 
   const currentGoal: WorkoutGoalConfig = preferences.goalConfig || {
     targetWorkoutsPerWeek: profile.weeklyFrequency || 3,
@@ -114,7 +116,7 @@ export const GoalSettingsModal: React.FC<Props> = ({ isOpen, onClose }) => {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 pb-24 sm:p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="relative w-full max-w-lg max-h-[90vh] flex flex-col rounded-3xl bg-surface-input border border-white/10 shadow-2xl overflow-hidden">
+      <div ref={trapRef} className="relative w-full max-w-lg max-h-[90vh] flex flex-col rounded-3xl bg-surface-input border border-white/10 shadow-2xl overflow-hidden">
         {/* Modal Header */}
         <div className="flex items-center justify-between p-5 border-b border-white/10 shrink-0">
           <div>

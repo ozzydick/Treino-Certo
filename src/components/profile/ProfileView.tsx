@@ -26,6 +26,7 @@ import {
   Dumbbell,
   ArrowRight,
   Bell,
+  Trash2,
 } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
 import { useUser } from '../../context/UserContext';
@@ -56,6 +57,10 @@ export const ProfileView: React.FC<Props> = ({ onOpenThemeModal, onOpenEquipment
   const [pendingValidation, setPendingValidation] = useState<BackupValidationResult | null>(null);
   const [showConfirmRestoreModal, setShowConfirmRestoreModal] = useState(false);
   const [isRestoring, setIsRestoring] = useState(false);
+  const [showDeleteDataModal, setShowDeleteDataModal] = useState(false);
+  const [deleteConfirmStep, setDeleteConfirmStep] = useState<1 | 2>(1);
+  const [deleteAcknowledged, setDeleteAcknowledged] = useState(false);
+  const [isDeletingData, setIsDeletingData] = useState(false);
   const [isGoalModalOpen, setIsGoalModalOpen] = useState(false);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -186,6 +191,38 @@ export const ProfileView: React.FC<Props> = ({ onOpenThemeModal, onOpenEquipment
     }
   };
 
+  // CP18 — Apagar todos os meus dados (confirmação em duas etapas).
+  // Etapa 1: aviso + sugestão de exportar o backup antes.
+  // Etapa 2: o usuário marca que entende que a ação é irreversível.
+  // A limpeza cobre o banco principal (perfil, fichas, histórico, medidas,
+  // equipamentos), as fotos salvas e os espelhos em localStorage; o app é
+  // recarregado em seguida para voltar ao estado inicial limpo, sem
+  // tocar no PWA nem no service worker.
+  const executeDeleteAllData = async () => {
+    if (isDeletingData) return;
+    setIsDeletingData(true);
+    try {
+      await dbService.clearAllStores();
+      await dbService.getMediaDB().clearAllPhotos();
+      if (typeof window !== 'undefined' && window.localStorage) {
+        window.localStorage.removeItem('treino_certo_custom_exercises');
+        window.localStorage.removeItem('treino_certo_rest_timer');
+      }
+      if (typeof window !== 'undefined' && window.sessionStorage) {
+        window.sessionStorage.clear();
+      }
+      window.location.reload();
+    } catch {
+      setIsDeletingData(false);
+      setShowDeleteDataModal(false);
+      setBackupMessage({
+        type: 'error',
+        text: 'Não foi possível apagar os dados. Tente novamente.',
+      });
+      setTimeout(() => setBackupMessage(null), 5000);
+    }
+  };
+
   return (
     <div className="max-w-2xl mx-auto px-4 py-6 pb-28 space-y-6 animate-in fade-in duration-200">
       {/* Profile Header */}
@@ -216,7 +253,7 @@ export const ProfileView: React.FC<Props> = ({ onOpenThemeModal, onOpenEquipment
               </h1>
               {isProfileConfigured && (
                 <span
-                  className="px-2 py-0.5 rounded-full text-[10px] font-bold text-black uppercase"
+                  className="px-2 py-0.5 rounded-full text-[11px] font-bold text-black uppercase"
                   style={{ backgroundColor: themeConfig.primaryHex }}
                 >
                   Ativo
@@ -574,7 +611,7 @@ export const ProfileView: React.FC<Props> = ({ onOpenThemeModal, onOpenEquipment
               <h3 className="text-sm font-bold text-white flex items-center gap-2">
                 <span>Tema: {themeConfig.name}</span>
                 <span
-                  className="px-2 py-0.5 rounded text-[10px] font-bold text-black uppercase"
+                  className="px-2 py-0.5 rounded text-[11px] font-bold text-black uppercase"
                   style={{ backgroundColor: themeConfig.primaryHex }}
                 >
                   {themeConfig.label}
@@ -654,6 +691,19 @@ export const ProfileView: React.FC<Props> = ({ onOpenThemeModal, onOpenEquipment
           >
             <Upload className="w-4 h-4 text-primary-app" />
             <span>Restaurar Backup (JSON)</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              setDeleteConfirmStep(1);
+              setDeleteAcknowledged(false);
+              setShowDeleteDataModal(true);
+            }}
+            className="sm:col-span-2 p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 hover:border-rose-400 text-xs font-semibold text-rose-300 transition flex items-center justify-center gap-2 active:scale-95"
+          >
+            <Trash2 className="w-4 h-4" />
+            <span>Apagar todos os dados</span>
           </button>
 
           <input
@@ -738,6 +788,104 @@ export const ProfileView: React.FC<Props> = ({ onOpenThemeModal, onOpenEquipment
                 {isRestoring ? 'Restaurando...' : 'Confirmar e Substituir'}
               </button>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* CP18 — Modal de confirmação em duas etapas: apagar todos os dados */}
+      {showDeleteDataModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4 animate-in fade-in">
+          <div className="w-full max-w-md rounded-3xl bg-surface-card border border-rose-500/30 p-6 shadow-2xl relative space-y-4">
+            <button
+              onClick={() => setShowDeleteDataModal(false)}
+              className="absolute top-4 right-4 p-1 rounded-lg text-slate-400 hover:text-white"
+              aria-label="Fechar"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            <div className="w-12 h-12 rounded-2xl bg-rose-500/10 border border-rose-500/30 flex items-center justify-center text-rose-400">
+              <Trash2 className="w-6 h-6" />
+            </div>
+
+            {deleteConfirmStep === 1 ? (
+              <>
+                <div>
+                  <h3 className="text-base font-bold text-white">Apagar todos os meus dados?</h3>
+                  <p className="text-xs text-slate-400 mt-1 leading-relaxed">
+                    Isso apaga perfil, fichas, histórico de treinos, medidas, equipamentos
+                    selecionados e fotos salvas neste aparelho. <strong className="text-rose-300">Não há como recuperar depois.</strong>
+                  </p>
+                </div>
+                <div className="p-3.5 rounded-2xl bg-surface-elevated border border-white/10 text-xs text-slate-300 leading-relaxed">
+                  Antes de apagar, exporte um backup: assim você pode restaurar tudo depois,
+                  se mudar de ideia.
+                </div>
+                <div className="flex items-center justify-end gap-3 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setShowDeleteDataModal(false)}
+                    className="px-4 py-2.5 rounded-xl bg-surface-elevated border border-white/10 text-xs font-semibold text-slate-300 hover:text-white"
+                  >
+                    Cancelar
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowDeleteDataModal(false);
+                      handleExportBackup();
+                    }}
+                    className="px-4 py-2.5 rounded-xl bg-surface-elevated border border-primary-app/40 text-xs font-semibold text-white hover:text-white"
+                  >
+                    Exportar backup antes
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setDeleteConfirmStep(2)}
+                    className="px-5 py-2.5 rounded-xl bg-rose-500 text-white font-bold text-xs uppercase tracking-wider hover:bg-rose-400 transition"
+                  >
+                    Continuar
+                  </button>
+                </div>
+              </>
+            ) : (
+              <>
+                <div>
+                  <h3 className="text-base font-bold text-white">Confirme para apagar tudo</h3>
+                  <p className="text-xs text-slate-400 mt-1 leading-relaxed">
+                    Esta é a última confirmação. Ao apagar, o app volta ao estado inicial,
+                    como na primeira abertura.
+                  </p>
+                </div>
+                <label className="flex items-start gap-2.5 p-3.5 rounded-2xl bg-surface-elevated border border-white/10 text-xs text-slate-300 leading-relaxed cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={deleteAcknowledged}
+                    onChange={(e) => setDeleteAcknowledged(e.target.checked)}
+                    className="mt-0.5 w-4 h-4 shrink-0 accent-rose-500"
+                  />
+                  <span>Entendo que todos os meus dados serão apagados deste aparelho e que não há como recuperar.</span>
+                </label>
+                <div className="flex items-center justify-end gap-3 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setDeleteConfirmStep(1)}
+                    disabled={isDeletingData}
+                    className="px-4 py-2.5 rounded-xl bg-surface-elevated border border-white/10 text-xs font-semibold text-slate-300 hover:text-white"
+                  >
+                    Voltar
+                  </button>
+                  <button
+                    type="button"
+                    onClick={executeDeleteAllData}
+                    disabled={!deleteAcknowledged || isDeletingData}
+                    className="px-5 py-2.5 rounded-xl bg-rose-500 text-white font-bold text-xs uppercase tracking-wider hover:bg-rose-400 transition disabled:opacity-50 disabled:cursor-not-allowed"
+                  >
+                    {isDeletingData ? 'Apagando...' : 'Apagar tudo'}
+                  </button>
+                </div>
+              </>
+            )}
           </div>
         </div>
       )}

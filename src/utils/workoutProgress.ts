@@ -77,8 +77,7 @@ export function buildExerciseProgress(sessions: WorkoutSessionItem[]): Map<strin
   return result;
 }
 
-export function buildPersonalRecords(sessions: WorkoutSessionItem[]): ExercisePersonalRecord[] {
-  const progress = buildExerciseProgress(sessions);
+export function buildPersonalRecords(sessions: WorkoutSessionItem[]): ExercisePersonalRecord[] {  const progress = buildExerciseProgress(sessions);
   const names = new Map<string, string>();
   sessions.forEach(session => (session.exerciseLogs || []).forEach(ex => names.set(ex.exerciseId, ex.exerciseName)));
   const records: ExercisePersonalRecord[] = [];
@@ -96,4 +95,72 @@ export function buildPersonalRecords(sessions: WorkoutSessionItem[]): ExercisePe
       achievedAt: best.date, sessionId: best.sessionId, reps: best.reps });
   });
   return records.sort((a, b) => b.estimatedOneRepMaxKg - a.estimatedOneRepMaxKg || b.maxWeightKg - a.maxWeightKg);
+}
+
+export type NewRecordKind = 'maxWeight' | 'oneRepMax' | 'sessionVolume' | 'bestSet';
+
+export interface NewRecordHit {
+  exerciseId: string;
+  exerciseName: string;
+  kind: NewRecordKind;
+  /** Novo valor (kg; para sessionVolume/bestSet é volume em kg). */
+  value: number;
+  previousValue: number;
+  /** Repetições da série que gerou o recorde (quando aplicável). */
+  reps?: number;
+}
+
+export const NEW_RECORD_KIND_LABELS: Record<NewRecordKind, string> = {
+  maxWeight: 'Maior carga',
+  oneRepMax: 'Maior 1RM estimado',
+  sessionVolume: 'Maior volume na sessão',
+  bestSet: 'Melhor série',
+};
+
+/**
+ * CP18 — compara a sessão que está sendo finalizada com os recordes
+ * anteriores (CP15) e devolve os recordes batidos NESTA sessão.
+ *
+ * Regras (as mesmas do cálculo de recordes):
+ * - só contam séries concluídas de sessões concluídas, sem aquecimento,
+ *   sem séries puladas e sem sessões futuras;
+ * - só é "novo recorde" quando há um recorde anterior para superar — a
+ *   primeira vez que um exercício é treinado não é celebrada como recorde;
+ * - exercícios de peso corporal (carga 0) não geram recorde de carga/1RM,
+ *   como no CP15; a progressão deles é em repetições (ver loadProgression).
+ */
+export function findNewRecords(
+  previousSessions: WorkoutSessionItem[],
+  currentSession: WorkoutSessionItem
+): NewRecordHit[] {
+  const previous = new Map(
+    buildPersonalRecords(previousSessions).map((r) => [r.exerciseId, r])
+  );
+  const currentPoints = buildExerciseProgress([currentSession]);
+  const hits: NewRecordHit[] = [];
+
+  currentPoints.forEach((points, exerciseId) => {
+    const prev = previous.get(exerciseId);
+    if (!prev) return; // sem recorde anterior: não celebra a estreia
+    const point = points[points.length - 1];
+    if (!point) return;
+    const name = prev.exerciseName;
+
+    if (point.maxWeightKg > prev.maxWeightKg && point.maxWeightKg > 0) {
+      hits.push({ exerciseId, exerciseName: name, kind: 'maxWeight', value: point.maxWeightKg, previousValue: prev.maxWeightKg });
+    }
+    if (point.estimatedOneRepMaxKg > prev.estimatedOneRepMaxKg && point.estimatedOneRepMaxKg > 0) {
+      hits.push({ exerciseId, exerciseName: name, kind: 'oneRepMax', value: point.estimatedOneRepMaxKg, previousValue: prev.estimatedOneRepMaxKg, reps: point.reps });
+    }
+    if (point.sessionVolumeKg > prev.maxSessionVolumeKg && point.sessionVolumeKg > 0) {
+      hits.push({ exerciseId, exerciseName: name, kind: 'sessionVolume', value: point.sessionVolumeKg, previousValue: prev.maxSessionVolumeKg });
+    }
+    if (point.bestSetVolumeKg > prev.bestSetVolumeKg && point.bestSetVolumeKg > 0) {
+      hits.push({ exerciseId, exerciseName: name, kind: 'bestSet', value: point.bestSetVolumeKg, previousValue: prev.bestSetVolumeKg, reps: point.reps });
+    }
+  });
+
+  // Mais relevante primeiro: maior carga, depois 1RM, volume, melhor série.
+  const kindOrder: Record<NewRecordKind, number> = { maxWeight: 0, oneRepMax: 1, sessionVolume: 2, bestSet: 3 };
+  return hits.sort((a, b) => kindOrder[a.kind] - kindOrder[b.kind] || b.value - a.value);
 }

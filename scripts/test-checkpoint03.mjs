@@ -742,7 +742,7 @@ async function runCheckpoint03TestSuite() {
     `Todos os 16 arquivos .webp de Pernas verificados em public/images/exercises/ e mapeados com object-contain: ${pernasVisualMapOk}`
   );
 
-  // TESTE 09H: imagens do Bloco 04 — Glúteos e Panturrilhas.
+  // TESTE 09H: imagens do Bloco 04 — Glúteos e Panturrilhas. (CP18: ex_gluteos_extensao_quadril_banco_45 removido — duplicata de ex_posterior_coxa_extensao_quadril_banco_45.)
   const bloco04ImageIds = [
     'ex_gluteos_hip_thrust_unilateral', 'ex_gluteos_ponte_gluteos_solo',
     'ex_gluteos_ponte_gluteos_unilateral', 'ex_gluteos_coice_polia_unilateral',
@@ -750,7 +750,6 @@ async function runCheckpoint03TestSuite() {
     'ex_gluteos_pull_through_polia', 'ex_gluteos_terra_sumo_kettlebell',
     'ex_gluteos_passada_lateral_halteres', 'ex_gluteos_step_up_lateral',
     'ex_gluteos_frog_pump', 'ex_gluteos_clam_shell_elastico',
-    'ex_gluteos_extensao_quadril_banco_45',
     'ex_panturrilhas_em_pe_smith', 'ex_panturrilhas_donkey_raise',
     'ex_panturrilhas_unilateral_peso_corporal', 'ex_panturrilhas_sentado_halteres',
     'ex_panturrilhas_leg_press_horizontal', 'ex_panturrilhas_hack_machine',
@@ -764,7 +763,7 @@ async function runCheckpoint03TestSuite() {
   assert(
     bloco04ImagesOk,
     'TESTE 09H',
-    '20 imagens WebP individuais do Bloco 04 presentes e mapeadas',
+    '19 imagens WebP individuais do Bloco 04 presentes e mapeadas',
     `Arquivos e mapeamentos conferidos: ${bloco04ImageIds.length}; resultado: ${bloco04ImagesOk}`
   );
 

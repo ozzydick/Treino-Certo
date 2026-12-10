@@ -143,6 +143,7 @@ function MainApp() {
                 <DashboardPreview
                   onNavigate={handleTabChange}
                   onOpenThemeModal={() => setIsThemeModalOpen(true)}
+                  onOpenEquipments={() => setActiveView('my-gym')}
                 />
               )}
 

@@ -19,6 +19,10 @@
  * e reutilizado em todas as páginas do PDF (antes era um worker novo por
  * página, com download de modelo a cada vez). O PDF é renderizado a partir
  * do documento já aberto (ver pdfText.ts).
+ *
+ * CP18: antes de criar o worker, ensureOcrAvailable() verifica se o aparelho
+ * está offline e o modelo ainda não está em cache — nesse caso avisa de
+ * imediato, em vez de deixar o usuário esperar o download falhar.
  */
 
 import type { PDFDocumentProxy } from 'pdfjs-dist';
@@ -30,6 +34,64 @@ import { countPdfPages, renderPdfPageToDataUrl } from './pdfText';
 export interface OcrResult {
   text: string;
   pageCount: number;
+}
+
+/**
+ * CP18 — mensagem exibida quando o OCR é necessário mas o aparelho está
+ * offline e o modelo ainda não foi baixado. É lançada ANTES de qualquer
+ * tentativa de download, para o usuário não esperar o download falhar.
+ */
+export const OCR_OFFLINE_ERROR_MESSAGE =
+  'A primeira importação por foto precisa de internet: o modelo de português do OCR (~12 MB) ainda não foi baixado neste aparelho. Conecte-se à internet e tente novamente — ou importe um PDF com texto, que funciona offline.';
+
+/**
+ * CP18 — verifica, sem baixar nada, se o modelo/worker do tesseract já
+ * está no cache do navegador (Cache Storage). Melhor esforço: qualquer
+ * falha de leitura do cache é tratada como "não está em cache".
+ */
+export async function isOcrModelCached(): Promise<boolean> {
+  try {
+    if (typeof window === 'undefined' || !('caches' in window)) return false;
+    const cacheNames = await window.caches.keys();
+    for (const name of cacheNames) {
+      const cache = await window.caches.open(name);
+      const requests = await cache.keys();
+      if (
+        requests.some((request) =>
+          /tesseract|traineddata|por\.traineddata|\.onnx/i.test(request.url)
+        )
+      ) {
+        return true;
+      }
+    }
+    return false;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * CP18 — checa antes de iniciar o OCR: se o aparelho está offline e o
+ * modelo ainda não está em cache, lança o erro amigável de imediato.
+ * Quando online, ou com o modelo já em cache, não faz nada (o OCR segue
+ * o fluxo normal e funciona offline nas próximas vezes).
+ *
+ * `overrides` existe só para teste (em Node não há navigator/caches):
+ * permite simular offline com/sem modelo em cache.
+ */
+export async function ensureOcrAvailable(overrides?: {
+  isOnline?: boolean;
+  modelCached?: boolean;
+}): Promise<void> {
+  const isOnline =
+    overrides?.isOnline ??
+    (typeof navigator !== 'undefined' ? navigator.onLine !== false : true);
+  if (!isOnline) {
+    const cached = overrides?.modelCached ?? (await isOcrModelCached());
+    if (!cached) {
+      throw new Error(OCR_OFFLINE_ERROR_MESSAGE);
+    }
+  }
 }
 
 async function createOcrWorker(
@@ -67,6 +129,7 @@ export async function ocrImageFile(
   mimeType?: string,
   onProgress?: ImportProgressCallback
 ): Promise<OcrResult> {
+  await ensureOcrAvailable();
   onProgress?.({ stage: 'Preparando OCR (primeira vez baixa o modelo de português)…', percent: 5 });
   const worker = await createOcrWorker(onProgress, 5, 90);
   try {
@@ -85,6 +148,7 @@ export async function ocrPdfFile(
   pdf: PDFDocumentProxy,
   onProgress?: ImportProgressCallback
 ): Promise<OcrResult> {
+  await ensureOcrAvailable();
   const pageCount = countPdfPages(pdf);
   // Sem callback de progresso fino aqui: o estágio por página já é informado
   // abaixo; o logger do worker reiniciaria o percentual a cada página.

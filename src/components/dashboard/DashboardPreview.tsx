@@ -12,6 +12,7 @@ import {
 import { useTheme } from '../../context/ThemeContext';
 import { useUser } from '../../context/UserContext';
 import { useWorkout } from '../../context/WorkoutContext';
+import { useEquipments } from '../../context/EquipmentsContext';
 import { NavigationTab } from '../../types';
 import { GoalProgressCard } from '../goals/GoalProgressCard';
 import { GoalSettingsModal } from '../goals/GoalSettingsModal';
@@ -22,6 +23,7 @@ import { MuscleRecoveryPanel } from './MuscleRecoveryPanel';
 interface Props {
   onNavigate: (tab: NavigationTab) => void;
   onOpenThemeModal: () => void;
+  onOpenEquipments?: () => void;
 }
 
 const GOAL_LABELS: Record<string, string> = {
@@ -40,10 +42,16 @@ const GOAL_LABELS: Record<string, string> = {
  * - Nenhuma funcionalidade foi removida: Ficha, Evolução, Perfil, temas e metas
  *   continuam nas suas abas e no cabeçalho.
  */
-export const DashboardPreview: React.FC<Props> = ({ onNavigate, onOpenThemeModal }) => {
+export const DashboardPreview: React.FC<Props> = ({ onNavigate, onOpenThemeModal, onOpenEquipments }) => {
   const { themeConfig } = useTheme();
   const { profile, isProfileConfigured } = useUser();
   const { activePlan, activeSession, sessionsHistory } = useWorkout();
+  const { totalSelectedCount } = useEquipments();
+
+  // CP18 — com ficha ativa e nenhum aparelho marcado, o app marcaria
+  // "Equipamento ausente" em tudo sem explicar por quê. O aviso só aparece
+  // nesse caso: sem ficha, ou com aparelhos já marcados, não há aviso.
+  const showGymSetupWarning = Boolean(activePlan) && totalSelectedCount === 0;
 
   const [isGoalModalOpen, setIsGoalModalOpen] = useState(false);
 
@@ -165,7 +173,7 @@ export const DashboardPreview: React.FC<Props> = ({ onNavigate, onOpenThemeModal
             <span className="block text-sm font-black text-white truncate">
               {completedWorkoutsThisWeek}/{targetWorkouts}
             </span>
-            <span className="block text-[10px] text-slate-400 uppercase tracking-wide truncate">
+            <span className="block text-[11px] text-slate-400 uppercase tracking-wide truncate">
               Treinos na semana
             </span>
           </div>
@@ -173,7 +181,7 @@ export const DashboardPreview: React.FC<Props> = ({ onNavigate, onOpenThemeModal
             <span className="block text-sm font-black text-white truncate">
               {targetWorkouts}×/sem
             </span>
-            <span className="block text-[10px] text-slate-400 uppercase tracking-wide truncate">
+            <span className="block text-[11px] text-slate-400 uppercase tracking-wide truncate">
               Meta semanal
             </span>
           </div>
@@ -181,7 +189,7 @@ export const DashboardPreview: React.FC<Props> = ({ onNavigate, onOpenThemeModal
             <span className="block text-sm font-black text-white truncate">
               {activePlan ? activePlan.name : 'Sem ficha'}
             </span>
-            <span className="block text-[10px] text-slate-400 uppercase tracking-wide truncate">
+            <span className="block text-[11px] text-slate-400 uppercase tracking-wide truncate">
               Ficha ativa
             </span>
           </div>
@@ -196,6 +204,26 @@ export const DashboardPreview: React.FC<Props> = ({ onNavigate, onOpenThemeModal
           </p>
         )}
       </section>
+
+      {/* CP18 — Aviso discreto: marcar os aparelhos da academia */}
+      {showGymSetupWarning && onOpenEquipments && (
+        <button
+          type="button"
+          onClick={onOpenEquipments}
+          className="w-full text-left p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/30 hover:border-amber-400 transition flex items-center gap-3"
+        >
+          <Building2 className="w-5 h-5 text-amber-300 shrink-0" />
+          <span className="min-w-0 flex-1">
+            <span className="block text-xs font-bold text-amber-200">
+              Marque os aparelhos da sua academia
+            </span>
+            <span className="block text-xs text-amber-100/70 leading-relaxed">
+              Assim o app mostra o que dá pra fazer nela — sem isso, os exercícios aparecem como “Equipamento ausente”.
+            </span>
+          </span>
+          <span className="text-xs font-bold text-amber-300 shrink-0">Marcar →</span>
+        </button>
+      )}
 
       {/* CP14 — Treino do dia e recuperação muscular */}
       <TodayWorkoutCard onNavigate={onNavigate} />

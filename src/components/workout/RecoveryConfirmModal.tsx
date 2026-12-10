@@ -6,6 +6,7 @@
 import React from 'react';
 import { AlertTriangle } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
+import { useFocusTrap } from '../../hooks/useFocusTrap';
 import {
   MuscleRecovery,
   MUSCLE_RECOVERY_STATUS_LABELS,
@@ -34,12 +35,13 @@ export const RecoveryConfirmModal: React.FC<RecoveryConfirmModalProps> = ({
   onCancel,
 }) => {
   const { themeConfig } = useTheme();
+  const trapRef = useFocusTrap<HTMLDivElement>(onCancel, isOpen);
 
   if (!isOpen) return null;
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-150">
-      <div className="w-full max-w-sm bg-surface-card border border-white/10 rounded-2xl p-5 space-y-4 shadow-2xl">
+      <div ref={trapRef} className="w-full max-w-sm bg-surface-card border border-white/10 rounded-2xl p-5 space-y-4 shadow-2xl">
         <div className="flex items-start gap-3">
           <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 shrink-0">
             <AlertTriangle className="w-5 h-5" />
