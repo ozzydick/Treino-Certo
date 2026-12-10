@@ -14,6 +14,7 @@ import {
   Clock,
   Dumbbell,
   Edit3,
+  FileDown,
   History,
   Layers,
   Play,
@@ -22,6 +23,7 @@ import {
   RotateCcw,
   Sparkles,
   Trash2,
+  Upload,
   Weight,
 } from 'lucide-react';
 import {
@@ -39,6 +41,8 @@ import { ExerciseIllustration } from '../exercises/ExerciseIllustration';
 import { WorkoutExecutionView } from './WorkoutExecutionView';
 import { WorkoutHistoryView } from './WorkoutHistoryView';
 import { WorkoutPlanEditorModal } from './WorkoutPlanEditorModal';
+import { WorkoutImportModal } from './WorkoutImportModal';
+import { exportWorkoutPlanJson } from '../../services/workoutImport';
 
 interface WorkoutPlanViewProps {
   onOpenEquipments?: () => void;
@@ -64,6 +68,7 @@ export function WorkoutPlanView({ onOpenEquipments }: WorkoutPlanViewProps) {
   const [selectedPlanId, setSelectedPlanId] = useState<string | null>(null);
   const [activeDivisionIndex, setActiveDivisionIndex] = useState(0);
   const [isEditorOpen, setIsEditorOpen] = useState(false);
+  const [isImportOpen, setIsImportOpen] = useState(false);
   const [planToEdit, setPlanToEdit] = useState<WorkoutPlanItem | null>(null);
   const [detailModalExercise, setDetailModalExercise] = useState<ExerciseItem | null>(null);
   const [planToDelete, setPlanToDelete] = useState<string | null>(null);
@@ -131,6 +136,22 @@ export function WorkoutPlanView({ onOpenEquipments }: WorkoutPlanViewProps) {
     await deletePlan(id);
     setPlanToDelete(null);
     setSelectedPlanId(null);
+  };
+
+  // CP12 — Exporta a ficha em exibição em JSON (formato que a importação lê de volta)
+  const handleExportCurrentPlan = () => {
+    if (!displayedPlan) return;
+    const json = exportWorkoutPlanJson(displayedPlan);
+    const blob = new Blob([json], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    const safeName = displayedPlan.name.replace(/\s+/g, '_').replace(/[^A-Za-z0-9_À-ÿ-]/g, '');
+    a.download = `TREINO_CERTO_ficha_${safeName}_${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
   };
 
   // Carrega exemplo tradicional de prescrição ABC se o usuário não possuir nenhuma ficha
@@ -368,6 +389,25 @@ export function WorkoutPlanView({ onOpenEquipments }: WorkoutPlanViewProps) {
           </button>
 
           <button
+            onClick={() => setIsImportOpen(true)}
+            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold transition-colors"
+          >
+            <Upload className="w-4 h-4 text-orange-400" />
+            <span>Importar Ficha</span>
+          </button>
+
+          {displayedPlan && (
+            <button
+              onClick={handleExportCurrentPlan}
+              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold transition-colors"
+              title="Exportar esta ficha em JSON (pode ser importada de volta)"
+            >
+              <FileDown className="w-4 h-4 text-orange-400" />
+              <span>Exportar JSON</span>
+            </button>
+          )}
+
+          <button
             onClick={handleCreateNewPlan}
             className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-xs font-semibold shadow-md shadow-orange-500/20 transition-all"
           >
@@ -396,6 +436,13 @@ export function WorkoutPlanView({ onOpenEquipments }: WorkoutPlanViewProps) {
               className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3 bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold rounded-xl shadow-lg shadow-orange-500/30 transition-all"
             >
               <Plus className="w-4 h-4" /> Cadastrar Minha Ficha Manualmente
+            </button>
+
+            <button
+              onClick={() => setIsImportOpen(true)}
+              className="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-3 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold rounded-xl transition-colors"
+            >
+              <Upload className="w-4 h-4 text-orange-400" /> Importar Ficha de Arquivo (PDF, foto, CSV, TXT, JSON)
             </button>
 
             <button
@@ -684,6 +731,13 @@ export function WorkoutPlanView({ onOpenEquipments }: WorkoutPlanViewProps) {
         isOpen={isEditorOpen}
         onClose={() => setIsEditorOpen(false)}
         planToEdit={planToEdit}
+      />
+
+      {/* CP12 — Modal de Importação de Ficha */}
+      <WorkoutImportModal
+        isOpen={isImportOpen}
+        onClose={() => setIsImportOpen(false)}
+        onImported={(plan) => setSelectedPlanId(plan.id)}
       />
 
       {/* Modal de Confirmação de Exclusão de Ficha */}

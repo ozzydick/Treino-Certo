@@ -341,7 +341,7 @@ export const GymEquipmentsView: React.FC<Props> = ({ onBack }) => {
               style={{ backgroundColor: themeConfig.primaryHex }}
             >
               <Plus className="w-3.5 h-3.5" />
-              <span>+ Personalizado</span>
+              <span>Personalizado</span>
             </button>
 
             {totalSelectedCount > 0 && (
@@ -355,6 +355,27 @@ export const GymEquipmentsView: React.FC<Props> = ({ onBack }) => {
               </button>
             )}
           </div>
+        </div>
+
+        {/* O que é esta lista: aparelhos/equipamentos (55) x exercícios (312) */}
+        <div className="p-3 sm:p-3.5 rounded-xl bg-surface-card border border-white/10 flex items-start gap-2.5">
+          <Info className="w-4 h-4 shrink-0 mt-0.5" style={{ color: themeConfig.primaryHex }} />
+          <p className="text-xs text-slate-300 leading-relaxed">
+            Aqui estão os{' '}
+            <strong className="text-white">{combinedCatalogList.length} aparelhos e equipamentos</strong>{' '}
+            da academia. Toque em cada um para marcar os que a sua academia tem — os{' '}
+            <strong className="text-white">312 exercícios</strong> ficam na aba Exercícios.
+            {totalSelectedCount === 0 && (
+              <>
+                {' '}
+                <strong className="text-white">
+                  Você ainda não marcou nenhum equipamento
+                </strong>
+                , por isso os exercícios da Ficha aparecem como “Equipamento ausente”.
+                Marque os aparelhos da sua academia para o selo “Na sua academia” funcionar.
+              </>
+            )}
+          </p>
         </div>
 
         {/* Selected Counter Banner */}

@@ -35,7 +35,8 @@
     "test:cp9.1-lazy-modals": "node scripts/test-checkpoint09-1-lazy-exercise-modals.mjs",
     "test:cp9.2.3": "node scripts/test-checkpoint09-2-3.mjs",
     "test:cp9.3-muscle-trend": "node scripts/test-checkpoint09-3-muscle-trend.mjs",
-    "test:cp9.5-theme-pwa": "node scripts/test-checkpoint09-5-theme-pwa.mjs"
+    "test:cp9.5-theme-pwa": "node scripts/test-checkpoint09-5-theme-pwa.mjs",
+    "test:cp12": "tsx scripts/test-checkpoint12.mjs"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
@@ -45,8 +46,10 @@
     "express": "^4.21.2",
     "lucide-react": "^0.546.0",
     "motion": "^12.23.24",
+    "pdfjs-dist": "^4.10.38",
     "react": "^19.0.1",
     "react-dom": "^19.0.1",
+    "tesseract.js": "^5.1.1",
     "vite": "^8.3.0"
   },
   "devDependencies": {

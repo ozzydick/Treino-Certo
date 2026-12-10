@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   X,
   Check,
@@ -19,7 +19,7 @@ import {
 import { useTheme } from '../../context/ThemeContext';
 import { EquipmentCategory, EQUIPMENT_CATEGORY_LABELS, GymEquipmentItem } from '../../types';
 import { getEquipmentDescription } from '../../constants/equipmentCatalogData';
-import { EquipmentIllustration } from './EquipmentIllustration';
+import { EquipmentIllustration, getEquipmentImageDimensions } from './EquipmentIllustration';
 import { compressImageFile } from '../../services/mediaDb';
 
 interface EquipmentDetailModalProps {
@@ -54,6 +54,19 @@ export const EquipmentDetailModal: React.FC<EquipmentDetailModalProps> = ({
 
   const galleryInputRef = useRef<HTMLInputElement | null>(null);
   const cameraInputRef = useRef<HTMLInputElement | null>(null);
+  const contentScrollRef = useRef<HTMLDivElement | null>(null);
+
+  // A cada abertura (ou troca de equipamento) o conteúdo volta ao topo e
+  // descarta qualquer prévia de foto do equipamento anterior: o modal fica
+  // montado entre aberturas, então o estado e a rolagem persistiriam.
+  const itemId = item?.id;
+  useEffect(() => {
+    if (!isOpen) return;
+    contentScrollRef.current?.scrollTo({ top: 0 });
+    setIsManagingPhoto(false);
+    setPreviewPhotoUrl(null);
+    setPhotoError(null);
+  }, [isOpen, itemId]);
 
   if (!isOpen || !item) {
     return null;
@@ -61,6 +74,22 @@ export const EquipmentDetailModal: React.FC<EquipmentDetailModalProps> = ({
 
   const categoryLabel = EQUIPMENT_CATEGORY_LABELS[item.category] || item.category;
   const description = getEquipmentDescription(item.id, item.name);
+
+  // Altura do hero conforme a proporção da imagem 3D real, para o aparelho
+  // aparecer grande de imediato sem precisar rolar. No hero antigo, fixo em
+  // h-52 (208px), uma imagem vertical de Costas (304x718) renderizava com
+  // apenas ~88px de largura e uma quadrada (506x506) com ~208px — um filete
+  // no meio de um retângulo largo e escuro, parecendo que nada havia aberto.
+  // Foto personalizada (proporção desconhecida) e SVG/placeholder usam o
+  // tamanho intermediário.
+  const imageDimensions = getEquipmentImageDimensions(item.id);
+  const imageAspect = imageDimensions ? imageDimensions.width / imageDimensions.height : null;
+  const heroHeightClass =
+    imageAspect !== null && imageAspect < 0.75
+      ? 'h-[54vh] max-h-[480px] sm:h-[56vh]'
+      : imageAspect !== null && imageAspect > 1.3
+        ? 'h-60 sm:h-72'
+        : 'h-72 sm:h-80';
 
   // File selection & compression handler
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -169,10 +198,12 @@ export const EquipmentDetailModal: React.FC<EquipmentDetailModalProps> = ({
         </div>
 
         {/* Scrollable Modal Content */}
-        <div className="p-5 overflow-y-auto space-y-4 no-scrollbar">
+        <div ref={contentScrollRef} className="p-5 overflow-y-auto space-y-4 no-scrollbar">
           {/* Hero Visual Display */}
           <div className="space-y-2">
-            <div className="relative w-full h-52 sm:h-60 rounded-xl overflow-hidden shadow-inner bg-surface-dark border border-white/10">
+            <div
+              className={`relative w-full ${heroHeightClass} rounded-xl overflow-hidden shadow-inner bg-surface-dark border border-white/10`}
+            >
               <EquipmentIllustration
                 equipmentId={item.id}
                 category={item.category}

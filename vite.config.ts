@@ -45,7 +45,9 @@ export default defineConfig(() => {
           ],
         },
         workbox: {
-          globPatterns: ['**/*.{js,css,html,ico,png,svg,webp,woff,woff2}'],
+          // CP12: inclui .mjs para precachear o worker do pdfjs-dist — sem
+          // isso a importação de PDF não funcionaria offline após a instalação.
+          globPatterns: ['**/*.{js,mjs,css,html,ico,png,svg,webp,woff,woff2}'],
           globIgnores: ['**/assets/aistudio/**'],
         },
         devOptions: {

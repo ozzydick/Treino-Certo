@@ -74,6 +74,13 @@ const REALISTIC_EQUIPMENT_IMAGES: Record<string, { src: string; width: number; h
   std_cardio_simulador_escada: { src: '/images/equipments/3d/std_cardio_simulador_escada.webp', width: 218, height: 231 },
 };
 
+export function getEquipmentImageDimensions(
+  equipmentId: string
+): { width: number; height: number } | null {
+  const entry = REALISTIC_EQUIPMENT_IMAGES[equipmentId];
+  return entry ? { width: entry.width, height: entry.height } : null;
+}
+
 export const EquipmentIllustration = React.memo<EquipmentIllustrationProps>(({
   equipmentId,
   category,
@@ -83,6 +90,9 @@ export const EquipmentIllustration = React.memo<EquipmentIllustrationProps>(({
   size = 'md',
   className = '',
 }) => {
+  // O tamanho "lg" é o hero do modal de detalhes: a imagem é o conteúdo
+  // principal e tem que aparecer de imediato, sem aguardar o lazy loading.
+  const isHero = size === 'lg';
   // Se for equipamento personalizado e possuir foto real cadastrada pelo usuário
   if (isCustom && customPhotoUrl) {
     return (
@@ -93,9 +103,9 @@ export const EquipmentIllustration = React.memo<EquipmentIllustrationProps>(({
           src={customPhotoUrl}
           alt={name || 'Foto do equipamento personalizado'}
           className="w-full h-full object-cover"
-          loading="lazy"
+          loading={isHero ? 'eager' : 'lazy'}
           decoding="async"
-          fetchPriority="low"
+          fetchPriority={isHero ? 'high' : 'low'}
         />
         <div className="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded bg-black/60 backdrop-blur-sm text-[9px] font-semibold text-white/90 flex items-center gap-1 border border-white/10">
           <Camera className="w-2.5 h-2.5 text-orange-400" />
@@ -146,9 +156,9 @@ export const EquipmentIllustration = React.memo<EquipmentIllustrationProps>(({
           height={realisticImage.height}
           alt={name || 'Equipamento de academia'}
           className="w-full h-full object-contain"
-          loading="lazy"
+          loading={isHero ? 'eager' : 'lazy'}
           decoding="async"
-          fetchPriority="low"
+          fetchPriority={isHero ? 'high' : 'low'}
         />
       </div>
     );
