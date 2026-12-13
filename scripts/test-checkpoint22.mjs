@@ -125,16 +125,16 @@ assert(
   missingOnDisk.length === 0 ? BATCH.map(({ id }) => `${id}.webp`).join(', ') : `Faltando: ${missingOnDisk.map(({ id }) => id).join(', ')}`
 );
 
-// CP22-03: as 8 imagens estão no padrão do catálogo (1200x896 WebP).
+// CP22-03: as 8 imagens estão no padrão do catálogo (1200x600 WebP, padrão CP25 otimizado p/ precache).
 const badDims = BATCH.filter(({ id }) => {
   const dims = webpDimensions(join(root, 'public/images/exercises', `${id}.webp`));
-  return !dims || dims.width !== 1200 || dims.height !== 896;
+  return !dims || dims.width !== 1200 || dims.height !== 600;
 });
 assert(
   badDims.length === 0,
   'CP22-03',
-  'As 8 imagens estão no padrão do catálogo (1200x896 WebP)',
-  badDims.length === 0 ? 'Todas 1200x896 WebP' : `Fora do padrão: ${badDims.map(({ id }) => id).join(', ')}`
+  'As 8 imagens estão no padrão do catálogo (1200x600 WebP)',
+  badDims.length === 0 ? 'Todas 1200x600 WebP' : `Fora do padrão: ${badDims.map(({ id }) => id).join(', ')}`
 );
 
 // CP22-04: os 8 exercícios existem no catálogo oficial.
