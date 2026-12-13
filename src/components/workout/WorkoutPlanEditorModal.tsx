@@ -637,7 +637,7 @@ export function WorkoutPlanEditorModal({
                                 onChange={(e) =>
                                   handleUpdateExercise(exIdx, 'instructorNotes', e.target.value)
                                 }
-                                placeholder="Anotações para este exercício (ex: Drop-set na última série, pausa de 2s...)"
+                                placeholder="Nota (ex.: Barra V, triângulo, pegada fechada, alternada, drop-set...)"
                                 className="w-full px-2.5 py-1 bg-slate-950 border border-slate-800 rounded-lg text-[11px] text-slate-300 placeholder-slate-600 focus:outline-none focus:border-slate-600"
                               />
                             </div>

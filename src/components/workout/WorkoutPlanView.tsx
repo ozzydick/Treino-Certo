@@ -95,6 +95,7 @@ export function WorkoutPlanView({ onOpenEquipments }: WorkoutPlanViewProps) {
   // CP16 — edição rápida de um exercício direto na lista (sem abrir o editor)
   const [quickEditId, setQuickEditId] = useState<string | null>(null);
   const [quickEditDraft, setQuickEditDraft] = useState<QuickEditDraft>({
+    note: '',
     sets: 3,
     reps: '10-12',
     weight: '',
@@ -211,6 +212,7 @@ export function WorkoutPlanView({ onOpenEquipments }: WorkoutPlanViewProps) {
   const handleOpenQuickEdit = (planEx: WorkoutPlanExercise) => {
     setQuickEditId(planEx.id);
     setQuickEditDraft({
+      note: planEx.instructorNotes || '',
       sets: planEx.prescribedSets,
       reps: planEx.prescribedReps,
       weight: planEx.prescribedWeightKg !== undefined ? String(planEx.prescribedWeightKg) : '',
@@ -233,6 +235,7 @@ export function WorkoutPlanView({ onOpenEquipments }: WorkoutPlanViewProps) {
       currentDivision.id,
       planEx.id,
       {
+        instructorNotes: clamped.note,
         prescribedSets: clamped.sets,
         prescribedReps: clamped.reps,
         prescribedWeightKg: clamped.weightKg,
@@ -869,7 +872,7 @@ export function WorkoutPlanView({ onOpenEquipments }: WorkoutPlanViewProps) {
 
                           {planEx.instructorNotes && (
                             <p className="text-[11px] text-primary-app/90 font-medium pt-0.5">
-                              Instrutor: {planEx.instructorNotes}
+                              Nota: {planEx.instructorNotes}
                             </p>
                           )}
                         </div>
@@ -962,6 +965,18 @@ export function WorkoutPlanView({ onOpenEquipments }: WorkoutPlanViewProps) {
                             />
                           </label>
                         </div>
+                        <label className="block">
+                          <span className="text-[11px] font-semibold text-slate-400 uppercase">Nota</span>
+                          <input
+                            type="text"
+                            value={quickEditDraft.note}
+                            onChange={(e) =>
+                              setQuickEditDraft((d) => ({ ...d, note: e.target.value }))
+                            }
+                            placeholder="Ex.: Barra V, triângulo, pegada fechada, alternada…"
+                            className="mt-0.5 w-full px-2 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-white text-xs focus:outline-none focus:border-primary-strong"
+                          />
+                        </label>
                         {quickEditError && (
                           <p className="text-xs text-red-400">{quickEditError}</p>
                         )}

@@ -640,7 +640,7 @@ export function WorkoutExecutionView({ onMinimize, onFinish }: WorkoutExecutionV
                 </div>
                 {currentExLog.notes && (
                   <p className="text-xs text-primary-app font-medium mt-0.5">
-                    Instrutor: {currentExLog.notes}
+                    Nota: {currentExLog.notes}
                   </p>
                 )}
               </div>
