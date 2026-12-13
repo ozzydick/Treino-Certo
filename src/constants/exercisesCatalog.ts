@@ -475,7 +475,7 @@ export const DEFAULT_EXERCISES_CATALOG: readonly ExerciseItem[] = [
       compatibleEquipmentIds: ['std_back_remada_baixa'],
       equipmentAlternatives: [['std_back_remada_baixa']],
       shortDescription:
-        'Tração horizontal sentada com cabo que trabalha de forma integrada o latíssimo do dorso, trapézio médio/inferior e romboides.',
+        'Tração horizontal sentada na polia baixa com o acessório indicado na nota da ficha, trabalhando de forma integrada o latíssimo do dorso, trapézio médio/inferior e romboides.',
       initialPosition:
         'Sente-se no banco da remada baixa, apoie os pés nas plataformas frontais mantendo os joelhos semiflexionados, segure o puxador e posicione o tronco ereto com a coluna neutra.',
       executionSteps: [
@@ -1056,7 +1056,7 @@ export const DEFAULT_EXERCISES_CATALOG: readonly ExerciseItem[] = [
         ['std_general_polias_ajustaveis', 'std_arms_barras_puxadores_polia'],
       ],
       shortDescription:
-        'Extensão de cotovelos na polia alta com barra reta, W ou corda, proporcionando isolamento seguro das três cabeças do tríceps braquial.',
+        'Extensão de cotovelos na polia alta com o acessório indicado na nota da ficha, proporcionando isolamento seguro das três cabeças do tríceps braquial.',
       initialPosition:
         'Conecte a barra ou corda na polia alta. Em pé a um passo da torre, segure o puxador, incline sutilmente o tronco à frente com a coluna neutra e posicione os cotovelos fixos ao lado das costelas.',
       executionSteps: [
