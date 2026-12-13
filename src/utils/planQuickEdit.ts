@@ -14,6 +14,8 @@
 import type { WorkoutPlanExercise, WorkoutPlanItem } from '../types';
 
 export interface QuickEditPatch {
+  /** Nota livre do exercício (ex.: acessório usado: Barra V, triângulo). */
+  instructorNotes?: string;
   prescribedSets?: number;
   prescribedReps?: string;
   prescribedWeightKg?: number;
@@ -21,6 +23,8 @@ export interface QuickEditPatch {
 }
 
 export interface QuickEditDraft {
+  /** Nota livre do exercício (acessório, pegada, variação). */
+  note?: string;
   sets: number;
   reps: string;
   /** Texto do campo ('' = sem carga definida). */
@@ -30,6 +34,7 @@ export interface QuickEditDraft {
 
 /** Valores aceitos para a edição rápida; fora deles, o valor é ajustado. */
 export function clampQuickEditDraft(draft: QuickEditDraft): {
+  note: string | undefined;
   sets: number;
   reps: string;
   weightKg: number | undefined;
@@ -43,7 +48,8 @@ export function clampQuickEditDraft(draft: QuickEditDraft): {
       ? undefined
       : Math.max(0, parsedWeight);
   const rest = Math.min(600, Math.max(0, Math.floor(draft.rest) || 0));
-  return { sets, reps, weightKg, rest };
+  const note = draft.note?.trim() ? draft.note.trim() : undefined;
+  return { note, sets, reps, weightKg, rest };
 }
 
 /** Mensagem de erro em português, ou null quando o rascunho é válido. */
@@ -76,6 +82,7 @@ export function updatePlanExercisePrescription(
 
   const updatedExercise: WorkoutPlanExercise = {
     ...division.exercises[exerciseIndex],
+    ...('instructorNotes' in patch ? { instructorNotes: patch.instructorNotes } : {}),
     ...(patch.prescribedSets !== undefined ? { prescribedSets: patch.prescribedSets } : {}),
     ...(patch.prescribedReps !== undefined ? { prescribedReps: patch.prescribedReps } : {}),
     ...(patch.prescribedWeightKg !== undefined
