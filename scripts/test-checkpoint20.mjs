@@ -9,7 +9,7 @@
  *
  * Liga as 2 imagens geradas no piloto ao catálogo, no mecanismo existente:
  * - arquivos renomeados para os nomes canônicos em
- *   public/images/exercises/ (padrão 1200x896 WebP do catálogo);
+ *   public/images/exercises/ (padrão 1200x600 WebP do catálogo);
  * - entradas em REALISTIC_3D_EXERCISE_IMAGES
  *   (src/components/exercises/ExerciseIllustration.tsx), que é o mapa
  *   consultado por ExerciseIllustration e ExerciseDetailModal.
@@ -102,14 +102,14 @@ PILOT.forEach(({ id, file }, index) => {
   );
 });
 
-// CP20-05/06: dimensões no padrão do catálogo (1200x896 WebP).
+// CP20-05/06: dimensões no padrão do catálogo (1200x600 WebP).
 PILOT.forEach(({ id, file }, index) => {
   const fullPath = join(root, 'public/images/exercises', file);
   const dims = existsSync(fullPath) ? webpDimensions(fullPath) : null;
   assert(
-    dims !== null && dims.width === 1200 && dims.height === 896,
+    dims !== null && dims.width === 1200 && dims.height === 600,
     `CP20-0${index + 5}`,
-    `Dimensões no padrão do catálogo (1200x896): ${file}`,
+    `Dimensões no padrão do catálogo (1200x600): ${file}`,
     dims ? `${dims.width}x${dims.height} WebP` : 'arquivo ausente ou formato inválido'
   );
 });
