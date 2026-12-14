@@ -78,7 +78,8 @@ export default defineConfig(() => {
         workbox: {
           // CP12: inclui .mjs para precachear o worker do pdfjs-dist — sem
           // isso a importação de PDF não funcionaria offline após a instalação.
-          globPatterns: ['**/*.{js,mjs,css,html,ico,png,svg,webp,woff,woff2}'],
+          // CP26: mp4 entra no precache — animações 3D dos 15 exercícios do plano (~2 MB) offline.
+          globPatterns: ['**/*.{js,mjs,css,html,ico,png,svg,webp,woff,woff2,mp4}'],
           globIgnores: ['**/assets/aistudio/**'],
         },
         devOptions: {
