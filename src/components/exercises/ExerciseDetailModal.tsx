@@ -278,12 +278,13 @@ export const ExerciseDetailModal: React.FC<ExerciseDetailModalProps> = ({
               name={exercise.name}
               muscleGroup={exercise.primaryMuscleGroup}
               size="lg"
+              animated
               className="w-full h-48 sm:h-56"
             />
             <div className="flex items-center justify-between text-[11px] text-slate-400 px-1">
               <span>
                 {REALISTIC_3D_EXERCISE_IMAGES[exercise.id]
-                  ? 'Ilustração local (disponível offline)'
+                  ? 'Ilustração e animação locais (disponíveis offline)'
                   : detail.illustrationMode === 'specific'
                   ? 'Ilustração vetorial biomecânica local (disponível offline)'
                   : 'Representação nominal — consulte o passo a passo técnico abaixo'}

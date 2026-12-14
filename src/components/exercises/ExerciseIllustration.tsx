@@ -4,7 +4,7 @@
  */
 
 import React from 'react';
-import { Dumbbell } from 'lucide-react';
+import { Dumbbell, Image as ImageIcon, Play } from 'lucide-react';
 import { MUSCLE_GROUP_LABELS, MuscleGroupId } from '../../types';
 
 export interface ExerciseIllustrationProps {
@@ -831,6 +831,31 @@ export const REALISTIC_3D_EXERCISE_IMAGES: Record<string, string> = {
   ex_panturrilhas_isometria_degrau: '/images/exercises/ex_panturrilhas_isometria_degrau.webp',
 };
 
+/**
+ * CP26 — Animações 3D em loop dos 15 exercícios do plano do instrutor.
+ * Arquivos locais em public/videos/exercises/, precacheados pelo PWA
+ * (offline). A ilustração continua sendo a capa/poster e o fallback.
+ */
+export const EXERCISE_ANIMATION_VIDEOS: Record<string, string> = {
+  ex_peito_crucifixo_peck_deck: '/videos/exercises/ex_peito_crucifixo_peck_deck.mp4',
+  ex_peito_supino_maquina: '/videos/exercises/ex_peito_supino_maquina.mp4',
+  ex_ombros_elevacao_lateral_halteres: '/videos/exercises/ex_ombros_elevacao_lateral_halteres.mp4',
+  ex_triceps_pulley_barra: '/videos/exercises/ex_triceps_pulley_barra.mp4',
+  ex_quadriceps_leg_press_45: '/videos/exercises/ex_quadriceps_leg_press_45.mp4',
+  ex_quadriceps_cadeira_extensora_unilateral:
+    '/videos/exercises/ex_quadriceps_cadeira_extensora_unilateral.mp4',
+  ex_adutores_abdutores_aducao_cadeira_adutora:
+    '/videos/exercises/ex_adutores_abdutores_aducao_cadeira_adutora.mp4',
+  ex_abdomen_abdominal_maquina: '/videos/exercises/ex_abdomen_abdominal_maquina.mp4',
+  ex_costas_puxada_alta_pegada_fechada: '/videos/exercises/ex_costas_puxada_alta_pegada_fechada.mp4',
+  ex_costas_remada_baixa_triangulo: '/videos/exercises/ex_costas_remada_baixa_triangulo.mp4',
+  ex_ombros_desenvolvimento_maquina: '/videos/exercises/ex_ombros_desenvolvimento_maquina.mp4',
+  ex_biceps_rosca_martelo_halteres: '/videos/exercises/ex_biceps_rosca_martelo_halteres.mp4',
+  ex_quadriceps_agachamento_sumo_halter: '/videos/exercises/ex_quadriceps_agachamento_sumo_halter.mp4',
+  ex_quadriceps_cadeira_extensora: '/videos/exercises/ex_quadriceps_cadeira_extensora.mp4',
+  ex_panturrilhas_sentado_maquina: '/videos/exercises/ex_panturrilhas_sentado_maquina.mp4',
+};
+
 export interface ExerciseIllustrationProps {
   exerciseId: string;
   name?: string;
@@ -839,6 +864,8 @@ export interface ExerciseIllustrationProps {
   size?: 'sm' | 'md' | 'lg';
   className?: string;
   photoUrl?: string;
+  /** CP26 — exibe a animação 3D (quando existir) com toggle Ilustração/Animação. */
+  animated?: boolean;
 }
 
 export const ExerciseIllustration = React.memo<ExerciseIllustrationProps>(({
@@ -849,16 +876,74 @@ export const ExerciseIllustration = React.memo<ExerciseIllustrationProps>(({
   size = 'md',
   className = '',
   photoUrl,
+  animated = false,
 }) => {
   const realisticImageSrc = photoUrl || REALISTIC_3D_EXERCISE_IMAGES[exerciseId];
   const displayName = exerciseName || name || exerciseId;
+  const videoSrc = animated && !photoUrl ? EXERCISE_ANIMATION_VIDEOS[exerciseId] : undefined;
+
+  // CP26 — prefers-reduced-motion: sem autoplay; ilustração + botão reproduzir.
+  const [reducedMotion, setReducedMotion] = React.useState(false);
+  React.useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setReducedMotion(mq.matches);
+    const onChange = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
+    mq.addEventListener?.('change', onChange);
+    return () => mq.removeEventListener?.('change', onChange);
+  }, []);
+
+  const [mode, setMode] = React.useState<'animation' | 'illustration'>('animation');
+  const [videoFailed, setVideoFailed] = React.useState(false);
+  React.useEffect(() => {
+    setMode(reducedMotion ? 'illustration' : 'animation');
+    setVideoFailed(false);
+  }, [exerciseId, reducedMotion]);
+
+  const videoRef = React.useRef<HTMLVideoElement | null>(null);
+  const showVideo = Boolean(videoSrc) && !videoFailed && mode === 'animation';
+
+  // CP26 — autoplay mudo só quando visível; pausa fora da tela.
+  React.useEffect(() => {
+    const el = videoRef.current;
+    if (!el || !showVideo) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      el.play().catch(() => undefined);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) el.play().catch(() => undefined);
+          else el.pause();
+        }
+      },
+      { threshold: 0.25 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [showVideo, videoSrc]);
 
   return (
     <div
       className={`relative overflow-hidden bg-gradient-to-b from-surface-elevated via-surface-card to-surface-dark flex items-center justify-center rounded-xl border border-white/10 ${className}`}
       title={displayName}
     >
-      {realisticImageSrc ? (
+      {showVideo ? (
+        <video
+          ref={videoRef}
+          src={videoSrc}
+          poster={realisticImageSrc}
+          aria-label={`Animação 3D: ${displayName}`}
+          className="w-full h-full object-contain object-center"
+          autoPlay={!reducedMotion}
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          onError={() => setVideoFailed(true)}
+        />
+      ) : realisticImageSrc ? (
         <img
           src={realisticImageSrc}
           alt={`Demonstração: ${displayName}`}
@@ -869,6 +954,37 @@ export const ExerciseIllustration = React.memo<ExerciseIllustrationProps>(({
         />
       ) : (
         <StandardExerciseSvg id={exerciseId} name={displayName} muscleGroup={muscleGroup} size={size} />
+      )}
+
+      {videoSrc && !videoFailed && (
+        <div
+          className="absolute bottom-2 right-2 flex items-center gap-1 rounded-full border border-white/15 bg-black/55 backdrop-blur-md p-1"
+          role="group"
+          aria-label="Alternar entre ilustração e animação"
+        >
+          <button
+            type="button"
+            onClick={() => setMode('illustration')}
+            aria-pressed={mode === 'illustration'}
+            className={`flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold transition ${
+              mode === 'illustration' ? 'bg-primary-app text-on-primary' : 'text-slate-200 hover:bg-white/10'
+            }`}
+          >
+            <ImageIcon className="w-3.5 h-3.5" />
+            Ilustração
+          </button>
+          <button
+            type="button"
+            onClick={() => setMode('animation')}
+            aria-pressed={mode === 'animation'}
+            className={`flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold transition ${
+              mode === 'animation' ? 'bg-primary-app text-on-primary' : 'text-slate-200 hover:bg-white/10'
+            }`}
+          >
+            <Play className="w-3.5 h-3.5" />
+            Animação
+          </button>
+        </div>
       )}
     </div>
   );
