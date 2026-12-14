@@ -36,17 +36,17 @@ export const EXERCISES_INSTRUCTOR_FICHAS: readonly ExerciseItem[] = [
     compatibleEquipmentIds: ['std_back_puxada_alta', 'std_arms_barras_puxadores_polia'],
     equipmentAlternatives: [['std_back_puxada_alta', 'std_arms_barras_puxadores_polia']],
     shortDescription:
-      'Puxada alta na polia com as mãos próximas no puxador, variação que enfatiza a porção inferior do grande dorsal e o trabalho dos bíceps com amplitude controlada.',
+      'Puxada alta frente supinada na polia, com barra reta e pegada supinada fechada (palmas voltadas para o rosto), variação que enfatiza a porção inferior do grande dorsal e o trabalho dos bíceps com amplitude controlada.',
     initialPosition:
-      'Sente-se no aparelho de puxada alta com as coxas presas no apoio, segure o puxador com as mãos próximas uma da outra (pegada fechada) e mantenha o tronco ereto com o peito aberto.',
+      'Sente-se no aparelho de puxada alta com as coxas presas no apoio, segure a barra reta com pegada supinada fechada (palmas voltadas para o rosto, mãos próximas) e mantenha o tronco ereto com o peito aberto.',
     executionSteps: [
-      'Deprima as escápulas e puxe o puxador para baixo, em direção à parte superior do peitoral, guiando os cotovelos rente ao tronco.',
+      'Deprima as escápulas e puxe a barra reta para baixo, em direção à parte superior do peitoral, mantendo a pegada supinada e guiando os cotovelos rente ao tronco.',
       'Contraia firmemente as dorsais no ponto inferior, sem inclinar o tronco para trás.',
       'Sustente brevemente a contração com os cotovelos próximos às laterais do corpo.',
-      'Retorne o puxador de forma lenta e controlada até estender os braços, sem soltar a carga de uma só vez.',
+      'Retorne a barra de forma lenta e controlada até estender os braços, sem soltar a carga de uma só vez.',
     ],
     breathingGuide:
-      'Expire ao puxar o puxador para baixo e inspire ao retornar controlando o movimento.',
+      'Expire ao puxar a barra para baixo e inspire ao retornar controlando o movimento.',
     commonMistakes: [
       'Abrir demais os cotovelos e transformar a puxada fechada em uma puxada aberta.',
       'Inclinar o tronco para trás e usar o peso do corpo como alavanca para vencer a carga.',
