@@ -678,6 +678,8 @@ export function WorkoutExecutionView({ onMinimize, onFinish }: WorkoutExecutionV
               exerciseName={currentExLog.exerciseName}
               muscleGroup={catalogEntry?.primaryMuscleGroup || 'peito'}
               size="lg"
+              animated
+              className="w-full h-full"
             />
             {currentExLog.skipped && (
               <div className="absolute inset-0 bg-black/70 backdrop-blur-xs flex items-center justify-center">
